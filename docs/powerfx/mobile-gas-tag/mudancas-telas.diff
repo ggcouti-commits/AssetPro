@@ -1,0 +1,587 @@
+--- Tela_EditarItemGas (v344)
++++ Tela_EditarItemGas (v345)
+@@ -48,7 +48,20 @@
+             )
+         );
+         Set(varEdiGasClassePressao, Coalesce(varRegistroAtual.ClassePressao, varItemFoto.ClassePressao, ""));
+-        Set(varEdiGasTag, Coalesce(varRegistroAtual.Tag, varItemFoto.Tag, ""));
++        // TAG = Família-Código do local (5 dígitos)-Posição. A TAG já gravada tem prioridade.
++        Set(varEdiGasFamilia, Coalesce(LookUp(colGasFamiliaTag, DescResumida = Upper(Trim(Coalesce(varDescSelecionada, "")))).Familia, ""));
++        Set(
++            varEdiGasPrefixo,
++            If(
++                IsBlank(varEdiGasFamilia),
++                "",
++                varEdiGasFamilia & "-" & With({c: Upper(Trim(Coalesce(varCodSE, gblSEselecionada.CodSE, "")))}, If(IsMatch(c, "\d+"), Text(Value(c), "00000"), c)) & "-"
++            )
++        );
++        // FQIT (computador de vazão) nunca leva letra.
++        Set(varEdiGasTagLetras, If(varEdiGasFamilia = "FQIT", 0, Switch(Upper(Trim(Coalesce(gblSEselecionada.Tramo, ""))), "DUPLO", 2, "TRIPLO", 3, 0)));
++        Set(varEdiGasTagPosOn, false);
++        Set(varEdiGasTag, Coalesce(varRegistroAtual.Tag, varItemFoto.Tag, varEdiGasPrefixo, ""));
+         Set(
+             varEdiGasPatrimonio,
+             Coalesce(varRegistroAtual.IdUC, varItemFoto.IdUC, "")
+@@ -102,7 +115,7 @@
+             Set(varNumSerie, "");
+             Set(varCodOperacao, "");
+             Set(varEdiGasPatrimonio, "");
+-            Set(varEdiGasTag, "");
++            Set(varEdiGasTag, varEdiGasPrefixo);
+             Reset(inpEdiGasNumSerie);
+             Reset(inpEdiGasPatrimonio);
+             Reset(inpEdiGasTag);
+@@ -571,6 +584,26 @@
+                                           Set(varDescSelecionada, Self.Selected.Valor);
+                                           With(
+                                               {
++                                                  tagAtual: Upper(Trim(Coalesce(inpEdiGasTag.Text, ""))),
++                                                  prefAntigo: varEdiGasPrefixo
++                                              },
++                                              Set(varEdiGasFamilia, Coalesce(LookUp(colGasFamiliaTag, DescResumida = Upper(Trim(Coalesce(varDescSelecionada, "")))).Familia, ""));
++                                              Set(
++                                                  varEdiGasPrefixo,
++                                                  If(
++                                                      IsBlank(varEdiGasFamilia),
++                                                      "",
++                                                      varEdiGasFamilia & "-" & With({c: Upper(Trim(Coalesce(varCodSE, gblSEselecionada.CodSE, "")))}, If(IsMatch(c, "\d+"), Text(Value(c), "00000"), c)) & "-"
++                                                  )
++                                              );
++                                              If(
++                                                  IsBlank(tagAtual) || tagAtual = prefAntigo || EndsWith(tagAtual, "-"),
++                                                  Set(varEdiGasTag, varEdiGasPrefixo);
++                                                  Reset(inpEdiGasTag)
++                                              )
++                                          );
++                                          With(
++                                              {
+                                                   atual: Trim(Coalesce(inpEdiGasDescComp.Text, varEdiGasDescComp, "")),
+                                                   auto: Trim(Coalesce(varEdiGasDescAuto, "")),
+                                                   d: Trim(Coalesce(varDescSelecionada, "")),
+@@ -2170,6 +2203,81 @@
+                                     PaddingRight: =0
+                                     PaddingTop: =0
+                                     Placeholder: ="TAG"
++                              - btnEdiGasTagPos:
++                                  Control: Classic/Button
++                                  Properties:
++                                    AlignInContainer: =AlignInContainer.Center
++                                    BorderColor: =Self.Fill
++                                    Color: =Cor.PrimaryD30
++                                    Fill: =Cor.PrimaryL90
++                                    Font: =Font.'Open Sans'
++                                    FontWeight: =FontWeight.Bold
++                                    Height: =58
++                                    HoverBorderColor: =Self.Fill
++                                    HoverColor: =Self.Color
++                                    HoverFill: =ColorFade(Self.Fill, -10%)
++                                    LayoutMinHeight: =16
++                                    LayoutMinWidth: =16
++                                    OnSelect: |-
++                                      =Reset(inpEdiGasTagNum);
++                                      Set(varEdiGasTagLetras, If(varEdiGasFamilia = "FQIT", 0, Switch(Upper(Trim(Coalesce(gblSEselecionada.Tramo, ""))), "DUPLO", 2, "TRIPLO", 3, 0)));
++                                      Set(varEdiGasTagNum, "");
++                                      Set(varEdiGasTagLetra, "");
++                                      // Itens alterados neste aparelho valem mais que a base baixada.
++                                      ClearCollect(
++                                          colEdiGasTagUsadas,
++                                          ForAll(
++                                              Filter(
++                                                  colCampoOffline As cp,
++                                                  cp.CodInventario = gblInventarioSelecionado.CodInventario
++                                                  && cp.CodSE = Coalesce(varCodSE, gblSEselecionada.CodSE)
++                                                  && cp.CodAsset <> Coalesce(varCodRef, "")
++                                                  && StartsWith(Upper(Trim(Coalesce(cp.Tag, ""))), varEdiGasPrefixo)
++                                                  && (!cp.Sincronizada || IsBlank(LookUp(colInventarioBase, CodInventario = cp.CodInventario && CodAsset = cp.CodAsset).CodAsset))
++                                              ) As it,
++                                              With(
++                                                  {pos: Mid(Upper(Trim(it.Tag)), Len(varEdiGasPrefixo) + 1)},
++                                                  {
++                                                      Pos: pos,
++                                                      Num: IfError(Value(Match(pos, "^\d+").FullMatch), Blank()),
++                                                      CodAsset: it.CodAsset
++                                                  }
++                                              )
++                                          )
++                                      );
++                                      Collect(
++                                          colEdiGasTagUsadas,
++                                          ForAll(
++                                              Filter(
++                                                  colInventarioBase As bs,
++                                                  bs.CodInventario = gblInventarioSelecionado.CodInventario
++                                                  && bs.CodSE = Coalesce(varCodSE, gblSEselecionada.CodSE)
++                                                  && bs.CodAsset <> Coalesce(varCodRef, "")
++                                                  && StartsWith(Upper(Trim(Coalesce(bs.Tag, ""))), varEdiGasPrefixo)
++                                                  && IsBlank(LookUp(colCampoOffline, !Sincronizada && CodInventario = bs.CodInventario && CodAsset = bs.CodAsset).CodAsset)
++                                              ) As it,
++                                              With(
++                                                  {pos: Mid(Upper(Trim(it.Tag)), Len(varEdiGasPrefixo) + 1)},
++                                                  {
++                                                      Pos: pos,
++                                                      Num: IfError(Value(Match(pos, "^\d+").FullMatch), Blank()),
++                                                      CodAsset: it.CodAsset
++                                                  }
++                                              )
++                                          )
++                                      );
++                                      Set(varEdiGasTagSugestao, Text(Coalesce(Max(colEdiGasTagUsadas, Num), 200) + 1));
++                                      Set(varEdiGasTagPosOn, true)
++                                    PressedBorderColor: =Self.Fill
++                                    PressedFill: =ColorFade(Self.Fill, -30%)
++                                    RadiusBottomLeft: =12
++                                    RadiusBottomRight: =12
++                                    RadiusTopLeft: =12
++                                    RadiusTopRight: =12
++                                    Size: =18
++                                    Text: ="Posição"
++                                    Visible: =!IsBlank(varEdiGasPrefixo) && !Coalesce(varSETravada, false)
++                                    Width: =130
+                               - lblEdiGasTagDiverge:
+                                   Control: ModernText
+                                   Properties:
+@@ -2744,7 +2852,36 @@
+                           );
+                           Set(varEdiGasDiametro, Coalesce(cmbEdiGasDiametro.Selected.Valor, varEdiGasDiametro, ""));
+                           Set(varEdiGasClassePressao, Coalesce(cmbEdiGasPressao.Selected.Valor, varEdiGasClassePressao, ""));
+-                          Set(varEdiGasTag, Upper(Coalesce(inpEdiGasTag.Text, varEdiGasTag, "")));
++                          // Só com o prefixo (ex.: PI-03225-) a TAG é gravada vazia. Repetida só avisa.
++                          Set(varEdiGasTagSalvar, With({t: Upper(Trim(Coalesce(inpEdiGasTag.Text, varEdiGasTag, "")))}, If(EndsWith(t, "-"), "", t)));
++                          If(
++                              !IsBlank(varEdiGasTagSalvar) && varEdiGasTagSalvar <> Upper(Trim(Coalesce(varRegistroAtual.Tag, varItemFoto.Tag, ""))),
++                              With(
++                                  {
++                                      dup: Coalesce(
++                                          LookUp(
++                                              colCampoOffline As cp,
++                                              cp.CodInventario = gblInventarioSelecionado.CodInventario
++                                              && cp.CodSE = Coalesce(varCodSE, gblSEselecionada.CodSE)
++                                              && cp.CodAsset <> Coalesce(varCodRef, "")
++                                              && Upper(Trim(Coalesce(cp.Tag, ""))) = varEdiGasTagSalvar
++                                          ).CodAsset,
++                                          LookUp(
++                                              colInventarioBase As bs,
++                                              bs.CodInventario = gblInventarioSelecionado.CodInventario
++                                              && bs.CodSE = Coalesce(varCodSE, gblSEselecionada.CodSE)
++                                              && bs.CodAsset <> Coalesce(varCodRef, "")
++                                              && Upper(Trim(Coalesce(bs.Tag, ""))) = varEdiGasTagSalvar
++                                          ).CodAsset
++                                      )
++                                  },
++                                  If(
++                                      !IsBlank(dup),
++                                      Notify("Atenção: a TAG " & varEdiGasTagSalvar & " também está no item " & dup & ". Confira.", NotificationType.Warning)
++                                  )
++                              )
++                          );
++                          Set(varEdiGasTag, varEdiGasTagSalvar);
+                           Set(
+                               varEdiGasPatrimonio,
+                               Upper(Coalesce(inpEdiGasPatrimonio.Text, varEdiGasPatrimonio, ""))
+@@ -2801,7 +2938,7 @@
+                                   ),
+                                   Diametro: Coalesce(cmbEdiGasDiametro.Selected.Valor, varEdiGasDiametro, ""),
+                                   ClassePressao: Coalesce(cmbEdiGasPressao.Selected.Valor, varEdiGasClassePressao, ""),
+-                                  Tag: Upper(Coalesce(inpEdiGasTag.Text, varEdiGasTag, "")),
++                                  Tag: varEdiGasTagSalvar,
+                                   IdUC: Upper(Coalesce(inpEdiGasPatrimonio.Text, varEdiGasPatrimonio, "")),
+                                   DescricaoComplementar: Upper(Coalesce(inpEdiGasDescComp.Text, varEdiGasDescComp, "")),
+                                   Quantidade: If(
+@@ -2902,3 +3039,386 @@
+                         RadiusTopLeft: =150
+                         RadiusTopRight: =150
+                         TabIndex: =0
++      - cEdiGasTagPosOut:
++          Control: GroupContainer
++          Variant: ManualLayout
++          Properties:
++            DropShadow: =DropShadow.None
++            Fill: =RGBA(0, 0, 0, 0.6)
++            Height: =Parent.Height
++            RadiusBottomLeft: =0
++            RadiusBottomRight: =0
++            RadiusTopLeft: =0
++            RadiusTopRight: =0
++            Visible: =varEdiGasTagPosOn
++            Width: =Parent.Width
++          Children:
++            - cEdiGasTagPos:
++                Control: GroupContainer
++                Variant: AutoLayout
++                Properties:
++                  DropShadow: =DropShadow.Bold
++                  Fill: =Cor.BackgroundStandard
++                  Height: =Min(620, Parent.Height - 40)
++                  LayoutAlignItems: =LayoutAlignItems.Stretch
++                  LayoutDirection: =LayoutDirection.Vertical
++                  LayoutGap: =14
++                  LayoutOverflowY: =LayoutOverflow.Scroll
++                  PaddingBottom: =20
++                  PaddingLeft: =20
++                  PaddingRight: =20
++                  PaddingTop: =20
++                  RadiusBottomLeft: =16
++                  RadiusBottomRight: =16
++                  RadiusTopLeft: =16
++                  RadiusTopRight: =16
++                  Width: =Min(600, Parent.Width - 40)
++                  X: =(Parent.Width - Self.Width) / 2
++                  Y: =(Parent.Height - Self.Height) / 2
++                Children:
++                  - lblEdiGasTagPosTitulo:
++                      Control: ModernText
++                      Properties:
++                        AlignInContainer: =AlignInContainer.Stretch
++                        Color: =Cor.PrimaryD30
++                        FontWeight: =FontWeight.Bold
++                        Height: =40
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                        PaddingBottom: =0
++                        PaddingLeft: =0
++                        PaddingRight: =0
++                        PaddingTop: =0
++                        Text: ="Posição da TAG"
++                        Wrap: =false
++                  - lblEdiGasTagPosSub:
++                      Control: ModernText
++                      Properties:
++                        AlignInContainer: =AlignInContainer.Stretch
++                        Color: =Cor.NeutralL30
++                        FontWeight: =FontWeight.Semibold
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                        PaddingBottom: =0
++                        PaddingLeft: =0
++                        PaddingRight: =0
++                        PaddingTop: =0
++                        Size: =16
++                        Text: =Coalesce(varDescSelecionada, "") & "  ·  Tramo " & Coalesce(gblSEselecionada.Tramo, "SIMPLES")
++                  - lblEdiGasTagUsadasRot:
++                      Control: ModernText
++                      Properties:
++                        AlignInContainer: =AlignInContainer.Stretch
++                        Color: =Cor.NeutralL30
++                        FontWeight: =FontWeight.Bold
++                        Height: =24
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                        PaddingBottom: =0
++                        PaddingLeft: =0
++                        PaddingRight: =0
++                        PaddingTop: =0
++                        Size: =14
++                        Text: ="JÁ USADAS NESTA ESTAÇÃO"
++                        Wrap: =false
++                  - lblEdiGasTagUsadas:
++                      Control: ModernText
++                      Properties:
++                        AlignInContainer: =AlignInContainer.Stretch
++                        Color: =Cor.PrimaryD30
++                        FontWeight: =FontWeight.Semibold
++                        Height: =70
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                        PaddingBottom: =0
++                        PaddingLeft: =0
++                        PaddingRight: =0
++                        PaddingTop: =0
++                        Size: =18
++                        Text: |-
++                          =If(
++                              IsEmpty(colEdiGasTagUsadas),
++                              "Nenhuma ainda",
++                              Concat(SortByColumns(colEdiGasTagUsadas, "Num", SortOrder.Ascending, "Pos", SortOrder.Ascending), Pos, "   ·   ")
++                          )
++                  - btnEdiGasTagSugestao:
++                      Control: Classic/Button
++                      Properties:
++                        AlignInContainer: =AlignInContainer.Stretch
++                        BorderColor: =Self.Fill
++                        Color: =Cor.PrimaryD30
++                        Fill: =Cor.PrimaryL90
++                        Font: =Font.'Open Sans'
++                        FontWeight: =FontWeight.Bold
++                        Height: =60
++                        HoverBorderColor: =Self.Fill
++                        HoverColor: =Self.Color
++                        HoverFill: =ColorFade(Self.Fill, -10%)
++                        LayoutMinHeight: =16
++                        LayoutMinWidth: =16
++                        OnSelect: |-
++                          =Set(varEdiGasTagNum, varEdiGasTagSugestao);
++                          Reset(inpEdiGasTagNum);
++                          If(
++                              varEdiGasTagLetras = 0,
++                              Set(varEdiGasTag, varEdiGasPrefixo & varEdiGasTagSugestao);
++                              Reset(inpEdiGasTag);
++                              Set(varEdiGasTagPosOn, false)
++                          )
++                        PressedBorderColor: =Self.Fill
++                        PressedFill: =ColorFade(Self.Fill, -30%)
++                        RadiusBottomLeft: =12
++                        RadiusBottomRight: =12
++                        RadiusTopLeft: =12
++                        RadiusTopRight: =12
++                        Size: =18
++                        Text: |-
++                          ="Sugestão: " & varEdiGasTagSugestao & If(varEdiGasTagLetras = 0, "  (toque para usar)", "  (depois escolha a letra)")
++                  - cEdiGasTagEntrada:
++                      Control: GroupContainer
++                      Variant: AutoLayout
++                      Properties:
++                        DropShadow: =DropShadow.None
++                        Fill: =Cor.Transparent
++                        FillPortions: =0
++                        Height: =70
++                        LayoutAlignItems: =LayoutAlignItems.Center
++                        LayoutDirection: =LayoutDirection.Horizontal
++                        LayoutGap: =10
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                      Children:
++                        - lblEdiGasTagNumRot:
++                            Control: ModernText
++                            Properties:
++                              AlignInContainer: =AlignInContainer.Center
++                              Color: =Cor.NeutralL30
++                              FontWeight: =FontWeight.Bold
++                              Height: =30
++                              LayoutMinHeight: =0
++                              LayoutMinWidth: =0
++                              PaddingBottom: =0
++                              PaddingLeft: =0
++                              PaddingRight: =0
++                              PaddingTop: =0
++                              Size: =14
++                              Text: ="POSIÇÃO"
++                              Width: =90
++                              Wrap: =false
++                        - inpEdiGasTagNum:
++                            Control: Classic/TextInput
++                            Properties:
++                              Align: =Align.Center
++                              BorderColor: =Cor.Border
++                              Color: =Cor.PrimaryD30
++                              Default: =varEdiGasTagNum
++                              Font: =Font.'Open Sans'
++                              FontWeight: =FontWeight.Bold
++                              Format: =TextFormat.Number
++                              Height: =64
++                              HintText: ="ex. 203"
++                              LayoutMinWidth: =0
++                              RadiusBottomLeft: =10
++                              RadiusBottomRight: =10
++                              RadiusTopLeft: =10
++                              RadiusTopRight: =10
++                              Size: =22
++                              VirtualKeyboardMode: =VirtualKeyboardMode.Numeric
++                              Width: =140
++                        - btnEdiGasTagLetraA:
++                            Control: Classic/Button
++                            Properties:
++                              AlignInContainer: =AlignInContainer.Center
++                              BorderColor: =Self.Fill
++                              Color: =If(varEdiGasTagLetra = "A", Cor.TextInverted, Cor.PrimaryD30)
++                              Fill: =If(varEdiGasTagLetra = "A", Cor.PrimaryD30, Cor.PrimaryL90)
++                              Font: =Font.'Open Sans'
++                              FontWeight: =FontWeight.Bold
++                              Height: =64
++                              HoverBorderColor: =Self.Fill
++                              HoverColor: =Self.Color
++                              HoverFill: =ColorFade(Self.Fill, -10%)
++                              LayoutMinHeight: =16
++                              LayoutMinWidth: =16
++                              OnSelect: =Set(varEdiGasTagLetra, "A")
++                              PressedBorderColor: =Self.Fill
++                              PressedFill: =ColorFade(Self.Fill, -30%)
++                              RadiusBottomLeft: =100
++                              RadiusBottomRight: =100
++                              RadiusTopLeft: =100
++                              RadiusTopRight: =100
++                              Size: =22
++                              Text: ="A"
++                              Visible: =varEdiGasTagLetras >= 2
++                              Width: =64
++                        - btnEdiGasTagLetraB:
++                            Control: Classic/Button
++                            Properties:
++                              AlignInContainer: =AlignInContainer.Center
++                              BorderColor: =Self.Fill
++                              Color: =If(varEdiGasTagLetra = "B", Cor.TextInverted, Cor.PrimaryD30)
++                              Fill: =If(varEdiGasTagLetra = "B", Cor.PrimaryD30, Cor.PrimaryL90)
++                              Font: =Font.'Open Sans'
++                              FontWeight: =FontWeight.Bold
++                              Height: =64
++                              HoverBorderColor: =Self.Fill
++                              HoverColor: =Self.Color
++                              HoverFill: =ColorFade(Self.Fill, -10%)
++                              LayoutMinHeight: =16
++                              LayoutMinWidth: =16
++                              OnSelect: =Set(varEdiGasTagLetra, "B")
++                              PressedBorderColor: =Self.Fill
++                              PressedFill: =ColorFade(Self.Fill, -30%)
++                              RadiusBottomLeft: =100
++                              RadiusBottomRight: =100
++                              RadiusTopLeft: =100
++                              RadiusTopRight: =100
++                              Size: =22
++                              Text: ="B"
++                              Visible: =varEdiGasTagLetras >= 2
++                              Width: =64
++                        - btnEdiGasTagLetraC:
++                            Control: Classic/Button
++                            Properties:
++                              AlignInContainer: =AlignInContainer.Center
++                              BorderColor: =Self.Fill
++                              Color: =If(varEdiGasTagLetra = "C", Cor.TextInverted, Cor.PrimaryD30)
++                              Fill: =If(varEdiGasTagLetra = "C", Cor.PrimaryD30, Cor.PrimaryL90)
++                              Font: =Font.'Open Sans'
++                              FontWeight: =FontWeight.Bold
++                              Height: =64
++                              HoverBorderColor: =Self.Fill
++                              HoverColor: =Self.Color
++                              HoverFill: =ColorFade(Self.Fill, -10%)
++                              LayoutMinHeight: =16
++                              LayoutMinWidth: =16
++                              OnSelect: =Set(varEdiGasTagLetra, "C")
++                              PressedBorderColor: =Self.Fill
++                              PressedFill: =ColorFade(Self.Fill, -30%)
++                              RadiusBottomLeft: =100
++                              RadiusBottomRight: =100
++                              RadiusTopLeft: =100
++                              RadiusTopRight: =100
++                              Size: =22
++                              Text: ="C"
++                              Visible: =varEdiGasTagLetras = 3
++                              Width: =64
++                  - lblEdiGasTagPreview:
++                      Control: ModernText
++                      Properties:
++                        Align: =Align.Center
++                        AlignInContainer: =AlignInContainer.Stretch
++                        Color: =Cor.PrimaryD30
++                        FontWeight: =FontWeight.Bold
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                        PaddingBottom: =0
++                        PaddingLeft: =0
++                        PaddingRight: =0
++                        PaddingTop: =0
++                        Size: =30
++                        Text: =varEdiGasPrefixo & Coalesce(Trim(inpEdiGasTagNum.Text), "___") & If(varEdiGasTagLetras > 0, Coalesce(varEdiGasTagLetra, "_"), "")
++                        Wrap: =false
++                  - lblEdiGasTagAviso:
++                      Control: ModernText
++                      Properties:
++                        Align: =Align.Center
++                        AlignInContainer: =AlignInContainer.Stretch
++                        Color: =Cor.Delete
++                        FontWeight: =FontWeight.Semibold
++                        Height: =28
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                        PaddingBottom: =0
++                        PaddingLeft: =0
++                        PaddingRight: =0
++                        PaddingTop: =0
++                        Size: =16
++                        Text: |-
++                          =If(
++                              IsBlank(Trim(inpEdiGasTagNum.Text)), "",
++                              !IsMatch(Trim(inpEdiGasTagNum.Text), "\d{1,4}"), "Digite só números (ex. 203)",
++                              varEdiGasTagLetras > 0 && IsBlank(varEdiGasTagLetra), "Escolha a letra do tramo",
++                              !IsBlank(LookUp(colEdiGasTagUsadas, Pos = Trim(inpEdiGasTagNum.Text) & If(varEdiGasTagLetras > 0, varEdiGasTagLetra, "")).Pos), "TAG já usada em " & LookUp(colEdiGasTagUsadas, Pos = Trim(inpEdiGasTagNum.Text) & If(varEdiGasTagLetras > 0, varEdiGasTagLetra, "")).CodAsset,
++                              ""
++                          )
++                        Wrap: =false
++                  - cEdiGasTagAcoes:
++                      Control: GroupContainer
++                      Variant: AutoLayout
++                      Properties:
++                        DropShadow: =DropShadow.None
++                        Fill: =Cor.Transparent
++                        FillPortions: =0
++                        Height: =70
++                        LayoutAlignItems: =LayoutAlignItems.Center
++                        LayoutDirection: =LayoutDirection.Horizontal
++                        LayoutGap: =10
++                        LayoutMinHeight: =0
++                        LayoutMinWidth: =0
++                      Children:
++                        - btnEdiGasTagCancelar:
++                            Control: Classic/Button
++                            Properties:
++                              AlignInContainer: =AlignInContainer.Center
++                              BorderColor: =Cor.Border
++                              BorderThickness: =1
++                              Color: =Cor.PrimaryD30
++                              Fill: =Cor.BackgroundStandard
++                              FillPortions: =1
++                              Font: =Font.'Open Sans'
++                              FontWeight: =FontWeight.Bold
++                              Height: =64
++                              HoverBorderColor: =Self.BorderColor
++                              HoverColor: =Self.Color
++                              HoverFill: =Cor.NeutralL95
++                              LayoutMinHeight: =16
++                              LayoutMinWidth: =16
++                              OnSelect: =Set(varEdiGasTagPosOn, false)
++                              PressedBorderColor: =Self.BorderColor
++                              PressedFill: =Cor.NeutralL90
++                              RadiusBottomLeft: =12
++                              RadiusBottomRight: =12
++                              RadiusTopLeft: =12
++                              RadiusTopRight: =12
++                              Size: =18
++                              Text: ="Cancelar"
++                        - btnEdiGasTagAplicar:
++                            Control: Classic/Button
++                            Properties:
++                              AlignInContainer: =AlignInContainer.Center
++                              BorderColor: =Self.Fill
++                              Color: =Cor.TextInverted
++                              DisabledBorderColor: =Cor.Disabled
++                              DisabledColor: =Cor.DisabledText
++                              DisabledFill: =Cor.DisabledButton
++                              DisplayMode: |-
++                                =If(
++                                    IsMatch(Trim(inpEdiGasTagNum.Text), "\d{1,4}")
++                                    && (varEdiGasTagLetras = 0 || !IsBlank(varEdiGasTagLetra))
++                                    && !(!IsBlank(LookUp(colEdiGasTagUsadas, Pos = Trim(inpEdiGasTagNum.Text) & If(varEdiGasTagLetras > 0, varEdiGasTagLetra, "")).Pos)),
++                                    DisplayMode.Edit,
++                                    DisplayMode.Disabled
++                                )
++                              Fill: =Cor.PrimaryD30
++                              FillPortions: =1
++                              Font: =Font.'Open Sans'
++                              FontWeight: =FontWeight.Bold
++                              Height: =64
++                              HoverBorderColor: =Self.Fill
++                              HoverColor: =Self.Color
++                              HoverFill: =ColorFade(Self.Fill, -10%)
++                              LayoutMinHeight: =16
++                              LayoutMinWidth: =16
++                              OnSelect: |-
++                                =Set(varEdiGasTag, varEdiGasPrefixo & Trim(inpEdiGasTagNum.Text) & If(varEdiGasTagLetras > 0, varEdiGasTagLetra, ""));
++                                Reset(inpEdiGasTag);
++                                Set(varEdiGasTagPosOn, false)
++                              PressedBorderColor: =Self.Fill
++                              PressedFill: =ColorFade(Self.Fill, -30%)
++                              RadiusBottomLeft: =12
++                              RadiusBottomRight: =12
++                              RadiusTopLeft: =12
++                              RadiusTopRight: =12
++                              Size: =18
++                              Text: ="Aplicar"
+--- Tela_ItensVisita (v344)
++++ Tela_ItensVisita (v345)
+@@ -4328,7 +4328,7 @@
+                         PaddingRight: =15
+                         PaddingTop: =15
+                         Size: =18
+-                        Text: ="Entram sempre — UC, descrição resumida, descrição complementar, quantidade, unidade, diâmetro, classe de pressão e reserva. Ficam em branco — série, tag e patrimônio."
++                        Text: ="Entram sempre — UC, descrição resumida, descrição complementar, quantidade, unidade, diâmetro, classe de pressão e reserva. Ficam em branco — série e patrimônio. A tag entra só com o início."
+                   - cDupQ1:
+                       Control: GroupContainer
+                       Variant: AutoLayout

@@ -1,0 +1,126 @@
+# Tela_Usuários — CNPJ / Agência / Conta / ChavePix
+# 23.11.2026 · ok Fenômeno
+# Colunas SP: CNPJ, Agencia, Conta, ChavePix (nome interno ChavePix)
+# NÃO criar CRUD de login na Tela_Rendição.
+# Locale PT-BR: ; e ;;
+
+## Árvore (inserir DEPOIS de cSenhaCampo, ANTES de lblUsrErro)
+
+No formulário da direita (mesmo pai de `cSenhaCampo`):
+
+```
+cRendicaoDados (AutoLayout Vertical, Height ~250, Fill Cor.Transparent)
+  lblUsrRendSecao
+  lblUsrCNPJ + inpUsrCNPJ
+  cUsrBanco (Horizontal, gap 10)
+    cUsrAgencia (Vertical flex 1): lblUsrAgencia + inpUsrAgencia
+    cUsrConta (Vertical flex 1): lblUsrConta + inpUsrConta
+  lblUsrChavePix + inpUsrChavePIX
+```
+
+---
+
+### 1. cRendicaoDados
+
+GroupContainer · AutoLayout · Vertical  
+Fill = `Cor.Transparent` · Height = `250` · FillPortions = `0`  
+LayoutGap = `4` · Width = stretch
+
+### 2. lblUsrRendSecao → Text
+
+```
+"DADOS PARA RENDIÇÃO"
+```
+
+Color = `Cor.NeutralL30` · FontWeight = Bold · Size = 12 · Height = 28
+
+### 3. lblUsrCNPJ → Text
+
+```
+"CNPJ"
+```
+
+Color = `Cor.NeutralL30` · FontWeight = Bold · Size = 16 · Height = 28
+
+### 4. inpUsrCNPJ
+
+Modern TextInput · FilledLighter · Height = 40 · Radius* = 10  
+BorderColor = `Cor.Border` · BorderThickness = 1
+
+**Default:**
+
+```
+If(varUsrNovo; ""; Coalesce(varUsrSel.CNPJ; ""))
+```
+
+### 5. lblUsrAgencia → Text
+
+```
+"AGÊNCIA"
+```
+
+### 6. inpUsrAgencia → Default
+
+```
+If(varUsrNovo; ""; Coalesce(varUsrSel.Agencia; ""))
+```
+
+Mesmo estilo do CNPJ.
+
+### 7. lblUsrConta → Text
+
+```
+"CONTA"
+```
+
+### 8. inpUsrConta → Default
+
+```
+If(varUsrNovo; ""; Coalesce(varUsrSel.Conta; ""))
+```
+
+### 9. lblUsrChavePix → Text
+
+```
+"CHAVE PIX"
+```
+
+### 10. inpUsrChavePIX → Default
+
+```
+If(varUsrNovo; ""; Coalesce(varUsrSel.ChavePix; ""))
+```
+
+# Nome interno SP = ChavePix (P maiúsculo, ix minúsculo).
+
+---
+
+### 11. Resets — incluir em todo lugar que já faz Reset(inpUsrSenha)
+
+`btnUsrNovo` OnSelect, cancelar, clique na galeria, etc. Acrescenta:
+
+```
+Reset(inpUsrCNPJ);;
+Reset(inpUsrAgencia);;
+Reset(inpUsrConta);;
+Reset(inpUsrChavePIX);;
+```
+
+---
+
+### 12. btnUsrSalvar → OnSelect
+
+No registro do `Patch(Inventariantes; …; { … })`, **dentro** do `{ }`, acrescenta estas 4 linhas (não apaga as outras):
+
+```
+CNPJ: Trim(inpUsrCNPJ.Text);
+Agencia: Trim(inpUsrAgencia.Text);
+Conta: Trim(inpUsrConta.Text);
+ChavePix: Trim(inpUsrChavePIX.Text);
+```
+
+Se o Studio reclamar de `ChavePix`, faz Refresh em Dados → Inventariantes.
+
+## Teste
+
+Edita Inventariante01 → preenche CNPJ/Agência/Conta/PIX → Salvar → reabre o slot → valores batem.

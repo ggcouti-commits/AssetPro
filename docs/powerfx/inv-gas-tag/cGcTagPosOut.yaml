@@ -1,0 +1,374 @@
+- cGcTagPosOut:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(0, 0, 0, 0.6)
+      Height: =Parent.Height
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Visible: =varGcTagPosOn
+      Width: =Parent.Width
+    Children:
+      - cGcTagPos:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Cor.BackgroundStandard
+            Height: =520
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =14
+            PaddingBottom: =20
+            PaddingLeft: =20
+            PaddingRight: =20
+            PaddingTop: =20
+            RadiusBottomLeft: =15
+            RadiusBottomRight: =15
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Width: =Min(560, Parent.Width - 40)
+            X: =(Parent.Width - Self.Width)/2
+            Y: =(Parent.Height - Self.Height)/2
+          Children:
+            - cGcTagPosHd:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.PrimaryD30
+                  FillPortions: =0
+                  Height: =72
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =20
+                  PaddingRight: =16
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                Children:
+                  - cGcTagPosHdTxt:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                      Children:
+                        - lblGcTagPosTitulo:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.TextInverted
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height/2+6
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =20
+                              Text: ="Posição da TAG"
+                              VerticalAlign: =VerticalAlign.Bottom
+                              Wrap: =false
+                        - lblGcTagPosSub:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.PrimaryL60
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: |-
+                                =varGcPrefixo & "  ·  " & Coalesce(varGcDesc, "") & "  ·  Tramo " & Coalesce(gblSEselecionada.Tramo, "SIMPLES")
+                              Wrap: =false
+                  - btnGcTagPosFechar:
+                      Control: Image@2.2.3
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =Cor.Transparent
+                        DisabledBorderColor: =Cor.Disabled
+                        DisabledFill: =Cor.Disabled
+                        Fill: =Cor.Transparent
+                        FocusedBorderThickness: =0
+                        Height: =40
+                        HoverBorderColor: =Cor.Transparent
+                        HoverFill: =Cor.Transparent
+                        Image: "=With({\n    IconSVG:\n    \"\n    <polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>\n    \"\n    ,\n    IconText:\"\",\n    IconColor: TCor.TextInverted,\n    TextColor:TCor.TextInverted,\n    TextSize:12,\n    TextCenter:true,\n    PaddingText:0,\n    PaddingIcon:18,\n    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable\n    TextLoading:\"Loading\",\n    FontFamily:\"Arial\" //Tahoma, Verdana, Impact..\n},\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n//Não altere baixo\n//Do not change below\nWith({\n    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),\n    TextX:\n        If(TextCenter,\n            \"transform='translate(\" &Round(Self.Height/2/2,0)+PaddingText & \", 0)' x='50%' text-anchor='middle'\"\n            ,\n            \"x='\"&Self.Height + PaddingText&\"'\"\n        ),\n    TerminoSVG:\"</g></svg>\"\n    },\n\n    With({\n        \n    SVG_Loading:$\"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>\",\n\n    InicioGrupoSvg:\n        $\"\n        <svg xmlns='http://www.w3.org/2000/svg' width='0'>\n        <g transform='translate(0,0)'>\n            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>\",\n        \n    SVG_Ionic: $\"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>\" & IconSVG\n    \n    }\n,\n\n\n\"data:image/svg+xml;utf8, \" &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),\"#000\",IconColor) & TerminoSVG)\n)\n)\n)\n\n/*\n\"\n>\nEste ícone foi desenvolvido por Daniel Petrin (Mundo Power)\n\nwww.mundopower.com.br\n\n> Em relação ao licenciamento dos ícones:\n\nThe MIT License (MIT)\n\nCopyright (c) 2015-present Ionic (http://ionic.io/)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the 'Software'), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\n\"\n*/"
+                        OnSelect: =Set(varGcTagPosOn, false)
+                        PressedBorderColor: =Cor.Transparent
+                        PressedFill: =Cor.Transparent
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        TabIndex: =0
+                        Width: =40
+            - lblGcTagUsadasRot:
+                Control: ModernText@1.0.2
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Color: =Cor.NeutralL30
+                  FontWeight: =FontWeight.Bold
+                  Height: =18
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =11
+                  Text: ="JÁ USADAS NESTA ESTAÇÃO"
+                  Wrap: =false
+            - lblGcTagUsadas:
+                Control: ModernText@1.0.2
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Color: =Cor.PrimaryD30
+                  FontWeight: =FontWeight.Semibold
+                  Height: =44
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =15
+                  Text: |-
+                    =If(
+                        IsEmpty(colGcTagUsadas),
+                        "Nenhuma ainda",
+                        Concat(SortByColumns(colGcTagUsadas, "Num", SortOrder.Ascending, "Pos", SortOrder.Ascending), Pos, "   ·   ")
+                    )
+                  Wrap: =true
+            - btnGcTagSugestao:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =Self.Fill
+                  Color: =Cor.PrimaryD30
+                  Fill: =Cor.PrimaryL90
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  OnSelect: |-
+                    =Set(varGcTagNum, varGcTagSugestao);
+                    Reset(inpGcTagNum);
+                    If(
+                        varGcTagLetras = 0,
+                        Set(varGcTag, varGcPrefixo & varGcTagSugestao);
+                        Reset(inpGcTag);
+                        Set(varGcTagPosOn, false)
+                    )
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Size: =14
+                  Text: |-
+                    ="Sugestão: " & varGcTagSugestao & If(varGcTagLetras = 0, "  (toque para usar)", "  (depois escolha a letra)")
+            - cGcTagEntrada:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.Transparent
+                  FillPortions: =0
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =10
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                Children:
+                  - lblGcTagNumRot:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        Color: =Cor.NeutralL30
+                        FontWeight: =FontWeight.Bold
+                        Height: =20
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="POSIÇÃO"
+                        Width: =70
+                        Wrap: =false
+                  - inpGcTagNum:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =Cor.Border
+                        Color: =Cor.PrimaryD30
+                        Default: =varGcTagNum
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Format: =TextFormat.Number
+                        HintText: ="ex. 203"
+                        Height: =44
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Size: =16
+                        Width: =110
+                  - btnGcTagLetraA:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =Self.Fill
+                        Color: =If(varGcTagLetra = "A", Cor.TextInverted, Cor.PrimaryD30)
+                        Fill: =If(varGcTagLetra = "A", Cor.PrimaryD30, Cor.PrimaryL90)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =44
+                        OnSelect: =Set(varGcTagLetra, "A")
+                        RadiusBottomLeft: =100
+                        RadiusBottomRight: =100
+                        RadiusTopLeft: =100
+                        RadiusTopRight: =100
+                        Size: =16
+                        Text: ="A"
+                        Visible: =varGcTagLetras >= 2
+                        Width: =44
+                  - btnGcTagLetraB:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =Self.Fill
+                        Color: =If(varGcTagLetra = "B", Cor.TextInverted, Cor.PrimaryD30)
+                        Fill: =If(varGcTagLetra = "B", Cor.PrimaryD30, Cor.PrimaryL90)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =44
+                        OnSelect: =Set(varGcTagLetra, "B")
+                        RadiusBottomLeft: =100
+                        RadiusBottomRight: =100
+                        RadiusTopLeft: =100
+                        RadiusTopRight: =100
+                        Size: =16
+                        Text: ="B"
+                        Visible: =varGcTagLetras >= 2
+                        Width: =44
+                  - btnGcTagLetraC:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =Self.Fill
+                        Color: =If(varGcTagLetra = "C", Cor.TextInverted, Cor.PrimaryD30)
+                        Fill: =If(varGcTagLetra = "C", Cor.PrimaryD30, Cor.PrimaryL90)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =44
+                        OnSelect: =Set(varGcTagLetra, "C")
+                        RadiusBottomLeft: =100
+                        RadiusBottomRight: =100
+                        RadiusTopLeft: =100
+                        RadiusTopRight: =100
+                        Size: =16
+                        Text: ="C"
+                        Visible: =varGcTagLetras = 3
+                        Width: =44
+            - lblGcTagPreview:
+                Control: ModernText@1.0.2
+                Properties:
+                  Align: =Align.Center
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Color: =Cor.PrimaryD30
+                  FontWeight: =FontWeight.Bold
+                  Height: =40
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =24
+                  Text: |-
+                    =varGcPrefixo & If(IsBlank(Trim(inpGcTagNum.Text)), "___", Trim(inpGcTagNum.Text)) & If(varGcTagLetras > 0, Coalesce(varGcTagLetra, "_"), "")
+                  Wrap: =false
+            - lblGcTagAviso:
+                Control: ModernText@1.0.2
+                Properties:
+                  Align: =Align.Center
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Color: =Cor.Delete
+                  FontWeight: =FontWeight.Semibold
+                  Height: =22
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =13
+                  Text: |-
+                    =With(
+                        {
+                            num: Trim(inpGcTagNum.Text),
+                            dup: LookUp(
+                                colColItens,
+                                ID <> Coalesce(varColItem.ID, -1)
+                                && Upper(Trim(Coalesce(Tag, ""))) = varGcPrefixo & Trim(inpGcTagNum.Text) & varGcTagLetra
+                            )
+                        },
+                        If(
+                            IsBlank(num), "",
+                            !IsMatch(num, "\d{1,4}"), "Digite só números (ex. 203)",
+                            varGcTagLetras > 0 && IsBlank(varGcTagLetra), "Escolha a letra do tramo",
+                            !IsBlank(dup.ID), "TAG já usada em " & dup.CodAsset,
+                            ""
+                        )
+                    )
+                  Wrap: =false
+            - btnGcTagAplicar:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =Cor.PrimaryD60
+                  Color: =Cor.TextInverted
+                  DisplayMode: |-
+                    =If(
+                        IsMatch(Trim(inpGcTagNum.Text), "\d{1,4}")
+                        && (varGcTagLetras = 0 || !IsBlank(varGcTagLetra))
+                        && IsBlank(
+                            LookUp(
+                                colColItens,
+                                ID <> Coalesce(varColItem.ID, -1)
+                                && Upper(Trim(Coalesce(Tag, ""))) = varGcPrefixo & Trim(inpGcTagNum.Text) & varGcTagLetra
+                            ).ID
+                        ),
+                        DisplayMode.Edit,
+                        DisplayMode.Disabled
+                    )
+                  Fill: =Cor.PrimaryD30
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =48
+                  OnSelect: |-
+                    =Set(varGcTag, varGcPrefixo & Trim(inpGcTagNum.Text) & If(varGcTagLetras > 0, varGcTagLetra, ""));
+                    Reset(inpGcTag);
+                    Set(varGcTagPosOn, false)
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Size: =16
+                  Text: ="Aplicar"

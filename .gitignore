@@ -34,3 +34,11 @@ Desktop.ini
 # Local scratch
 .canvas/
 .cursor/
+
+# Cópias temporárias das telas (exportadas do Studio)
+.canvas-*/
+.tmp-canvas-*/
+
+# Dados reais de cliente
+Json Camacari/
+docs/bases/correcoes/

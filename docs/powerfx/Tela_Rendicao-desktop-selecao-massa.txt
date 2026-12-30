@@ -1,0 +1,384 @@
+# Desktop — Tela_Rendição · filtro tipo + seleção em massa
+# 03.12.2026 · desenho ok Fenômeno (padrão Alocações, sem checkbox)
+# Rodapé da lista = só operação (opção A). Saldo continua no card cRendSaldo.
+# Popup Detalhes: NÃO tirar Aprovar / Reprovar / Voltar a Pendente / Excluir.
+# Locale PT-BR: ; e ;;
+
+## O que entra
+
+- Chips de tipo: Todos · Alimentação · Mobilidade · Hotelaria · Outros
+- Clique no card = seleciona / desseleciona (barra + borda Primary + fundo PrimaryL90 + chip Selecionado)
+- Barra: Selecionar todas (N) · Limpar · Aprovar selecionados · Reprovar selecionados
+- Popup confirma o lote. Reprova em massa pede um motivo só.
+- Botão Detalhes no card abre o popup que já existe.
+
+## Vars novas
+
+`varRendTipo` texto · `colRendSel` coleção `{ID}` · `varRendMassaOn` · `varRendMassaModo` ("Aprovar" / "Reprovar") · `varRendSkipSel`
+
+---
+
+## 1. Tela_Rendição → OnVisible
+
+No início do que já está, acrescenta (não apaga o resto):
+
+```
+Set(varRendTipo; "Todos");;
+Clear(colRendSel);;
+Set(varRendMassaOn; false);;
+Set(varRendMassaModo; Blank());;
+Set(varRendSkipSel; false);;
+```
+
+## 2. galRendInvent → OnSelect
+
+No fim do que já está, acrescenta:
+
+```
+;;
+Set(varRendTipo; "Todos");;
+Clear(colRendSel)
+```
+
+## 3. Abas de status (Todos / Pendentes / Aprovados / Reprovados / Depósitos)
+
+Em cada OnSelect, depois do `Set(varRendAba; ...)`, acrescenta:
+
+```
+;;
+Clear(colRendSel)
+```
+
+## 4. Chips de tipo
+
+Copia um chip de aba (ex. o de Pendentes). Cinco botões, filho do mesmo container das abas ou de um container novo logo abaixo (`cRendTipos`, Horizontal, Height 44, Gap 8).
+
+| Controle | OnSelect |
+|---|---|
+| `btnRendTipoTodos` | `Set(varRendTipo; "Todos");; Clear(colRendSel)` |
+| `btnRendTipoAlim` | `Set(varRendTipo; "ALIMENTAÇÃO");; Clear(colRendSel)` |
+| `btnRendTipoMob` | `Set(varRendTipo; "MOBILIDADE");; Clear(colRendSel)` |
+| `btnRendTipoHot` | `Set(varRendTipo; "HOTELARIA");; Clear(colRendSel)` |
+| `btnRendTipoOut` | `Set(varRendTipo; "OUTROS GASTOS");; Clear(colRendSel)` |
+
+IconText: `Todos` · `Alimentação` · `Mobilidade` · `Hotelaria` · `Outros`
+
+Fill de cada um:
+
+```
+If(varRendTipo = "ALIMENTAÇÃO"; Cor.PrimaryL60; Cor.BackgroundStandard)
+```
+
+(troca o texto do tipo em cada chip; Todos usa `"Todos"`)
+
+Color do texto no SVG: ativo `TCor.PrimaryD30`, inativo `TCor.NeutralL30`.
+
+Visible da faixa: `varRendAba <> "Depositos"`
+
+## 5. Barra de seleção
+
+Container `cRendSelBar` · Horizontal · Height 48 · Gap 8 · Padding 8  
+Visible: `varRendAba <> "Depositos"`
+
+### 5.1 `btnRendSelTodas` → OnSelect
+
+```
+ClearCollect(
+    colRendSel;
+    ShowColumns(galRendItens.AllItems; "ID")
+)
+```
+
+IconText:
+
+```
+"Selecionar todas (" & CountRows(galRendItens.AllItems) & ")"
+```
+
+### 5.2 `btnRendSelLimpar` → OnSelect
+
+```
+Clear(colRendSel)
+```
+
+IconText: `Limpar` (ou só X, no padrão do Alocações)
+
+### 5.3 `lblRendSelQtd` → Text
+
+```
+CountRows(colRendSel) & " selecionados"
+```
+
+### 5.4 `btnRendMassaAprov` → OnSelect
+
+```
+Set(varRendMassaModo; "Aprovar");;
+Set(varRendMassaOn; true)
+```
+
+DisplayMode:
+
+```
+If(CountRows(colRendSel) > 0; DisplayMode.Edit; DisplayMode.Disabled)
+```
+
+### 5.5 `btnRendMassaReprov` → OnSelect
+
+```
+Set(varRendMassaModo; "Reprovar");;
+Reset(inpRendMassaMotivo);;
+Set(varRendMassaOn; true)
+```
+
+DisplayMode: igual ao Aprovar.
+
+## 6. galRendItens → Items
+
+Apaga o que está. Cola:
+
+```
+SortByColumns(
+    Filter(
+        colRendGastos;
+        Login = varRendLogin
+            && (
+                varRendAba = "Todos"
+                || Status = varRendAba
+                || (varRendAba = "Pendente" && IsBlank(Status))
+            )
+            && (
+                varRendTipo = "Todos"
+                || TipoGasto = varRendTipo
+            )
+    );
+    "DataGasto";
+    SortOrder.Descending
+)
+```
+
+## 7. galRendItens → OnSelect
+
+Apaga o que está (hoje abre o detalhe). Cola:
+
+```
+If(
+    varRendSkipSel;
+    Set(varRendSkipSel; false);
+    If(
+        !IsBlank(LookUp(colRendSel; ID = ThisItem.ID));
+        Remove(colRendSel; LookUp(colRendSel; ID = ThisItem.ID));
+        Collect(colRendSel; {ID: ThisItem.ID})
+    )
+)
+```
+
+## 8. Template `cRendGasto`
+
+### Fill
+
+```
+If(
+    !IsBlank(LookUp(colRendSel; ID = ThisItem.ID));
+    Cor.PrimaryL90;
+    Cor.BackgroundStandard
+)
+```
+
+### BorderColor
+
+```
+If(
+    !IsBlank(LookUp(colRendSel; ID = ThisItem.ID));
+    Cor.Primary;
+    Switch(
+        Coalesce(ThisItem.Status; "Pendente");
+        "Aprovado"; Cor.Success;
+        "Reprovado"; Cor.Delete;
+        Cor.Border
+    )
+)
+```
+
+### BorderThickness
+
+```
+If(!IsBlank(LookUp(colRendSel; ID = ThisItem.ID)); 2; 1)
+```
+
+## 9. `recRendGasto` (barra da esquerda)
+
+### Visible
+
+```
+!IsBlank(LookUp(colRendSel; ID = ThisItem.ID))
+    || Coalesce(ThisItem.Status; "Pendente") <> "Pendente"
+```
+
+### Fill
+
+```
+If(
+    !IsBlank(LookUp(colRendSel; ID = ThisItem.ID));
+    Cor.Primary;
+    Switch(
+        Coalesce(ThisItem.Status; "Pendente");
+        "Aprovado"; Cor.Success;
+        "Reprovado"; Cor.Delete;
+        Cor.NeutralL30
+    )
+)
+```
+
+Width continua 10 (ou 4 se quiser igual ao Alocações — 4 fica mais perto do print).
+
+## 10. Chip Selecionado
+
+No template, Label `lblRendSel`.
+
+Text: `Selecionado`  
+Visible:
+
+```
+!IsBlank(LookUp(colRendSel; ID = ThisItem.ID))
+```
+
+Fill `Cor.Primary` · Color `Cor.TextInverted` · Radius 8 · Size 12 · negrito.  
+À direita do card, acima do valor.
+
+## 11. Botão Detalhes no card
+
+Copia um botão Mundo Power pequeno. Nome: `btnRendVerDetalhe`.  
+IconText: `Detalhes`
+
+OnSelect — isto roda ANTES do OnSelect da galeria; o flag impede de selecionar junto:
+
+```
+Set(varRendSkipSel; true);;
+Set(varRendDet; ThisItem);;
+Set(varRendDetConfirmExcluir; false);;
+Reset(inpDetMotivo);;
+Set(varRendDetOn; true)
+```
+
+O popup de detalhe não muda: Aprovar, Reprovar, Voltar a Pendente e Excluir ficam como estão.
+
+## 12. `lblRendTotal` → Text
+
+Apaga o que está. Cola (depósitos iguais; gastos = operação da lista):
+
+```
+If(
+    varRendAba = "Depositos";
+    "Total depositado R$ "
+        & Substitute(
+            Text(
+                Sum(
+                    Filter(colRendDepositos; Login = varRendLogin);
+                    Value(Substitute(Coalesce(ValorDeposito; "0"); ","; "."))
+                );
+                "0.00"
+            );
+            ".";
+            ","
+        );
+    CountRows(galRendItens.AllItems)
+        & " na lista · "
+        & CountRows(colRendSel)
+        & " selecionados · marcado R$ "
+        & Substitute(
+            Text(
+                Sum(
+                    Filter(
+                        galRendItens.AllItems;
+                        !IsBlank(LookUp(colRendSel; ID = ID))
+                    );
+                    Value(Substitute(Coalesce(ValorGasto; "0"); ","; "."))
+                );
+                "0.00"
+            );
+            ".";
+            ","
+        )
+)
+```
+
+Não mexe em `cRendSaldo`.
+
+## 13. Popup de confirmação
+
+Container `cPopRendMassa` por cima da tela.  
+Visible: `varRendMassaOn`  
+Fundo escuro + card branco, no padrão dos popups que já existem.
+
+Título:
+
+```
+If(varRendMassaModo = "Aprovar"; "Aprovar selecionados?"; "Reprovar selecionados?")
+```
+
+Texto:
+
+```
+If(
+    varRendMassaModo = "Aprovar";
+    "Serão aprovados " & CountRows(colRendSel) & " gastos que você selecionou.";
+    "Serão reprovados " & CountRows(colRendSel) & " gastos selecionados. O motivo vale para o lote."
+)
+```
+
+`inpRendMassaMotivo` (Modern TextInput, multiline)  
+Visible: `varRendMassaModo = "Reprovar"`  
+Hint: `Descreva o motivo (obrigatório)`
+
+### `btnRendMassaCancel` → OnSelect
+
+```
+Set(varRendMassaOn; false)
+```
+
+### `btnRendMassaOk` → OnSelect
+
+```
+If(
+    varRendMassaModo = "Reprovar" && IsBlank(inpRendMassaMotivo.Text);
+    Set(varToastMsg; "Informe o motivo da reprovação.");;
+    Set(varToastTipo; "WARN");;
+    Set(varToastOn; false);;
+    Set(varToastOn; true);
+    ForAll(
+        colRendSel As s;
+        Patch(
+            Gastos;
+            LookUp(Gastos; ID = s.ID);
+            {
+                Status: If(varRendMassaModo = "Aprovar"; "Aprovado"; "Reprovado");
+                AprovadoPor: User().FullName;
+                DataAprovacao: Text(Now(); "yyyy-mm-dd hh:mm");
+                MotivoReprova: If(varRendMassaModo = "Reprovar"; inpRendMassaMotivo.Text; "")
+            }
+        );;
+        Patch(
+            colRendGastos;
+            LookUp(colRendGastos; ID = s.ID);
+            {
+                Status: If(varRendMassaModo = "Aprovar"; "Aprovado"; "Reprovado");
+                AprovadoPor: User().FullName;
+                DataAprovacao: Text(Now(); "yyyy-mm-dd hh:mm");
+                MotivoReprova: If(varRendMassaModo = "Reprovar"; inpRendMassaMotivo.Text; "")
+            }
+        )
+    );;
+    Clear(colRendSel);;
+    Set(varRendMassaOn; false);;
+    Set(varToastMsg; If(varRendMassaModo = "Aprovar"; "Gastos aprovados."; "Gastos reprovados."));;
+    Set(varToastTipo; If(varRendMassaModo = "Aprovar"; "OK"; "WARN"));;
+    Set(varToastOn; false);;
+    Set(varToastOn; true)
+)
+```
+
+## O que não muda
+
+- Popup Detalhes: Aprovar, Reprovar, Voltar a Pendente, Excluir.
+- Card `cRendSaldo` (depósito − aprovados).
+- Aba Depósitos e o lançamento de depósito.

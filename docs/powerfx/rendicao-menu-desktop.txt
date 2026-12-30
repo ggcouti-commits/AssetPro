@@ -1,0 +1,45 @@
+# Desktop — menu Rendição (Key rendicao)
+# Locale: cola com o separador do teu Studio (; se PT-BR, , se en-US).
+# 23.11.2026
+
+## Problema
+
+`App.Formulas` → `TabelaMenu` já tem `Key: "rendicao"`.
+Os `Switch` do menu ainda usam `"conferencia"` → o item não navega.
+
+## Onde
+
+Em **cada** tela Desktop que tem `cmpMenuV1_*` → propriedade **OnSelect**:
+
+- Tela_Home
+- Tela_Exportar
+- Tela_Rendição
+- Tela_Inventários
+- Tela_ItensConsulta
+- Tela_Usuários
+- Tela_InventarioColeta
+- Tela_Subestações
+- Tela_Alocações
+
+## O que fazer
+
+1. Abre o `OnSelect` do menu.
+2. Acha a linha `"conferencia"`.
+3. Apaga `conferencia` e cola `rendicao` (só a palavra da Key).
+
+Fica assim (trecho):
+
+```
+Switch(
+    varMenuKey;
+    "home"; Navigate(Tela_Home; ScreenTransition.None);
+    "exportar"; Navigate(Tela_Exportar; ScreenTransition.None);
+    "rendicao"; Navigate(Tela_Rendição; ScreenTransition.None);
+    "inventarios"; Navigate(Tela_Inventários; ScreenTransition.None);
+    "usuarios"; Navigate(Tela_Usuários; ScreenTransition.None)
+)
+```
+
+## Teste
+
+Menu → **Rendição de gastos** abre `Tela_Rendição` (mesmo que ainda esteja “Em construção”).

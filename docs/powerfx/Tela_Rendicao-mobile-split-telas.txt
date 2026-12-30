@@ -1,0 +1,40 @@
+# Mobile — Rendição: lista + ficha (2 telas)
+# 25.11.2026 · ok Fenômeno
+# UI: não alterar o que o Fenômeno montou no Studio — só Navigate / hospedagem.
+
+## Telas
+| Tela | Conteúdo |
+|------|----------|
+| `Tela_Rendicao` | Lista (resumo, chips, galeria, botão Novo gasto em largura total) |
+| `Tela_RendicaoFicha` | Detalhe **ou** formulário novo/editar (`varRendModo`) |
+
+## Navegação (atualizado 25.11 — sem detalhe na entrada)
+- Lista · lápis (`Image6_checkmark_sharp_3`): `EDITAR` → `Navigate(Tela_RendicaoFicha)` (direto nos campos). Aprovado → Notify.
+- Lista · lixeira (`Image6_checkmark_sharp_2`): abre popup `cPopExcluirGastoMob` (`varRendDetConfirmExcluir`). Aprovado → Notify.
+- Lista · galeria `OnSelect` = `false` (só os ícones agem). **Não mexer X/Y dos ícones** (Fenômeno alinhou).
+- Lista · Novo gasto → `NOVO` → ficha.
+- Ficha Cancelar / Salvar / Reenviar → `Navigate(Tela_Rendicao)`.
+- Header seta na lista → `Navigate(Tela_Home)`.
+- Header seta na ficha → `Navigate(Tela_Rendicao)`.
+- Bloco `cRendDetalhe` pode continuar no YAML; fluxo atual não entra nele.
+
+## UI — não mudado (preservar)
+- Layout, cores, sizes, Mundo Power, chips, card da galeria, botão **Novo gasto** em stretch (não flutuante à direita)
+- Ordem dos botões do detalhe como no Studio no momento do sync (Voltar · Excluir · Editar)
+- Ícone/SVG do Editar que o Fenômeno já tinha no Studio
+- Empty state / Image6_checkmark_sharp_1 na lista
+
+## Observações de UI (vistas, **não** alteradas)
+1. Mockup antigo `docs/screens/rendicao-mobile-lista.png` mostra FAB à direita; no Studio o `btnRendNovo` é barra full-width (`AlignInContainer.Stretch`) com `Width = 200` — possível inconsistência Width vs Stretch; **não mexer**.
+2. Na lista vazia existe `Image6_checkmark_sharp_1` (ícone grande + texto “Confirmar”) além do empty state — parece resíduo; **não removi**.
+3. Ordem visual detalhe: Voltar · Excluir · Editar (Editar à direita). Se a intenção era Voltar · Editar · Excluir, **não reordenei**.
+4. YAML do sync às vezes corta fechamento explícito no fim do arquivo (indentação YAML resolve); compile aceita.
+
+## Ajustes técnicos necessários (não são UI)
+- Lista OnVisible: removidos `Reset(dtpRendData/inp…)` — controles passaram pra ficha.
+- Lista header `Visible` da seta: era `!cRendDetalhe.Visible`; na lista só → `true` (seta sempre na lista).
+- Ficha OnVisible: Reset do form quando NOVO/EDITAR.
+- Controles do header/corpo na ficha renomeados (unicidade app-wide): `cTopoRendFicha`, `imgVoltarRendFicha`, `cRendCorpoFicha`, etc. — **mesmo visual**, só nome interno.
+
+## Pasta sync
+`.tmp-canvas-mobile-rend-split/`

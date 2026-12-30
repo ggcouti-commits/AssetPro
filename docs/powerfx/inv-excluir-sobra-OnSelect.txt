@@ -1,0 +1,55 @@
+Set(varColSobraApagando; true);;
+Set(varColSobraErro; "");;
+// Só apaga se o registro ainda existir e for mesmo sobra física
+With(
+    {reg: LookUp(Inventario; ID = varColSobraExcluir.ID)};
+    If(
+        !IsBlank(reg.ID) && (Coalesce(reg.Sobra; "") = "SOBRA_FISICA" || StartsWith(Coalesce(Text(reg.CodAsset); ""); "SOBRA-"));
+        Remove(Inventario; reg)
+    )
+);;
+// Confere se saiu mesmo do SharePoint
+If(
+    !IsEmpty(Errors(Inventario)) || !IsBlank(LookUp(Inventario; ID = varColSobraExcluir.ID).ID);
+    Set(varColSobraErro; Coalesce(First(Errors(Inventario)).Message; "o registro continua no SharePoint."))
+);;
+If(
+    IsBlank(varColSobraErro);
+    // Fotos da sobra: só se nenhum outro item da SE usar o mesmo código
+    If(
+        !IsBlank(varColSobraExcluir.CodAsset)
+        && IsBlank(
+            LookUp(
+                Inventario;
+                CodInventario = varColSobraExcluir.CodInventario && CodSE = varColSobraExcluir.CodSE && CodAsset = varColSobraExcluir.CodAsset
+            ).ID
+        );
+        ClearCollect(
+            colColSobraFotos;
+            Filter(
+                Fotos;
+                CodInventario = varColSobraExcluir.CodInventario && CodSE = varColSobraExcluir.CodSE && CodAsset = varColSobraExcluir.CodAsset
+            )
+        );;
+        ForAll(colColSobraFotos As f; Remove(Fotos; LookUp(Fotos; ID = f.ID)));;
+        If(
+            !IsEmpty(Errors(Fotos));
+            Set(varColSobraErro; "a sobra foi excluída mas alguma foto não: " & First(Errors(Fotos)).Message)
+        );;
+        RemoveIf(
+            colColFotos;
+            CodAsset = varColSobraExcluir.CodAsset
+        )
+    );;
+    RemoveIf(colColItens; ID = varColSobraExcluir.ID);;
+    RemoveIf(colInventarioBase; ID = varColSobraExcluir.ID);;
+    If(varColItem.ID = varColSobraExcluir.ID; Set(varColItem; Blank()));;
+    Set(varColSobraExcluir; Blank());;
+    If(
+        IsBlank(varColSobraErro);
+        Notify("Sobra excluída."; NotificationType.Success);
+        Notify("Atenção: " & varColSobraErro; NotificationType.Warning)
+    );
+    Notify("Não foi possível excluir a sobra: " & varColSobraErro; NotificationType.Error)
+);;
+Set(varColSobraApagando; false)

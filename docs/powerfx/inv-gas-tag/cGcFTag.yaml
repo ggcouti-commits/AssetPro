@@ -1,0 +1,108 @@
+- cGcFTag:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =Cor.Transparent
+      FillPortions: =2
+      LayoutAlignItems: =LayoutAlignItems.Stretch
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutGap: =4
+      LayoutMinHeight: =0
+      LayoutMinWidth: =0
+      PaddingLeft: =10
+      PaddingRight: =10
+    Children:
+      - lblGcTagRot:
+          Control: ModernText@1.0.2
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            Color: =Cor.NeutralL30
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            LayoutMinHeight: =0
+            LayoutMinWidth: =0
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Text: |-
+              ="TAG" & If(varColModo = "ITEM", " · base: " & Coalesce(varColItem.Tag, "—"), "")
+            Wrap: =false
+      - cGcTagLinha:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Cor.Transparent
+            FillPortions: =0
+            Height: =40
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =6
+            LayoutMinHeight: =0
+            LayoutMinWidth: =0
+          Children:
+            - inpGcTag:
+                Control: ModernTextInput@1.1.4
+                Properties:
+                  AccessibleLabel: ="TAG"
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Appearance: =Appearance.FilledLighter
+                  BorderColor: =Cor.Border
+                  BorderThickness: =1
+                  Default: =varGcTag
+                  DisplayMode: =If(gblSEselecionada.Status = "Finalizada", DisplayMode.View, DisplayMode.Edit)
+                  FillPortions: =1
+                  Height: =40
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnChange: =Set(varGcTag, Self.Text)
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+            - btnGcTagPos:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =Self.Fill
+                  Color: =Cor.PrimaryD30
+                  Fill: =Cor.PrimaryL90
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =40
+                  OnSelect: |-
+                    =Reset(inpGcTagNum);
+                    Set(varGcTagLetras, If(varGcFamilia = "FQIT", 0, Switch(Upper(Trim(Coalesce(gblSEselecionada.Tramo, ""))), "DUPLO", 2, "TRIPLO", 3, 0)));
+                    Set(varGcTagNum, "");
+                    Set(varGcTagLetra, "");
+                    ClearCollect(
+                        colGcTagUsadas,
+                        ForAll(
+                            Filter(
+                                colColItens,
+                                ID <> Coalesce(varColItem.ID, -1)
+                                && StartsWith(Upper(Trim(Coalesce(Tag, ""))), varGcPrefixo)
+                            ) As it,
+                            With(
+                                {pos: Mid(Upper(Trim(it.Tag)), Len(varGcPrefixo) + 1)},
+                                {
+                                    Pos: pos,
+                                    Num: IfError(Value(Match(pos, "^\d+").FullMatch), Blank()),
+                                    CodAsset: it.CodAsset
+                                }
+                            )
+                        )
+                    );
+                    Set(varGcTagSugestao, Text(Coalesce(Max(colGcTagUsadas, Num), 200) + 1));
+                    Set(varGcTagPosOn, true)
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Size: =12
+                  Text: ="Posição"
+                  Visible: =!IsBlank(varGcPrefixo) && gblSEselecionada.Status <> "Finalizada"
+                  Width: =96

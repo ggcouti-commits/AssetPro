@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Inventariantes — Novo local</title>
+<!-- Estados: ?s=botao | gas | se | linha | vazio -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#348FFD;--p30:#2464B1;--p60:#153965;--pl:#EBF4FF;--n:#323130;--n30:#706F6E;--n60:#ADADAC;--bd:#C2C1C1;--nl:#EBEAEA;--ok:#2D752C;--okl:#C6E5C5}
+body{width:1366px;height:768px;overflow:hidden;background:#EBEAEA;font-family:"Open Sans","Segoe UI",Arial,sans-serif;color:var(--n);position:relative}
+.wrap{padding:20px 20px 20px 10px;display:flex;flex-direction:column;gap:20px}
+.top{height:60px;background:#fff;border-radius:15px;box-shadow:0 2px 6px #0002;display:flex;align-items:center;gap:20px;padding:10px 14px}
+.top h1{flex:1;font-size:21px}.back{font-size:26px;color:var(--p60)}
+.ob{height:40px;border:1px solid var(--p60);color:var(--p60);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.bar{display:flex;gap:20px;height:42px}
+.busca{flex:1;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:0 14px;display:flex;align-items:center;color:#888;font-size:16px}
+.f{height:40px;border-radius:10px;background:#fff;color:var(--n30);padding:0 18px;display:flex;align-items:center;gap:8px;font-size:14px}.f.on{background:var(--p30);color:#fff}
+.dot{width:10px;height:10px;border-radius:9px}
+.grp{display:flex;gap:20px;align-items:center;height:42px}
+.g{height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:14px;color:var(--n30)}.g.on{background:var(--p30);color:#fff}
+.novo{margin-left:auto;width:168px;height:40px;border-radius:10px;background:var(--p60);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.novo b{font-size:24px;font-weight:400;line-height:1}
+.lista{display:flex;flex-direction:column;gap:10px}
+.c{height:86px;background:#fff;border-radius:15px;box-shadow:0 2px 6px #0002;padding:14px 20px;display:flex;align-items:center}
+.c .t{flex:1}.c .t b{font-size:17px;color:var(--p30)}.c .t p{font-size:13px;color:var(--n30);margin-top:6px}
+.st{width:130px;height:28px;border-radius:99px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--nl);color:var(--n30)}
+.st.e{background:var(--pl);color:var(--p30)}.st.k{background:var(--okl);color:var(--ok)}
+.q{width:110px;text-align:right;color:var(--p30);font-weight:700;font-size:19px}.q small{display:block;font-size:12px;color:var(--n30);font-weight:400}
+.vazio{background:#fff;border-radius:15px;height:480px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.pop{width:860px;background:#fff;border-radius:15px;padding:24px 26px;display:flex;flex-direction:column;gap:18px}
+.h{display:flex;align-items:flex-start}.h div{flex:1}.h h2{font-size:22px;color:var(--p30)}.h p{font-size:13px;color:var(--n30);margin-top:3px}.x{font-size:24px;color:var(--n30);line-height:1}
+.row{display:grid;gap:14px}.fl label{display:block;font-size:13px;color:var(--n30);margin-bottom:6px}.fl label i{color:#A92E4C;font-style:normal}
+.in{height:40px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;display:flex;align-items:center;font-size:15px;white-space:nowrap;overflow:hidden}.in.ph{color:#949392}.in.d::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border:solid #706F6E;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tp{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.tp.on{border:2px solid var(--p30);background:var(--pl);padding:11px 15px}.tp b{font-size:15px;display:block}.tp.on b{color:var(--p30)}.tp span{font-size:12.5px;color:var(--n30)}
+.r{width:18px;height:18px;border-radius:50%;border:2px solid var(--n60);flex:none}.tp.on .r{border:6px solid var(--p30)}
+.info{background:var(--pl);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--p60)}
+.ft{display:flex;gap:12px;align-items:center;border-top:1px solid var(--nl);padding-top:18px}.ft p{flex:1;font-size:13px;color:var(--n30)}
+.ft .ob{width:130px}.ft .sv{width:170px;height:40px;border-radius:10px;background:var(--p60);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="a"></div><script>
+const s=new URLSearchParams(location.search).get('s')||'botao', gas=s==='gas';
+const F=(l,v,o={})=>`<div class="fl"><label>${l}${o.r?' <i>*</i>':''}</label><div class="in ${o.d?'d':''} ${o.p?'ph':''}">${v}</div></div>`;
+const card=(t,p,st,k,q)=>`<div class="c"><div class="t"><b>${t}</b><p>${p}</p></div><div class="st ${k}">${st}</div><div class="q">${q}<small>itens</small></div></div>`;
+const proj=gas?'Projeto Gás (exemplo)':'Projeto Elétrico (exemplo)';
+let lista= s==='vazio'?`<div class="vazio">Nenhuma subestação alocada neste projeto</div>`:`<div class="lista">${gas?
+ card('00001 — LOCAL EXEMPLO A','Local · em campo','Em campo','e','12 / 40')+card('00002 — LOCAL EXEMPLO B','Local · ainda não começada','Pendente','','0 / 18'):
+ card('SE-001 — SE EXEMPLO NORTE','Subestação · em campo','Em campo','e','34 / 120')+card('SE-002 — SE EXEMPLO SUL','Subestação · já finalizada','Finalizada','k','86 / 86')+card('SE-003 — SE EXEMPLO LESTE','Subestação · ainda não começada','Pendente','','0 / 54')}</div>`;
+let h=`<div class="wrap"><div class="top"><span class="back">←</span><h1>${proj} · Dezembro 2026</h1><div class="ob" style="width:176px">Atualizar</div><div class="ob" style="width:130px">Sair</div></div>
+<div class="bar"><div class="busca">Buscar SE ou nome da subestação</div><div class="f on">Todas</div><div class="f"><i class="dot" style="background:#F9C000"></i>Pendente</div><div class="f"><i class="dot" style="background:#348FFD"></i>Em campo</div><div class="f"><i class="dot" style="background:#40A73F"></i>Finalizada</div></div>
+<div class="grp"><div class="g on" style="width:168px">Subestações</div><div class="g" style="width:112px">Redes</div><div class="novo"><b>+</b>Novo local</div></div>${lista}</div>`;
+const head=`<div class="h"><div><h2>Novo local</h2><p>${proj}</p></div><span class="x">×</span></div>`;
+const foot=`<div class="ft"><p>O local já entra alocado para você.</p><div class="ob">Cancelar</div><div class="sv">Criar local</div></div>`;
+let b='';
+if(gas) b=`<div class="row" style="grid-template-columns:1fr 2fr">${F('Cód C.I.','00008',{r:1,p:1})}${F('OSI','Nome do local',{r:1,p:1})}</div>
+<div class="row" style="grid-template-columns:1fr 1fr 1fr">${F('Município','Selecione',{d:1,p:1})}${F('Segmento','Selecione',{d:1,p:1})}${F('Tipo de ramo','Selecione',{d:1,p:1})}</div>
+<div class="row" style="grid-template-columns:1fr 1fr">${F('X (longitude)','-38.000000',{p:1})}${F('Y (latitude)','-12.000000',{p:1})}</div>`;
+if(s==='se'||s==='linha'){const L=s==='linha';
+ b=`<div class="tipos"><div class="tp ${L?'':'on'}"><i class="r"></i><div><b>Subestação</b><span>Uma coordenada para o local todo</span></div></div><div class="tp ${L?'on':''}"><i class="r"></i><div><b>Linha</b><span>Postes e torres, uma coordenada por item</span></div></div></div>
+<div class="row" style="grid-template-columns:1fr 2fr 1fr">${F(L?'Código da linha':'Código da SE',L?'LT-001':'SE-004',{r:1,p:1})}${F('Nome',L?'Nome da linha':'Nome da subestação',{r:1,p:1})}${F('Classe de tensão','138 kV',{p:1})}</div>
+<div class="row" style="grid-template-columns:${L?'1fr 1fr':'1fr 1fr 1fr'}">${F('TI — tipo de instalação',L?'38 — LAU':'33 — SDU',{d:1})}${F('Local de instalação','0 — RD',{d:1})}${L?'':F('Arranjo físico','1 — BS',{d:1})}</div>
+${L?'<div class="info">A coordenada não é pedida aqui: cada poste ou torre recebe a sua na ficha do item.</div>':`<div class="row" style="grid-template-columns:1fr 1fr">${F('X (longitude)','-38.000000',{p:1})}${F('Y (latitude)','-12.000000',{p:1})}</div>`}`}
+if(b) h+=`<div class="mask"><div class="pop">${head}${b}${foot}</div></div>`;
+document.getElementById('a').innerHTML=h;
+</script></body></html>

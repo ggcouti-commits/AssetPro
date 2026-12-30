@@ -1,0 +1,362 @@
+# Mobile — Tela_Rendicao (lista + novo gasto)
+# 23.11.2026 · ok Fenômeno
+# HEADER (cTopoItensVisita_1 / volta / título / setor+período) — NÃO MEXER.
+# Locale PT-BR: ; e ;;
+# Lista SP: Gastos · valor = ValorGasto (texto) · ChavePix nos Inventariantes
+
+## Variáveis / coleções
+
+OnStart ou no 1º uso (se ainda não existirem no App):
+
+```
+Set(varRendModo; "LISTA");;
+Set(varRendFiltro; "Todos");;
+ClearCollect(colTipoGasto; ["ALIMENTAÇÃO"; "MOBILIDADE"; "HOTELARIA"; "OUTROS GASTOS"]);;
+```
+
+Coleção local (offline):
+
+```
+Clear(colGastosLocal);;
+IfError(LoadData(colGastosLocal; "cache_Gastos"; true); Blank());;
+```
+
+---
+
+## 0. Tela_Rendicao → OnVisible
+
+Apaga o que estiver. Cola:
+
+```
+Set(varRendModo; "LISTA");;
+Set(varRendFiltro; "Todos");;
+If(
+    Connection.Connected;
+    ClearCollect(
+        colGastosLocal;
+        Filter(
+            Gastos;
+            CodInventario = gblInventarioSelecionado.CodInventario
+                && Login = gblUsuario.Login
+        )
+    );;
+    IfError(SaveData(colGastosLocal; "cache_Gastos"); Blank());;
+    IfError(LoadData(colGastosLocal; "cache_Gastos"; true); Blank())
+);;
+Set(varRendData; Today());;
+Reset(dtpRendData);;
+Reset(inpRendValor);;
+Reset(inpRendDesc);;
+Reset(drpRendTipo);;
+Reset(addRendFoto)
+```
+
+---
+
+## Corpo — ABAIXO do header (não altera cTopoItensVisita_1)
+
+Insere irmão do header, filho da tela:
+
+`cRendCorpo` · AutoLayout Vertical · Y abaixo do topo · Height = `Parent.Height - cTopoItensVisita_1.Height` · Width = Parent.Width  
+Fill = `Cor.NeutralL95` · Padding 14 · LayoutGap 12
+
+Dentro:
+
+### A) cRendLista (Visible = varRendModo = "LISTA")
+### B) cRendNovo (Visible = varRendModo = "NOVO")
+
+---
+
+# A — LISTA
+
+### 1. cSumRend (card resumo · Horizontal 3 colunas)
+
+Height 70 · Fill `Cor.BackgroundStandard` · Radius 12 · Border `Cor.Border`
+
+Filhos (3 ModernText ou Vertical mini):
+
+**Pendentes**
+
+```
+CountRows(Filter(colGastosLocal; Status = "Pendente" || IsBlank(Status)))
+```
+
+**Aprovados**
+
+```
+CountRows(Filter(colGastosLocal; Status = "Aprovado"))
+```
+
+**Reprovados**
+
+```
+CountRows(Filter(colGastosLocal; Status = "Reprovado"))
+```
+
+Cores: Pend = `Cor.PrimaryD30` · Aprov = `Cor.SuccessD30` ou ColorFade(Success;-0.3) · Reprov = `Cor.Danger` / `Cor.DeleteD30`
+
+### 2. Chips (4 botões clássicos)
+
+`btnRendFTodos` / `btnRendFPend` / `btnRendFAprov` / `btnRendFReprov`  
+Size 12 (cabem 4). Spec completa: `Tela_Rendicao-mobile-filtro-editar.txt`
+
+OnSelect Todos:
+
+```
+Set(varRendFiltro; "Todos")
+```
+
+Pendentes: `Set(varRendFiltro; "Pendente")`  
+Aprovados: `Set(varRendFiltro; "Aprovado")`  
+Reprovados: `Set(varRendFiltro; "Reprovado")`
+
+Fill do ativo: `Cor.PrimaryL60` · Color `Cor.PrimaryD30`  
+Inativo: `Cor.BackgroundStandard` · Border `Cor.NeutralL60`
+
+### 3. galRendGastos → Items
+
+```
+SortByColumns(
+    Filter(
+        colGastosLocal;
+        varRendFiltro = "Todos"
+            || Status = varRendFiltro
+            || (varRendFiltro = "Pendente" && IsBlank(Status))
+    );
+    "DataGasto";
+    SortOrder.Descending
+)
+```
+
+Template Height ~110 · Fill card branco · Radius 12
+
+No template:
+
+| Controle | Fórmula |
+|---|---|
+| lblTipo | `ThisItem.TipoGasto` |
+| lblData | `Text(ThisItem.DataGasto; "dd/mm/yyyy")` |
+| lblStatus | `Coalesce(ThisItem.Status; "Pendente")` |
+| lblDesc | `ThisItem.Descricao` |
+| lblValor | `"R$ " & Text(Value(Substitute(Coalesce(ThisItem.ValorGasto; "0"); ","; ".")); "0.00")` |
+
+Chip status Fill:
+
+```
+Switch(
+    Coalesce(ThisItem.Status; "Pendente");
+    "Aprovado"; ColorFade(Cor.Success; 70%);
+    "Reprovado"; ColorFade(Cor.Delete; 70%);
+    Cor.NeutralL90
+)
+```
+
+### 4. btnRendNovo (FAB)
+
+Image Mundo Power ou Classic no canto inferior direito (fora da galeria, no cRendLista).
+
+Text/ícone: `+ Novo gasto`
+
+OnSelect:
+
+```
+Set(varRendModo; "NOVO");;
+Set(varRendData; Today());;
+Reset(dtpRendData);;
+Reset(inpRendValor);;
+Reset(inpRendDesc);;
+Reset(drpRendTipo);;
+Reset(addRendFoto)
+```
+
+---
+
+# B — NOVO GASTO (não mexe no header da tela)
+
+`cRendNovo` · Vertical · scroll se precisar · Visible:
+
+```
+varRendModo = "NOVO"
+```
+
+### 5. Volta do formulário (opcional se o ← do header já volta pra Home)
+
+Se quiser voltar pra lista sem sair da tela: botão “Cancelar” OnSelect:
+
+```
+Set(varRendModo; "LISTA")
+```
+
+O ← do header (`Image6_31`) continua `Navigate(Tela_Home)` — **não alterar**.
+
+### 6. Labels + inputs
+
+| Controle | Default / Items |
+|---|---|
+| dtpRendData (ModernDatePicker) | DefaultDate = `Coalesce(varRendData; Today())` · OnChange = `Set(varRendData; Self.SelectedDate)` |
+| drpRendTipo | Items = `colTipoGasto` |
+| inpRendValor | Placeholder `0,00` |
+| inpRendDesc | Multiline |
+| imgRendFotoPreview | Image · `Image = addRendFoto.Media` · Visible se Media preenchida · preview do comprovante |
+| addRendFoto | AddMedia · UseMobileCamera = false (Anexar) · ChangePictureText = "Trocar foto" |
+
+### 7. btnRendSalvar → OnSelect
+
+```
+If(
+    IsBlank(drpRendTipo.Selected)
+        || IsBlank(Trim(inpRendValor.Text));
+    Notify("Preencha tipo e valor."; NotificationType.Warning);
+    With(
+        {
+            seq:
+                Coalesce(
+                    Max(
+                        AddColumns(
+                            Filter(
+                                colGastosLocal;
+                                CodInventario = gblInventarioSelecionado.CodInventario
+                                    && Login = gblUsuario.Login
+                            );
+                            "N";
+                            IfError(
+                                Value(Last(Split(CodGasto; "-")).Value);
+                                0
+                            )
+                        );
+                        N
+                    );
+                    0
+                ) + 1;
+            cod:
+                "GASTO-"
+                    & gblInventarioSelecionado.CodInventario
+                    & "-"
+                    & gblUsuario.Login
+                    & "-"
+                    & Text(
+                        Coalesce(
+                            Max(
+                                AddColumns(
+                                    Filter(
+                                        colGastosLocal;
+                                        CodInventario = gblInventarioSelecionado.CodInventario
+                                            && Login = gblUsuario.Login
+                                    );
+                                    "N";
+                                    IfError(Value(Last(Split(CodGasto; "-")).Value); 0)
+                                );
+                                N
+                            );
+                            0
+                        ) + 1;
+                        "000"
+                    );
+            dataOk:
+                Coalesce(
+                    dtpRendData.SelectedDate;
+                    varRendData;
+                    Today()
+                );
+            valorTxt: Trim(Substitute(inpRendValor.Text; "."; ","))
+        };
+        If(
+            !Connection.Connected;
+            Collect(
+                colGastosLocal;
+                {
+                    ID: -1;
+                    Title: cod;
+                    CodGasto: cod;
+                    CodInventario: gblInventarioSelecionado.CodInventario;
+                    Login: gblUsuario.Login;
+                    UsadoPor: Coalesce(gblUsuario.UsadoPor; gblUsuario.Nome; "");
+                    DataGasto: dataOk;
+                    TipoGasto: drpRendTipo.Selected.Value;
+                    Descricao: Upper(Trim(inpRendDesc.Text));
+                    NumRefNF: Text(seq);
+                    ValorGasto: valorTxt;
+                    Status: "Pendente";
+                    AprovadoPor: "";
+                    DataAprovacao: "";
+                    MotivoReprova: "";
+                    PendenteEnvio: true
+                }
+            );;
+            IfError(SaveData(colGastosLocal; "cache_Gastos"); Blank());;
+            Notify("Sem rede. Gasto ficou na fila local."; NotificationType.Information);;
+            Set(varRendModo; "LISTA");
+            With(
+                {
+                    gravado:
+                        Patch(
+                            Gastos;
+                            Defaults(Gastos);
+                            {
+                                Title: cod;
+                                CodGasto: cod;
+                                CodInventario: gblInventarioSelecionado.CodInventario;
+                                Login: gblUsuario.Login;
+                                UsadoPor: Coalesce(gblUsuario.UsadoPor; gblUsuario.Nome; "");
+                                DataGasto: dataOk;
+                                TipoGasto: drpRendTipo.Selected.Value;
+                                Descricao: Upper(Trim(inpRendDesc.Text));
+                                NumRefNF: Text(seq);
+                                ValorGasto: valorTxt;
+                                Status: "Pendente"
+                            }
+                        )
+                };
+                Collect(
+                    colGastosLocal;
+                    {
+                        ID: gravado.ID;
+                        Title: cod;
+                        CodGasto: cod;
+                        CodInventario: gblInventarioSelecionado.CodInventario;
+                        Login: gblUsuario.Login;
+                        UsadoPor: Coalesce(gblUsuario.UsadoPor; gblUsuario.Nome; "");
+                        DataGasto: dataOk;
+                        TipoGasto: drpRendTipo.Selected.Value;
+                        Descricao: Upper(Trim(inpRendDesc.Text));
+                        NumRefNF: Text(seq);
+                        ValorGasto: valorTxt;
+                        Status: "Pendente";
+                        AprovadoPor: "";
+                        DataAprovacao: "";
+                        MotivoReprova: "";
+                        PendenteEnvio: false
+                    }
+                );;
+                IfError(SaveData(colGastosLocal; "cache_Gastos"); Blank());;
+                If(
+                    !IsBlank(addRendFoto.Media);
+                    Notify(
+                        "Gasto salvo. Anexe o comprovante pelo SharePoint se o anexo não subir neste aparelho — foto via Anexos na próxima versão se precisar.";
+                        NotificationType.Information
+                    )
+                );;
+                Notify("Gasto enviado."; NotificationType.Success);;
+                Set(varRendModo; "LISTA")
+            )
+        )
+    )
+)
+```
+
+# Foto: na 1ª entrega o Patch grava o gasto. Anexo binário no SharePoint via AddMedia é instável no mobile offline — se quiser anexo de verdade na hora, usa controle **Attachments** depois do item criado (fase 2) ou manda foto pra lista `Fotos` com `TipoFoto = "COMPROVANTE"` e `CodAsset = CodGasto`. Diz se prefere essa 2ª via que eu te passo o bloco.
+
+### 8. Hint abaixo do Salvar
+
+```
+"Sem rede: fica na fila local. Com rede: sobe na lista Gastos."
+```
+
+---
+
+## Teste
+
+1. Home → Rendição de gastos → vê header intacto + lista.
+2. Novo gasto → ALIMENTAÇÃO · 88,50 · obs · Salvar.
+3. Volta lista com Pendente.
+4. Desktop (depois de montar) vê o mesmo gasto.

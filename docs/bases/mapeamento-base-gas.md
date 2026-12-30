@@ -24,8 +24,8 @@
 | SEGMENTO | local | `Segmento` (coluna nova) | Lista: AUTOMOTIVO…GERAÇÃO |
 | UC | item | `CodTUC` | Código **por empresa** |
 | DESCRIÇÃO TIPO UNIDADE DE CADASTRO | item | `DescricaoTUC` | Ex.: ERPM |
-| DESCRIÇÃO RESUMIDA DO BEM | item | lista / `DescricaoBem` curta | Catálogo LISTA |
-| DESCRIÇÃO TÉCNICA COMPLEMENTAR | item | complementar | Opcional em campo; escritório concatena |
+| DESCRIÇÃO RESUMIDA DO BEM | item | lista / `DescricaoBem` curta | Catálogo LISTA — inclui **OUTROS** |
+| DESCRIÇÃO TÉCNICA COMPLEMENTAR | item | complementar | Livre ao lado; se `OUTROS`, especifica o que é |
 | DIÂMETRO | item | Diâmetro | Lista pol + mm (LISTA) |
 | CLASSE DE PRESSÃO | item | ClassePressao | Lista 100…1000 |
 | TIPO DE TRAMO | **local** (`Subestacoes`) | `Tramo` | SIMPLES / DUPLO / TRIPLO — Fenômeno 07.11.2026: tipo de ramo da **localidade**, não do item (na planilha vem repetido por linha) |
@@ -33,9 +33,9 @@
 | UNIDADE DE MEDIDA | item | Unidade | UN, CJ, M, M² |
 | ELEGÍVEL / RESERVA | item | Elegivel / Reserva | SIM/NÃO |
 | FABRICANTE / MODELO / SÉRIE / ANO | item | iguais elétrica | |
-| TAG | item | Tag | Às vezes vem |
-| NÚMERO DE PATRIMÔNIO | item | Imobilizado / patrimônio | |
-| COORDENADA X / Y | **item** na amostra | CoordX / CoordY | Repetidas no local ACRINOR — confirmar se local ou item |
+| TAG | item | Tag | Campo distinto do patrimônio |
+| NÚMERO DE PATRIMÔNIO | item | **`IdUC`** | Plaqueta / código de patrimônio. UI: rótulo "NÚMERO DE PATRIMÔNIO". **Não** unificar com Tag nem com `Imobilizado`. |
+| COORDENADA X / Y | SE/local → `Subestacoes`; Rede → item | CoordX / CoordY | Fenômeno 23.11.2026: subestação/local = coord do local; rede = coord do item |
 | OBSERVAÇÃO | item | Observacoes | |
 
 ## Aba LISTA (catálogos)

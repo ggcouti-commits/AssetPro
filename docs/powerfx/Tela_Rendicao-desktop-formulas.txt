@@ -1,0 +1,316 @@
+# Desktop — Tela_Rendição (aprovar / reprovar)
+# 23.11.2026 · ok Fenômeno
+# Tira “Em construção”. Menu Key = rendicao (ver rendicao-menu-desktop.txt).
+# Planilha (flxExportarRendicao) = próxima etapa — botão avisa por enquanto.
+# Locale PT-BR: ; e ;;
+# Nome do projeto: LookUp(Campanhas / colCampanhas) — sem coluna NomeInventario em Gastos.
+
+## Limpeza
+
+No `Container1_3` (área branca grande):
+
+1. Apaga `imgEmConstrucao`
+2. Apaga `Text1` (“Em construção”)
+3. Monta o layout abaixo nesse container (Vertical → Horizontal 300 + 1fr)
+
+Mantém o header `Container3_3` com título “Rendição de gastos”.  
+Opcional: acrescenta subtítulo `Escritório aprova · Mobile lança` e botão **Atualizar**.
+
+---
+
+## Vars (OnVisible da tela)
+
+```
+Set(varRendProj; Coalesce(varRendProj; First('Campanhas ').CodInventario));;
+Set(varRendLogin; Blank());;
+Set(varRendAba; "Pendente");;
+ClearCollect(
+    colRendGastos;
+    Filter(Gastos; CodInventario = varRendProj)
+);;
+ClearCollect(
+    colRendFotos;
+    Filter(
+        Fotos;
+        TipoFoto = "COMPROVANTE"
+            && CodInventario = varRendProj
+    )
+);;
+ClearCollect(
+    colRendInvent;
+    ForAll(
+        Distinct(
+            Filter(Gastos; CodInventario = varRendProj);
+            Login
+        ) As d;
+        {
+            Login: d.Value;
+            UsadoPor:
+                Coalesce(
+                    LookUp(Inventariantes; Login = d.Value; UsadoPor);
+                    d.Value
+                );
+            QtdPend:
+                CountRows(
+                    Filter(
+                        Gastos;
+                        CodInventario = varRendProj
+                            && Login = d.Value
+                            && (Status = "Pendente" || IsBlank(Status))
+                    )
+                );
+            QtdAprov:
+                CountRows(
+                    Filter(
+                        Gastos;
+                        CodInventario = varRendProj
+                            && Login = d.Value
+                            && Status = "Aprovado"
+                    )
+                )
+        }
+    )
+)
+```
+
+# Se `Campanhas ` (com espaço) for o nome da fonte no Desktop, mantém. Senão usa o nome exato do conector.
+
+### btnRendAtualizar → OnSelect
+
+Mesmo bloco do OnVisible (Refresh + ClearCollect).
+
+```
+Refresh(Gastos);;
+Refresh(Inventariantes);;
+// + ClearCollects do OnVisible
+```
+
+---
+
+## Esquerda — projeto + inventariantes
+
+### 1. drpRendProj / cmbRendProj
+
+Items:
+
+```
+SortByColumns(
+    Filter('Campanhas '; Status <> "Concluído");
+    "NomeInventario";
+    SortOrder.Ascending
+)
+```
+
+Display: `NomeInventario & " · " & Periodo`  
+OnChange:
+
+```
+Set(varRendProj; Self.Selected.CodInventario);;
+Set(varRendLogin; Blank());;
+// remontar colRendGastos + colRendInvent (mesmo ClearCollect do OnVisible)
+```
+
+### 2. KPIs do projeto (3 mini cards)
+
+Pend / Aprov / Reprov com CountRows em `colRendGastos`.
+
+### 3. galRendInvent → Items
+
+```
+SortByColumns(colRendInvent; "UsadoPor"; SortOrder.Ascending)
+```
+
+OnSelect:
+
+```
+Set(varRendLogin; ThisItem.Login);;
+Set(varRendAba; "Pendente")
+```
+
+Mostra `UsadoPor`, `Login`, chip com `QtdPend & " pend."`
+
+---
+
+## Direita — gastos do inventariante
+
+Visible do painel: `!IsBlank(varRendLogin)`
+
+### 4. Cabeçalho pessoa
+
+```
+Coalesce(
+    LookUp(Inventariantes; Login = varRendLogin; UsadoPor);
+    varRendLogin
+)
+```
+
+Meta:
+
+```
+varRendLogin
+    & " · "
+    & Coalesce(
+        LookUp('Campanhas '; CodInventario = varRendProj; NomeInventario);
+        varRendProj
+    )
+```
+
+Banco:
+
+```
+"CNPJ "
+    & Coalesce(LookUp(Inventariantes; Login = varRendLogin; CNPJ); "—")
+    & " · Ag. "
+    & Coalesce(LookUp(Inventariantes; Login = varRendLogin; Agencia); "—")
+    & " · Conta "
+    & Coalesce(LookUp(Inventariantes; Login = varRendLogin; Conta); "—")
+    & " · PIX "
+    & Coalesce(LookUp(Inventariantes; Login = varRendLogin; ChavePix); "—")
+```
+
+### 5. Abas
+
+`btnRendAbaPend` / `Aprov` / `Reprov` / `Todos` → `Set(varRendAba; "Pendente")` etc.  
+Todos = `Set(varRendAba; "Todos")`
+
+### 6. btnRendPlanilha (Mundo Power)
+
+OnSelect (enquanto não existe o fluxo):
+
+```
+If(
+    CountRows(
+        Filter(
+            colRendGastos;
+            Login = varRendLogin && Status = "Aprovado"
+        )
+    ) = 0;
+    Set(varToastMsg; "Não há gastos aprovados para exportar.");;
+    Set(varToastTipo; "WARN");;
+    Set(varToastOn; false);;
+    Set(varToastOn; true);
+    Set(varToastMsg; "Planilha: fluxo flxExportarRendicao na próxima etapa.");;
+    Set(varToastTipo; "OK");;
+    Set(varToastOn; false);;
+    Set(varToastOn; true)
+)
+```
+
+### 7. galRendItens → Items
+
+```
+SortByColumns(
+    Filter(
+        colRendGastos;
+        Login = varRendLogin
+            && (
+                varRendAba = "Todos"
+                || Status = varRendAba
+                || (varRendAba = "Pendente" && IsBlank(Status))
+            )
+    );
+    "DataGasto";
+    SortOrder.Descending
+)
+```
+
+Card: data · TipoGasto · Descricao · ValorGasto · thumb anexos se `{HasAttachments}`
+
+### 8. btnAprovar (no template) → OnSelect
+
+Visible só se `Coalesce(ThisItem.Status; "Pendente") = "Pendente"`
+
+```
+Patch(
+    Gastos;
+    LookUp(Gastos; ID = ThisItem.ID);
+    {
+        Status: "Aprovado";
+        AprovadoPor: User().FullName;
+        DataAprovacao: Text(Now(); "yyyy-mm-dd hh:mm")
+    }
+);;
+Patch(
+    colRendGastos;
+    LookUp(colRendGastos; ID = ThisItem.ID);
+    {
+        Status: "Aprovado";
+        AprovadoPor: User().FullName;
+        DataAprovacao: Text(Now(); "yyyy-mm-dd hh:mm")
+    }
+);;
+Set(varToastMsg; "Gasto aprovado.");;
+Set(varToastTipo; "OK");;
+Set(varToastOn; false);;
+Set(varToastOn; true)
+```
+
+### 9. btnReprovar → OnSelect
+
+```
+Patch(
+    Gastos;
+    LookUp(Gastos; ID = ThisItem.ID);
+    {
+        Status: "Reprovado";
+        AprovadoPor: User().FullName;
+        DataAprovacao: Text(Now(); "yyyy-mm-dd hh:mm")
+    }
+);;
+Patch(
+    colRendGastos;
+    LookUp(colRendGastos; ID = ThisItem.ID);
+    {
+        Status: "Reprovado";
+        AprovadoPor: User().FullName;
+        DataAprovacao: Text(Now(); "yyyy-mm-dd hh:mm")
+    }
+);;
+Set(varToastMsg; "Gasto reprovado.");;
+Set(varToastTipo; "WARN");;
+Set(varToastOn; false);;
+Set(varToastOn; true)
+```
+
+### 10. Total da aba
+
+```
+"Total da aba R$ "
+    & Text(
+        Sum(
+            Filter(
+                colRendGastos;
+                Login = varRendLogin
+                    && (
+                        varRendAba = "Todos"
+                        || Status = varRendAba
+                        || (varRendAba = "Pendente" && IsBlank(Status))
+                    )
+            );
+            Value(Substitute(Coalesce(ValorGasto; "0"); ","; "."))
+        );
+        "0.00"
+    )
+```
+
+---
+
+## Depositos + Fechamentos (montado 26.11.2026)
+
+- Coleções: `colRendDepositos`, `colRendFechamentos`, `colRendFotos` (COMPROVANTE **ou** DEPOSITO), `colRendInvent` = union logins gasto+depósito.
+- Card `cRendSaldo`: Depositado · Aprovado · Saldo (A reaver / A devolver / Quitado) + `btnRendFecharSaldo` / DescontadoNF / Devolvido.
+- Aba `Depositos` + `btnRendNovoDep` → popup `cPopNovoDep` (data, valor, desc, `attRendDepFoto` → `Fotos` TipoFoto DEPOSITO).
+- `btnRendAtualizar`: Refresh Gastos + Inventariantes + Fotos + Depositos + Fechamentos.
+
+Spec SP: `docs/sharepoint/colunas-gastos.md` §§ B2–B3.
+
+---
+
+## Teste
+
+1. Menu Rendição abre a tela (Key `rendicao`).
+2. Escolhe projeto → lista inventariantes com pendências.
+3. Aprova um gasto → some da aba Pendentes / vai pra Aprovados.
+4. Mobile lista atualiza depois de Atualizar / OnVisible.
+5. Aba Depósitos → + Depósito (com foto) → aparece na lista e sobe o card Depositado.
+6. Fechar saldo → linha em `Fechamentos`; Descontado NF / Devolvido muda o chip.

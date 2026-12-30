@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mockup: Corrigir Cód C.I.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px 'Open Sans','Segoe UI',sans-serif;color:#323130;background:#EBEAEA;min-height:100vh}
+[hidden]{display:none!important}
+header{background:#153965;color:#fff;height:56px;display:flex;align-items:center;padding:0 24px;font-size:18px;font-weight:700}
+main{padding:20px 24px;display:grid;gap:12px}
+.loc{background:#fff;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.loc b{display:block;color:#153965}.loc small{color:#706F6E}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:12px;overflow:auto}
+.card{background:#fff;border-radius:15px;padding:18px;width:860px;max-width:100%}
+#pCor .card,#pFim .card{width:640px}
+h1{font-size:20px;color:#2464B1;margin:0 0 6px}p{margin:0 0 12px;color:#5b5a59;font-size:13px;line-height:1.45}
+.row{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.f{flex:1;min-width:150px}.f2{flex:2}
+label.l{display:block;font-size:12px;color:#5b5a59;margin-bottom:5px}
+input[type=text],.v{width:100%;height:36px;border:1px solid #C2C1C1;border-radius:8px;padding:0 10px;font:inherit;background:#fff;display:flex;align-items:center}
+.v{background:#F5F5F5}input:focus-visible,button:focus-visible{outline:2px solid #348FFD;outline-offset:2px}
+button{height:36px;border-radius:10px;border:1px solid #2464B1;background:#fff;color:#2464B1;font:600 13px 'Open Sans','Segoe UI',sans-serif;padding:0 18px;cursor:pointer}
+button.p{background:#153965;border-color:#153965;color:#fff}button:disabled{background:#EBEAEA;border-color:#EBEAEA;color:#706F6E;cursor:not-allowed}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.cod{display:flex;gap:6px}.cod button{padding:0 12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:7px 4px;border-bottom:1px solid #EBEAEA}td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.warn{background:#FFF7DB;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px;line-height:1.45}
+.warn label{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}
+.err{color:#B3261E;font-size:12px;min-height:18px;margin-top:4px}
+</style></head><body>
+<header>Asset Pro · Locais (gás)</header>
+<main><div class="loc"><div><b>LOCAL EXEMPLO</b><small>Cód C.I. <span class="cur">PROV-001</span></small></div><button onclick="show('pEd')">Editar</button></div>
+<div class="loc"><div><b>OUTRO LOCAL</b><small>Cód C.I. 00008</small></div><button disabled>Editar</button></div></main>
+
+<div class="mask" id="pEd"><div class="card" role="dialog" aria-label="Editar local"><h1>Editar local</h1>
+<p>Para trocar o código, use Corrigir. Salvar altera nome, município, segmento, tramo, coordenadas e inventariante.</p>
+<div class="row"><div class="f f2"><label class="l">Cód C.I.</label><div class="cod"><div class="v cur">PROV-001</div><button onclick="abrir()">Corrigir</button></div></div>
+<div class="f f2"><label class="l">OSI</label><div class="v" style="background:#fff">LOCAL EXEMPLO</div></div><div class="f"><label class="l">Município</label><div class="v" style="background:#fff">SALVADOR</div></div></div>
+<div class="row"><div class="f"><label class="l">Segmento</label><div class="v" style="background:#fff">INDUSTRIAL</div></div><div class="f"><label class="l">Tipo de tramo</label><div class="v" style="background:#fff">DUPLO</div></div><div class="f"><label class="l">Coord X</label><div class="v" style="background:#fff"></div></div><div class="f"><label class="l">Coord Y</label><div class="v" style="background:#fff"></div></div></div>
+<div class="row"><div class="f"><label class="l">Inventariante</label><div class="v" style="background:#fff">Inventariante Exemplo</div></div></div>
+<div class="acts"><button onclick="show('')">Cancelar</button><button class="p" onclick="show('')">Salvar</button></div></div></div>
+
+<div class="mask" id="pCor" hidden><div class="card" role="dialog" aria-label="Corrigir Cód C.I."><h1>Corrigir Cód C.I.</h1>
+<p>LOCAL EXEMPLO</p>
+<div class="row" style="margin-bottom:4px"><div class="f"><label class="l">Código atual</label><div class="v cur">PROV-001</div></div>
+<div class="f"><label class="l" for="novo">Código correto</label><input type="text" id="novo" oninput="val()" autocomplete="off"><div class="err" id="err" role="alert"></div></div></div>
+<label class="l">O que será atualizado</label>
+<table><tr><td>Itens do inventário</td><td>42</td></tr><tr><td>Destes, sobras e TAGs com o código antigo</td><td>9</td></tr><tr><td>Fotos</td><td>118</td></tr><tr><td>Alocações</td><td>1</td></tr><tr><td>Pastas de fotos</td><td>do local e das sobras</td></tr></table>
+<div class="warn"><label><input type="checkbox" id="ok" onchange="val()"><span>Confirmo que todos os tablets já enviaram os dados deste local.</span></label></div>
+<div class="acts"><button onclick="show('pEd')">Cancelar</button><button class="p" id="go" onclick="fim()" disabled>Corrigir código</button></div></div></div>
+
+<div class="mask" id="pFim" hidden><div class="card" role="dialog" aria-label="Correção do Cód C.I.">
+<div id="and"><h1>Correção em andamento</h1>
+<p>LOCAL EXEMPLO: de <b>PROV-001</b> para <b class="nv">03225</b>.</p>
+<p>Você pode fechar esta janela e continuar usando o app. O código do local só muda na lista quando a correção terminar.</p>
+<div class="warn">Não lance itens nem fotos neste local até a correção terminar.</div>
+<div class="acts"><button onclick="show('')">Fechar</button><button class="p" onclick="concluir()">Atualizar</button></div></div>
+<div id="fal" hidden><h1 style="color:#B3261E">A correção não terminou</h1>
+<p>LOCAL EXEMPLO: de <b>PROV-001</b> para <b class="nv">03225</b>.</p>
+<table><tr><td>Parou em</td><td>Pastas de fotos</td></tr><tr><td>Motivo</td><td>Já existe uma pasta com o código novo</td></tr></table>
+<p style="margin-top:12px">O local continua com o código antigo. Resolva o motivo acima e tente de novo: só o que faltou será corrigido.</p>
+<div class="warn">Não lance itens nem fotos neste local até a correção terminar.</div>
+<div class="acts"><button onclick="show('')">Fechar</button><button class="p" onclick="tentou=true;est('and')">Tentar de novo</button></div></div>
+<div id="con" hidden><h1>Código corrigido</h1>
+<p>LOCAL EXEMPLO: de <b>PROV-001</b> para <b class="nv">03225</b>.</p>
+<div class="warn">Baixe os dados de novo nos tablets antes de voltar a este local.</div>
+<div class="acts"><button class="p" onclick="show('')">Fechar</button></div></div>
+</div></div>
+<script>
+const $=i=>document.getElementById(i);
+function show(id){['pEd','pCor','pFim'].forEach(x=>$(x).hidden=x!==id)}
+function abrir(){$('novo').value='';$('ok').checked=false;val();show('pCor')}
+function val(){const c=$('novo').value.trim().toUpperCase(),a=document.querySelector('.cur').textContent;
+const e=c==='00008'?'Já existe um local com este código neste projeto.':c&&c===a?'Digite um código diferente do atual.':'';
+$('err').textContent=e;$('go').disabled=!c||!!e||!$('ok').checked}
+let tentou=false;
+function est(id){['and','fal','con'].forEach(x=>$(x).hidden=x!==id)}
+function fim(){const c=$('novo').value.trim().toUpperCase();document.querySelectorAll('.nv').forEach(x=>x.textContent=c);tentou=false;est('and');show('pFim')}
+function concluir(){const c=$('novo').value.trim().toUpperCase();if(c==='99999'&&!tentou){est('fal');return}document.querySelectorAll('.cur').forEach(x=>x.textContent=c);est('con')}
+const h=location.hash;if(h==='#2'||h==='#3'){abrir();$('novo').value=h==='#2'?'03225':'00008';$('ok').checked=true;val()}
+if(h==='#4'||h==='#5'){$('novo').value='03225';fim();if(h==='#5')est('fal')}
+</script></body></html>

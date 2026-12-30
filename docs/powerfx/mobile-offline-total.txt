@@ -539,6 +539,56 @@ If(
         );;
         IfError(SaveData(colInventariantes; "cache_Inventariantes"); Blank());;
 
+        // —— Locais criados no aparelho e ainda não enviados ——
+        ClearCollect(
+            colLocaisAindaPend;
+            ShowColumns(
+                Filter(
+                    AddColumns(
+                        colSubestacoes;
+                        marcaPend; If(
+                            PendenteCriacao || Coalesce(ID; -1) = 0;
+                            "sim";
+                            "nao"
+                        )
+                    );
+                    marcaPend = "sim"
+                );
+                ID;
+                CodInventario;
+                CodSE;
+                NomeSE;
+                SubODI;
+                Regional;
+                Municipio;
+                UF;
+                TI;
+                CM;
+                Status;
+                Segmento;
+                Tramo;
+                CoordX;
+                CoordY;
+                ClasseTensao;
+                ArranjoFisico;
+                LocalInstalacao;
+                PendenteCriacao
+            )
+        );;
+        ClearCollect(
+            colAlocAindaPend;
+            Filter(
+                colAlocacoes As aloc;
+                !IsBlank(
+                    LookUp(
+                        colLocaisAindaPend;
+                        CodSE = aloc.CodSE
+                        && CodInventario = aloc.CodInventario
+                    )
+                )
+            )
+        );;
+
         // —— Alocacoes ativas (todas; Entrar / galeria recortam por Login) ——
         ClearCollect(
             colAlocacoes;
@@ -550,6 +600,20 @@ If(
                     CodSE: Text(a.CodSE);
                     Ativo: Text(a.Ativo)
                 }
+            )
+        );;
+        Collect(
+            colAlocacoes;
+            Filter(
+                colAlocAindaPend As aloc;
+                IsBlank(
+                    LookUp(
+                        colAlocacoes;
+                        Login = aloc.Login
+                        && CodSE = aloc.CodSE
+                        && CodInventario = aloc.CodInventario
+                    )
+                )
             )
         );;
         IfError(SaveData(colAlocacoes; "cache_Alocacoes"); Blank());;
@@ -669,6 +733,19 @@ If(
                         LocalInstalacao: Coalesce(s.LocalInstalacao; 0);
                         PendenteCriacao: false
                     }
+                )
+            )
+        );;
+        Collect(
+            colSubestacoes;
+            Filter(
+                colLocaisAindaPend As loc;
+                IsBlank(
+                    LookUp(
+                        colSubestacoes;
+                        CodSE = loc.CodSE
+                        && CodInventario = loc.CodInventario
+                    )
                 )
             )
         );;

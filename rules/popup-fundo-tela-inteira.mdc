@@ -1,0 +1,23 @@
+---
+description: Todo popup nasce dentro de um container de tela inteira com fundo RGBA(0; 0; 0; 0,6)
+alwaysApply: true
+---
+
+# Popup: sempre dentro de um fundo de tela inteira
+
+Decisão 18.12.2026 (Fenômeno). Vale para todo popup, painel ou confirmação novo, em qualquer app.
+
+## Estrutura
+
+1. **Container de fora** (fundo), no nível da tela. Nome do popup + `Out` (ex.: `cGcDesmembrarOut`).
+   - `GroupContainer`, `ManualLayout`, `DropShadow.None`, quatro raios em `0`
+   - `Width` = `Parent.Width` · `Height` = `Parent.Height` · `X` e `Y` em 0
+   - `Fill` = `RGBA(0; 0; 0; 0,6)` (no YAML: `RGBA(0, 0, 0, 0.6)`)
+   - `Visible` = a condição de abrir o popup. Fica **só aqui**.
+2. **Container do popup** (ex.: `cGcDesmembrar`), filho do fundo.
+   - Centralizado: `X` = `(Parent.Width - Self.Width)/2` · `Y` = `(Parent.Height - Self.Height)/2`
+   - Sem `Visible` próprio: segue o do fundo.
+
+O `RGBA` do fundo é exceção combinada à regra de `cores-formulas.mdc`.
+
+Modelo: `docs/powerfx/inv-gas-desmembrar/cGcDesmembrar.yaml`.

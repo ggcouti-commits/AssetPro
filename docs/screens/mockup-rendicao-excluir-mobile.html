@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile — Confirmar exclusão do gasto</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#E8ECF0;color:#1a1a1a;padding:22px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#348FFD;margin-bottom:6px}
+  h1{font-size:20px;font-weight:650;margin-bottom:6px}
+  .lead{font-size:13.5px;color:#3d444e;margin-bottom:14px;max-width:760px;line-height:1.5}
+  .lead b{color:#1a1a1a}
+  .cap{font-size:10.5px;font-weight:700;letter-spacing:.4px;color:#348FFD;text-transform:uppercase;margin-bottom:8px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+
+  .phone{
+    width:390px;height:844px;background:#F4F6F8;border-radius:28px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(18,59,110,.16);display:flex;flex-direction:column;position:relative;
+  }
+  .hd{background:#1B4C86;color:#fff;padding:18px 16px 16px}
+  .back{font-size:22px;line-height:1;margin-bottom:8px;opacity:.95}
+  .hdt{font-size:22px;font-weight:700}
+  .hds{font-size:13px;margin-top:4px;opacity:.92}
+  .mbody{padding:14px;display:flex;flex-direction:column;gap:12px;flex:1;filter:blur(1.2px);opacity:.55}
+  .mtop{display:flex;align-items:center;justify-content:space-between}
+  .mtitle{font-size:18px;font-weight:700;color:#1B3E6F}
+  .chip{height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;background:#EBEAEA;color:#706F6E}
+  .mphoto{
+    height:180px;border-radius:12px;border:1px solid #E1E5EA;
+    background:repeating-linear-gradient(45deg,#E8EEF6 0 12px,#F4F7FB 12px 24px);
+    display:flex;align-items:center;justify-content:center;color:#4A5A6E;font-weight:700;
+  }
+  .val{font-size:22px;font-weight:700;color:#2464B1}
+  .acts{display:flex;gap:10px;margin-top:auto}
+  .mbtn{flex:1;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:1px solid #E1E5EA;background:#fff}
+  .mbtn.del{border-color:#C23934;background:#FDEBEA;color:#C23934}
+
+  .scrim{
+    position:absolute;inset:0;background:rgba(16,24,40,.48);
+    z-index:5;
+  }
+  .sheet{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:calc(100% - 40px);max-width:340px;background:#fff;border-radius:16px;
+    box-shadow:0 16px 40px rgba(16,24,40,.28);padding:18px 16px 16px;
+  }
+  .sh-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+  .icon{
+    width:48px;height:48px;border-radius:14px;background:#FDEBEA;flex:0 0 48px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .icon svg{width:24px;height:24px;stroke:#C23934;fill:none;stroke-width:2}
+  .st{font-size:17px;font-weight:700;color:#1B3E6F;line-height:1.25}
+  .ss{font-size:13px;color:#3d444e;margin-top:6px;line-height:1.45}
+
+  .sum{
+    border:1px solid #EDF0F3;border-radius:12px;background:#F7FAFD;padding:12px;
+    display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-bottom:12px;
+  }
+  .sl{font-size:10px;font-weight:700;letter-spacing:.4px;color:#706F6E;text-transform:uppercase}
+  .sv{font-size:13.5px;font-weight:600;color:#2A3138}
+  .sv.big{font-size:18px;font-weight:700;color:#2464B1}
+  .chip2{height:22px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;background:#EBEAEA;color:#706F6E;display:inline-flex;align-items:center}
+
+  .warn{
+    background:#FDEBEA;color:#C23934;border-radius:10px;padding:10px 12px;
+    font-size:12.5px;font-weight:600;line-height:1.4;margin-bottom:14px;
+  }
+  .bf{display:flex;gap:10px}
+  .b{flex:1;height:48px;border-radius:14px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+  .b.cancel{background:#fff;border:1px solid #C5D4E6;color:#1B4C86}
+  .b.ok{background:#C23934;color:#fff;border:1px solid #C23934}
+</style>
+</head>
+<body>
+<div class="kicker">MOBILE · CONFIRMAÇÃO</div>
+<h1>Popup — Excluir gasto?</h1>
+<p class="lead">No detalhe do gasto, toque em <b>Excluir</b> → popup <b>centralizado</b> (igual espírito do Desktop). <b>Cancelar</b> fecha só a confirmação. <b>Excluir gasto</b> remove e volta pra lista.</p>
+
+<div class="row">
+  <div>
+    <div class="cap">Proposta — card centralizado</div>
+    <div class="phone" id="mob-excluir">
+      <div class="hd">
+        <div class="back">←</div>
+        <div class="hdt">Rendição de gastos</div>
+        <div class="hds">SULGIPE 2026-11</div>
+      </div>
+      <div class="mbody">
+        <div class="mtop">
+          <div class="mtitle">Detalhe do gasto</div>
+          <span class="chip">Pendente</span>
+        </div>
+        <div class="mphoto">Comprovante</div>
+        <div>Data: 18/11/2026</div>
+        <div>Tipo: ALIMENTAÇÃO</div>
+        <div class="val">R$ 86,40</div>
+        <div class="acts">
+          <div class="mbtn">← Voltar</div>
+          <div class="mbtn del">Excluir</div>
+        </div>
+      </div>
+
+      <div class="scrim">
+        <div class="sheet">
+          <div class="sh-top">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </div>
+            <div>
+              <div class="st">Excluir este gasto?</div>
+              <div class="ss">Essa ação não dá pra desfazer. O comprovante e o registro saem da rendição.</div>
+            </div>
+          </div>
+          <div class="sum">
+            <div>
+              <div class="sl">Gasto</div>
+              <div class="sv">18/11/2026 · ALIMENTAÇÃO</div>
+            </div>
+            <span class="chip2">Pendente</span>
+            <div>
+              <div class="sl">Descrição</div>
+              <div class="sv">Almoço equipe SE Centro</div>
+            </div>
+            <div class="sv big">R$ 86,40</div>
+          </div>
+          <div class="warn">Confirme só se tiver certeza de que este lançamento não deve existir.</div>
+          <div class="bf">
+            <div class="b cancel">Cancelar</div>
+            <div class="b ok">🗑 Excluir gasto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

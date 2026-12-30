@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile — Rendição · botão Atualizar (2 opções)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#E8ECF0;padding:28px;color:#1a1a1a}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#348FFD;margin-bottom:6px}
+  h1{font-size:22px;font-weight:650;margin-bottom:6px}
+  .lead{font-size:13.5px;color:#3d444e;line-height:1.55;max-width:900px;margin-bottom:20px}
+  .lead b{color:#1a1a1a}
+  .row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .cap{font-size:11px;font-weight:700;letter-spacing:.5px;color:#348FFD;text-transform:uppercase;margin-bottom:8px}
+  .note{font-size:12.5px;color:#3d444e;max-width:390px;line-height:1.45;margin-top:12px}
+  .note b{color:#1a1a1a}
+  .phone{
+    width:390px;height:760px;background:#F4F6F8;border-radius:28px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(18,59,110,.16);display:flex;flex-direction:column;position:relative
+  }
+  .hd{background:#1B4C86;color:#fff;padding:16px 16px 14px;position:relative}
+  .hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .back{font-size:26px;line-height:1;opacity:.95;width:36px}
+  .hdt{font-size:24px;font-weight:700;letter-spacing:-.2px;margin-top:2px}
+  .hds{font-size:14px;margin-top:6px;opacity:.92;display:flex;align-items:center;gap:6px}
+  .refresh-hd{
+    width:40px;height:40px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;margin-top:2px;box-shadow:0 0 0 3px rgba(255,200,80,.55)
+  }
+  .refresh-hd svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .body{padding:14px 14px 100px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:hidden}
+  .sum{
+    background:#fff;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center;
+    box-shadow:0 1px 2px rgba(16,24,40,.06);border:1px solid #E1E5EA
+  }
+  .sum.plain{grid-template-columns:1fr 1fr 1fr}
+  .sk{font-size:11px;font-weight:700;color:#6B7683;letter-spacing:.2px}
+  .sv{font-size:26px;font-weight:700;margin-top:2px;line-height:1}
+  .sv.a{color:#2464B1}.sv.g{color:#2D752C}.sv.r{color:#C23934}
+  .refresh-kpi{
+    width:44px;height:44px;border-radius:12px;border:1.5px solid #C2C1C1;background:#F7F8FA;
+    display:flex;align-items:center;justify-content:center;justify-self:end;
+    box-shadow:0 0 0 3px rgba(255,180,40,.65)
+  }
+  .refresh-kpi svg{width:22px;height:22px;stroke:#1B4C86;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .chips{display:flex;gap:8px;flex-wrap:nowrap;overflow:hidden}
+  .chip{
+    border:1px solid #C2C1C1;background:#fff;color:#3d444e;border-radius:22px;
+    padding:9px 12px;font-size:13px;font-weight:600;white-space:nowrap
+  }
+  .chip.on{background:#AED2FE;color:#153965;border-color:#71B1FE}
+  .card{
+    background:#fff;border:1px solid #C2C1C1;border-radius:12px;padding:14px 14px 12px;
+    position:relative;min-height:138px;overflow:hidden
+  }
+  .bar{position:absolute;left:0;top:0;bottom:0;width:5px;background:#AEB6C0}
+  .bar.ok{background:#40A73F}
+  .ctype{font-size:17px;font-weight:700;color:#1B3E6F;padding-left:6px}
+  .cdate{font-size:13px;color:#6B7683;margin-top:2px;padding-left:6px}
+  .cdesc{font-size:14px;color:#6B7683;margin-top:10px;padding-left:6px}
+  .cval{font-size:20px;font-weight:700;color:#1B3E6F;margin-top:10px;padding-left:6px}
+  .pill{
+    position:absolute;top:14px;right:14px;border-radius:16px;font-size:12px;font-weight:700;
+    padding:6px 12px;background:#EBEAEA;color:#706F6E
+  }
+  .pill.ok{background:#C6E5C5;color:#2D752C}
+  .acts{position:absolute;right:14px;bottom:12px;display:flex;gap:8px}
+  .act{
+    width:42px;height:42px;border:1px solid #C2C1C1;border-radius:10px;background:#fff;
+    display:flex;align-items:center;justify-content:center
+  }
+  .act svg{width:20px;height:20px;stroke:#706F6E;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .novo{
+    position:absolute;left:14px;right:14px;bottom:18px;height:64px;border-radius:14px;background:#2464B1;color:#fff;
+    font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px
+  }
+  .callout{
+    position:absolute;z-index:5;background:#FFF7E0;border:1.5px solid #E8A317;color:#5C3B00;
+    font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;white-space:nowrap;
+    box-shadow:0 4px 12px rgba(0,0,0,.12)
+  }
+  .callout::after{
+    content:"";position:absolute;width:8px;height:8px;background:#FFF7E0;border-right:1.5px solid #E8A317;border-bottom:1.5px solid #E8A317;
+    transform:rotate(45deg)
+  }
+  .c-a{top:58px;right:12px}
+  .c-a::after{top:-5px;right:18px;transform:rotate(-135deg)}
+  .c-b{top:108px;right:8px}
+  .c-b::after{top:-5px;right:22px;transform:rotate(-135deg)}
+</style>
+</head>
+<body>
+  <div class="kicker">MOBILE · TELA_RENDICAO · COMPARAÇÃO</div>
+  <h1>Onde fica o botão Atualizar?</h1>
+  <p class="lead">Mesma ação nos dois: <b>Refresh(Gastos)</b> + remonta a lista do inventariante logado. Diferença só de lugar. Halo amarelo = onde o botão entra.</p>
+
+  <div class="row">
+    <div>
+      <div class="cap">A · No header (direita)</div>
+      <div class="phone" id="opt-a">
+        <div class="callout c-a">Atualizar</div>
+        <div class="hd">
+          <div class="hd-top">
+            <div>
+              <div class="back">←</div>
+              <div class="hdt">Rendição de gastos</div>
+            </div>
+            <div class="refresh-hd" title="Atualizar">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><polyline points="21 3 21 9 15 9"/></svg>
+            </div>
+          </div>
+          <div class="hds">🔥 Bahiagás Novembro 2026</div>
+        </div>
+        <div class="body">
+          <div class="sum plain">
+            <div><div class="sk">PEND.</div><div class="sv a">1</div></div>
+            <div><div class="sk">APROV.</div><div class="sv g">3</div></div>
+            <div><div class="sk">REPROV.</div><div class="sv r">0</div></div>
+          </div>
+          <div class="chips">
+            <div class="chip on">Todos</div>
+            <div class="chip">Pendentes</div>
+            <div class="chip">Aprovados</div>
+            <div class="chip">Reprovados</div>
+          </div>
+          <div class="card">
+            <div class="bar"></div>
+            <div class="ctype">MOBILIDADE</div>
+            <div class="cdate">27/11/2026</div>
+            <div class="pill">Pendente</div>
+            <div class="cdesc">UBER CASA-RODOVIARIA</div>
+            <div class="cval">R$ 20,99</div>
+            <div class="acts">
+              <div class="act"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <div class="act"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+              <div class="act"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="bar ok"></div>
+            <div class="ctype">ALIMENTAÇÃO</div>
+            <div class="cdate">27/11/2026</div>
+            <div class="pill ok">Aprovado</div>
+            <div class="cdesc">ALMOÇO AEROPORTO</div>
+            <div class="cval">R$ 89,90</div>
+          </div>
+        </div>
+        <div class="novo">+ Novo gasto</div>
+      </div>
+      <p class="note"><b>Prós:</b> sempre à vista, padrão “refresh de tela”, não invade o card de KPIs.<br><b>Contras:</b> mexe no header (spec dizia não alterar o topo).</p>
+    </div>
+
+    <div>
+      <div class="cap">B · Ao lado dos KPIs</div>
+      <div class="phone" id="opt-b">
+        <div class="callout c-b">Atualizar</div>
+        <div class="hd">
+          <div class="back">←</div>
+          <div class="hdt">Rendição de gastos</div>
+          <div class="hds">🔥 Bahiagás Novembro 2026</div>
+        </div>
+        <div class="body">
+          <div class="sum">
+            <div><div class="sk">PEND.</div><div class="sv a">1</div></div>
+            <div><div class="sk">APROV.</div><div class="sv g">3</div></div>
+            <div><div class="sk">REPROV.</div><div class="sv r">0</div></div>
+            <div class="refresh-kpi" title="Atualizar">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><polyline points="21 3 21 9 15 9"/></svg>
+            </div>
+          </div>
+          <div class="chips">
+            <div class="chip on">Todos</div>
+            <div class="chip">Pendentes</div>
+            <div class="chip">Aprovados</div>
+            <div class="chip">Reprovados</div>
+          </div>
+          <div class="card">
+            <div class="bar"></div>
+            <div class="ctype">MOBILIDADE</div>
+            <div class="cdate">27/11/2026</div>
+            <div class="pill">Pendente</div>
+            <div class="cdesc">UBER CASA-RODOVIARIA</div>
+            <div class="cval">R$ 20,99</div>
+            <div class="acts">
+              <div class="act"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <div class="act"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+              <div class="act"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="bar ok"></div>
+            <div class="ctype">ALIMENTAÇÃO</div>
+            <div class="cdate">27/11/2026</div>
+            <div class="pill ok">Aprovado</div>
+            <div class="cdesc">ALMOÇO AEROPORTO</div>
+            <div class="cval">R$ 89,90</div>
+          </div>
+        </div>
+        <div class="novo">+ Novo gasto</div>
+      </div>
+      <p class="note"><b>Prós:</b> header intacto; refresh perto dos números que mudam (PEND/APROV/REPROV).<br><b>Contras:</b> card de KPIs fica um pouco mais apertado.</p>
+    </div>
+  </div>
+</body>
+</html>

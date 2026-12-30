@@ -1,0 +1,108 @@
+// TAG automática — App Inventariantes · Tela_EditarItemGasColeta (21.12.2026)
+// APLICADO E SALVO no Studio em 21.12.2026 23:26 (falta testar e publicar).
+// Fórmulas no padrão pt-BR do Studio (separador ";" e encadeamento ";;").
+// TAG = Família-CodSE(5 dígitos)-Posição. Ex.: PI-03225-201 / PCV-00036-202A
+// Família vem de colGasFamiliaTag (App.OnStart, ver AppInventariantes-OnStart.txt).
+
+// ─────────────────────────────────────────────────────────────────────
+// 1) Tela_EditarItemGasColeta.OnVisible
+// ─────────────────────────────────────────────────────────────────────
+// 1a. Logo DEPOIS da linha
+//       Set(varGcDesc; Upper(Trim(Coalesce(varColItem.DescricaoBem; ""))));;
+//     colar:
+
+Set(varGcFamilia; Coalesce(LookUp(colGasFamiliaTag; DescResumida = varGcDesc).Familia; ""));;
+Set(
+    varGcPrefixo;
+    If(
+        IsBlank(varGcFamilia);
+        "";
+        varGcFamilia & "-" & With({c: Upper(Trim(Coalesce(gblSEselecionada.CodSE; "")))}; If(IsMatch(c; "\d+"); Text(Value(c); "00000"); c)) & "-"
+    )
+);;
+// FQIT (computador de vazão) nunca leva letra: independe do tramo.
+Set(varGcTagLetras; If(varGcFamilia = "FQIT"; 0; Switch(Upper(Trim(Coalesce(gblSEselecionada.Tramo; ""))); "DUPLO"; 2; "TRIPLO"; 3; 0)));;
+Set(varGcTagPosOn; false);;
+
+// 1b. TROCAR a linha
+//       Set(varGcTag; Coalesce(varColItem.Tag; ""));;
+//     por (TAG da base tem prioridade; sem TAG entra o prefixo; sem família fica vazio):
+
+Set(varGcTag; Coalesce(varColItem.Tag; varGcPrefixo; ""));;
+
+
+// ─────────────────────────────────────────────────────────────────────
+// 2) cmbGcDesc.OnChange
+// ─────────────────────────────────────────────────────────────────────
+// Logo DEPOIS de
+//       Set(varGcDesc; Self.Selected.Valor);;
+// colar (só troca a TAG se ela estiver vazia ou for só o prefixo; nunca apaga posição digitada):
+
+With(
+    {
+        tagAtual: Upper(Trim(Coalesce(inpGcTag.Text; ""))),
+        prefAntigo: varGcPrefixo
+    };
+    Set(varGcFamilia; Coalesce(LookUp(colGasFamiliaTag; DescResumida = varGcDesc).Familia; ""));;
+    Set(
+        varGcPrefixo;
+        If(
+            IsBlank(varGcFamilia);
+            "";
+            varGcFamilia & "-" & With({c: Upper(Trim(Coalesce(gblSEselecionada.CodSE; "")))}; If(IsMatch(c; "\d+"); Text(Value(c); "00000"); c)) & "-"
+        )
+    );;
+    If(
+        IsBlank(tagAtual) || tagAtual = prefAntigo || EndsWith(tagAtual; "-");
+        Set(varGcTag; varGcPrefixo);;
+        Reset(inpGcTag)
+    )
+);;
+
+
+// 1c. No ramo da cópia (If(!IsBlank(varGcDupOrigem); ...)), TROCAR
+//       Set(varGcTag; "");;
+//     pelo cálculo da família/prefixo da descrição copiada:
+
+    Set(varGcFamilia; Coalesce(LookUp(colGasFamiliaTag; DescResumida = varGcDesc).Familia; ""));;
+    Set(
+        varGcPrefixo;
+        If(
+            IsBlank(varGcFamilia);
+            "";
+            varGcFamilia & "-" & With({c: Upper(Trim(Coalesce(gblSEselecionada.CodSE; "")))}; If(IsMatch(c; "\d+"); Text(Value(c); "00000"); c)) & "-"
+        )
+    );;
+    Set(varGcTag; varGcPrefixo);;
+
+
+// ─────────────────────────────────────────────────────────────────────
+// 3) btnGcDuplicar.OnSelect
+// ─────────────────────────────────────────────────────────────────────
+// TROCAR
+//       Set(varGcTag; "");;
+// por (a cópia nasce com o prefixo da mesma família):
+
+Set(varGcTag; varGcPrefixo);;
+
+
+// ─────────────────────────────────────────────────────────────────────
+// 4) btnGcSalvar.OnSelect
+// ─────────────────────────────────────────────────────────────────────
+// 4a. Colar no COMEÇO da fórmula (antes de Set(varColDesfechoSalvo; ...)):
+//     - TAG só com prefixo (ex. "PI-03225-") grava vazio.
+//     - TAG repetida em outro item da SE: só avisa, não bloqueia.
+
+Set(varGcTagSalvar; With({t: Upper(Trim(Coalesce(inpGcTag.Text; "")))}; If(EndsWith(t; "-"); ""; t)));;
+With(
+    {dup: LookUp(colColItens; ID <> Coalesce(varColItem.ID; -1) && Upper(Trim(Coalesce(Tag; ""))) = varGcTagSalvar)};
+    If(
+        !IsBlank(varGcTagSalvar) && !IsBlank(dup.ID) && varGcTagSalvar <> Upper(Trim(Coalesce(varColItem.Tag; "")));
+        Notify("Atenção: a TAG " & varGcTagSalvar & " também está no item " & dup.CodAsset & ". Confira."; NotificationType.Warning)
+    )
+);;
+
+// 4b. Nos 3 Patch (SOBRA_NOVA, SOBRA e ITEM), TROCAR
+//       Tag: Upper(Trim(Coalesce(inpGcTag.Text; "")));
+//     por
+//       Tag: varGcTagSalvar;

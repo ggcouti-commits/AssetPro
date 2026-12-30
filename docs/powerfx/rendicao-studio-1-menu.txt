@@ -1,0 +1,37 @@
+# 1 · Desktop — menu Key rendicao
+# Locale PT-BR: ; nos argumentos | ;; nas instruções
+# Ok Fenômeno 23.11.2026
+#
+# Problema: TabelaMenu já tem Key = "rendicao", mas o Switch do menu
+# ainda usa "conferencia" → o item não navega.
+
+## Em CADA tela Desktop que tem cmpMenuV1_* → OnSelect
+
+Telas: Tela_Home · Tela_Exportar · Tela_Rendição · Tela_Inventários ·
+Tela_Usuários · Tela_Alocações · Tela_Subestações · Tela_ItensConsulta ·
+Tela_InventarioColeta (e qualquer outra com o mesmo Switch).
+
+### Passo
+
+1. Seleciona o `cmpMenuV1_*` da tela
+2. Propriedade **OnSelect**
+3. Na linha do Switch, **apaga** `conferencia` e cola `rendicao`
+
+Trecho certo:
+
+```
+Switch(
+    varMenuKey;
+    "home"; Navigate(Tela_Home; ScreenTransition.None);
+    "exportar"; Navigate(Tela_Exportar; ScreenTransition.None);
+    "rendicao"; Navigate(Tela_Rendição; ScreenTransition.None);
+    "inventarios"; Navigate(Tela_Inventários; ScreenTransition.None);
+    "usuarios"; Navigate(Tela_Usuários; ScreenTransition.None)
+)
+```
+
+# Se a tela tiver mais cases (cadastros, concessionarias…), mantém — só troca a chave conferencia→rendicao.
+
+### Conferência
+
+Menu → **Rendição de gastos** abre `Tela_Rendição` (ainda “Em construção” até o pacote 4).

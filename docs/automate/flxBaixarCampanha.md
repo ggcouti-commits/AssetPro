@@ -125,6 +125,10 @@ Modo: **Mapa**. Chave = nome no App:
 | ArranjoFisico | `item()?['ArranjoFisico']` |
 | LocalInstalacao | `item()?['LocalInstalacao']` |
 | Status | `item()?['Status']` |
+| Segmento | `item()?['Segmento']` |
+| Tramo | `item()?['Tramo']` |
+| CoordX | `item()?['CoordX']` |
+| CoordY | `item()?['CoordY']` |
 
 ---
 
@@ -179,6 +183,12 @@ Modo: **Mapa**. **Não** manda o body cru (`Author`, `@odata`, anexos).
 | ArranjoFisico | `item()?['ArranjoFisico']` |
 | QuantidadeCampo | `item()?['QuantidadeCampo']` |
 | Title | `item()?['Title']` |
+| DescricaoComplementar | `item()?['DescricaoComplementar']` |
+| Diametro | `item()?['Diametro']` |
+| ClassePressao | `item()?['ClassePressao']` |
+| Tag | `item()?['Tag']` |
+| CoordX | `item()?['CoordX']` |
+| CoordY | `item()?['CoordY']` |
 
 ---
 

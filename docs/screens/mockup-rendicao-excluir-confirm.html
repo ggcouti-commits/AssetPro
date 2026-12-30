@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desktop — Confirmar exclusão do gasto</title>
+<style>
+  :root{
+    --navy:#123B6E; --navyTop:#153965;
+    --page:#EBEAEA; --border:#C2C1C1;
+    --title:#1B3E6F; --label:#706F6E; --text:#323130;
+    --primary:#348FFD; --primaryD30:#2464B1;
+    --danger:#C23934; --dangerbg:#FDEBEA;
+    --pendbg:#EBEAEA; --pendtx:#706F6E;
+    --sel:#EBF4FF; --field:#F7FAFD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#E8ECF0;color:var(--text);padding:22px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--primary);margin-bottom:6px}
+  h1{font-size:20px;font-weight:650;margin-bottom:6px}
+  .lead{font-size:13.5px;color:#3d444e;margin-bottom:14px;max-width:1100px;line-height:1.5}
+  .lead b{color:#1a1a1a}
+  .cap{font-size:10.5px;font-weight:700;letter-spacing:.4px;color:var(--primary);text-transform:uppercase;margin-bottom:8px}
+
+  .app{width:1280px;height:720px;display:flex;border:1px solid #E1E5EA;border-radius:12px;overflow:hidden;background:var(--page);position:relative}
+  .sb{width:240px;flex:0 0 240px;background:var(--navyTop);color:#fff;padding:14px 12px}
+  .brand{font-size:14px;font-weight:700;padding:4px 8px 16px}
+  .ni{height:40px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:600;color:#E8F0FA;margin-bottom:6px}
+  .ni.on{background:var(--primary);color:#fff}
+  .main{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .top{height:56px;background:#fff;border-radius:15px;box-shadow:0 2px 8px rgba(16,24,40,.06);display:flex;align-items:center;padding:0 18px;font-size:17px;font-weight:700}
+  .blur{flex:1;background:#fff;border-radius:15px;opacity:.55;padding:20px;font-size:13px;color:var(--label)}
+
+  /* detalhe atrás (leve) */
+  .scrim{position:absolute;inset:0;background:rgba(16,24,40,.50);display:flex;align-items:center;justify-content:center;z-index:5}
+  .det-ghost{
+    position:absolute;width:720px;height:520px;background:#fff;border-radius:16px;opacity:.35;
+    box-shadow:0 24px 60px rgba(16,24,40,.2);
+  }
+
+  .confirm{
+    width:440px;background:#fff;border-radius:16px;
+    box-shadow:0 28px 70px rgba(16,24,40,.35);
+    overflow:hidden;position:relative;z-index:6;
+  }
+  .ch{padding:18px 20px 12px;display:flex;align-items:flex-start;gap:14px}
+  .icon{
+    width:48px;height:48px;border-radius:14px;background:var(--dangerbg);
+    display:flex;align-items:center;justify-content:center;flex:0 0 48px;
+  }
+  .icon svg{width:26px;height:26px;stroke:var(--danger);fill:none;stroke-width:2}
+  .ct{font-size:17px;font-weight:700;color:var(--title);line-height:1.25}
+  .cs{font-size:13.5px;color:#3d444e;margin-top:8px;line-height:1.5}
+  .cs b{color:var(--text)}
+
+  .sum{
+    margin:0 20px 16px;padding:12px 14px;border:1px solid #EDF0F3;border-radius:12px;background:var(--field);
+    display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;
+  }
+  .sl{font-size:10px;font-weight:700;letter-spacing:.4px;color:var(--label);text-transform:uppercase}
+  .sv{font-size:13.5px;font-weight:600;color:var(--text)}
+  .sv.big{font-size:18px;font-weight:700;color:var(--primaryD30)}
+  .chip{height:22px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;background:var(--pendbg);color:var(--pendtx);justify-self:end}
+
+  .warn{
+    margin:0 20px 18px;padding:10px 12px;border-radius:10px;background:var(--dangerbg);
+    color:var(--danger);font-size:12.5px;font-weight:600;line-height:1.4;
+  }
+
+  .cf{padding:14px 20px;border-top:1px solid #EDF0F3;display:flex;gap:10px;justify-content:flex-end}
+  .btn{height:40px;padding:0 16px;border-radius:10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;border:1px solid transparent}
+  .btn.ghost{background:#fff;color:var(--navyTop);border-color:#C5D4E6}
+  .btn.del{background:var(--danger);color:#fff}
+</style>
+</head>
+<body>
+<div class="kicker">DESKTOP · CONFIRMAÇÃO</div>
+<h1>Popup — Excluir gasto?</h1>
+<p class="lead">Abre por cima do detalhe quando o escritório clica em <b>Excluir</b>. Cancelar fecha só este popup. Confirmar remove o gasto do SharePoint e da lista.</p>
+
+<div class="cap">Proposta visual</div>
+<div class="app" id="desk-excluir">
+  <aside class="sb">
+    <div class="brand">AssetPro</div>
+    <div class="ni">Projetos</div>
+    <div class="ni on">Rendição</div>
+    <div class="ni">Usuários</div>
+  </aside>
+  <div class="main">
+    <div class="top">Rendição de gastos</div>
+    <div class="blur">Lista / detalhe do gasto por baixo (escurecido)</div>
+  </div>
+
+  <div class="scrim">
+    <div class="det-ghost" aria-hidden="true"></div>
+    <div class="confirm">
+      <div class="ch">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <div>
+          <div class="ct">Excluir este gasto?</div>
+          <div class="cs">Essa ação não dá pra desfazer. O comprovante e o registro saem da rendição.</div>
+        </div>
+      </div>
+      <div class="sum">
+        <div>
+          <div class="sl">Gasto</div>
+          <div class="sv">18/11/2026 · ALIMENTAÇÃO</div>
+        </div>
+        <span class="chip">Pendente</span>
+        <div>
+          <div class="sl">Descrição</div>
+          <div class="sv">Almoço equipe SE Centro</div>
+        </div>
+        <div class="sv big">R$ 86,40</div>
+      </div>
+      <div class="warn">Confirme só se tiver certeza de que este lançamento não deve existir.</div>
+      <div class="cf">
+        <div class="btn ghost">Cancelar</div>
+        <div class="btn del">🗑 Excluir gasto</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

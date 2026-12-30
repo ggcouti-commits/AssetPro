@@ -1,0 +1,213 @@
+# Mobile — Tela_Rendicao · filtro Reprovados + Editar (exceto Aprovado)
+# 25.11.2026 · ok Fenômeno
+# Locale Studio BR: ; e ;;
+# YAML de referência: .tmp-canvas-mobile/Tela_Rendicao.pa.yaml
+
+## Comportamento
+- Chip **Reprovados** filtra `Status = "Reprovado"`.
+- Detalhe: **Editar** e **Excluir** só se status ≠ Aprovado.
+- Editar abre o mesmo form do novo (`varRendModo = "EDITAR"`), pré-preenchido.
+- Reenviar: mantém CodGasto/ID · Status → Pendente · limpa Motivo/AprovadoPor/DataAprovacao · Patch SP se online.
+- Aprovado: só Voltar.
+
+---
+
+## 1) Tela_Rendicao → cRendChips → novo botão Classic
+
+1. Seleciona `cRendChips`.
+2. Insere **Classic Button** (filho do container, depois de `btnRendFAprov`).
+3. Renomeia para `btnRendFReprov`.
+4. Propriedades (apaga e cola cada uma):
+
+**OnSelect**
+```
+Set(varRendFiltro; "Reprovado")
+```
+
+**Text**
+```
+"Reprovados"
+```
+
+**Size**
+```
+12
+```
+
+**Fill**
+```
+If(varRendFiltro = "Reprovado"; Cor.PrimaryL60; Cor.BackgroundStandard)
+```
+
+**Color**
+```
+If(varRendFiltro = "Reprovado"; Cor.PrimaryD30; Cor.TextStandard)
+```
+
+**BorderColor**
+```
+If(varRendFiltro = "Reprovado"; Cor.PrimaryD60; Cor.NeutralL60)
+```
+
+**BorderThickness** → `Metadados.EspessuraBordaBotao`  
+**FocusedBorderThickness** → `Metadados.EspessuraBordaBotao`  
+**Height** → `44`  
+**FillPortions** → `1`  
+**Font** → `Font.'Open Sans'`  
+**Radius*** (4 cantos) → `150`  
+**HoverFill** → `ColorFade(Self.Fill; -10%)`  
+**PressedFill** → `ColorFade(Self.Fill; -30%)`  
+**HoverBorderColor** → `Self.HoverFill`  
+**PressedBorderColor** → `Self.PressedFill`  
+**HoverColor** → `Self.Color`
+
+5. Nos chips `btnRendFTodos` / `btnRendFPend` / `btnRendFAprov` → **Size** = `12` (cabem 4 na faixa).
+
+Galeria: **não mexe** — `Items` já usa `Status = varRendFiltro`.
+
+---
+
+## 2) Detalhe → botão Editar
+
+1. `cDetAcoesMob` → Insere **Image** entre Voltar e Excluir.
+2. Renomeia `btnDetEditarMob`.
+3. Copia visual Mundo Power de `btnDetVoltarMob` e troca:
+
+**Visible**
+```
+Coalesce(varRendDet.Status; "Pendente") <> "Aprovado"
+```
+
+**OnSelect**
+```
+Set(varRendDetConfirmExcluir; false);;
+Set(varRendData; Coalesce(varRendDet.DataGasto; Today()));;
+Set(varRendModo; "EDITAR");;
+Reset(dtpRendData);;
+Reset(inpRendValor);;
+Reset(inpRendDesc);;
+Reset(drpRendTipo);;
+Reset(addRendFoto)
+```
+
+**Fill** → `Cor.PrimaryL90`  
+**BorderColor** → `Cor.PrimaryD30`  
+**BorderThickness** → `1`  
+**HoverFill** → `Cor.PrimaryL60`  
+**IconText** no SVG → `"Editar"`  
+**IconColor / TextColor** → `TCor.PrimaryD30`
+
+(Ícone lápis Ionic — ver YAML `btnDetEditarMob.Image` se preferir colar o bloco inteiro.)
+
+---
+
+## 3) Detalhe → Excluir só se não aprovado
+
+`btnDetExcluirMob` → **Visible**
+```
+Coalesce(varRendDet.Status; "Pendente") <> "Aprovado"
+```
+
+---
+
+## 4) Form novo também serve pra editar
+
+### 4.1 cRendNovo → Visible
+```
+varRendModo = "NOVO" || varRendModo = "EDITAR"
+```
+
+### 4.2 Novo ModernText `lblRendFormTitulo` (topo do form)
+**Text**
+```
+If(varRendModo = "EDITAR"; "Editar gasto"; "Novo gasto")
+```
+Color `Cor.PrimaryD60` · Bold · Size 18 · Height 36
+
+### 4.3 Defaults (pré-preenche no EDITAR)
+
+`dtpRendData` → **DefaultDate**
+```
+If(
+    varRendModo = "EDITAR";
+    Coalesce(varRendDet.DataGasto; varRendData; Today());
+    Coalesce(varRendData; Today())
+)
+```
+
+`drpRendTipo` → **Default**
+```
+LookUp(
+    colTipoGasto;
+    Value = If(
+        varRendModo = "EDITAR";
+        Coalesce(varRendDet.TipoGasto; "ALIMENTAÇÃO");
+        "ALIMENTAÇÃO"
+    )
+)
+```
+
+`inpRendValor` → **Default**
+```
+If(varRendModo = "EDITAR"; Coalesce(varRendDet.ValorGasto; ""); "")
+```
+
+`inpRendDesc` → **Default**
+```
+If(varRendModo = "EDITAR"; Coalesce(varRendDet.Descricao; ""); "")
+```
+
+### 4.4 Hint foto (ModernText `lblRendFotoHint` acima do AddMedia)
+**Visible** → `varRendModo = "EDITAR"`  
+**Text** → `"Se não trocar a foto, mantém o comprovante atual."`  
+Size 12 · Color `Cor.NeutralL30`
+
+### 4.5 btnRendCancelar → OnSelect
+```
+If(
+    varRendModo = "EDITAR";
+    Set(varRendModo; "DETALHE");
+    Set(varRendModo; "LISTA")
+)
+```
+
+### 4.6 btnRendSalvar → Image IconText
+No `With` do SVG, troca `IconText` para:
+```
+If(varRendModo = "EDITAR"; "Reenviar"; "Salvar gasto")
+```
+
+### 4.7 btnRendSalvar → OnSelect
+
+Apaga o OnSelect inteiro. Cola o bloco do YAML
+`.tmp-canvas-mobile/Tela_Rendicao.pa.yaml` → `btnRendSalvar` → `OnSelect`
+(troca `,` por `;` e `;;` no Studio BR).
+
+Resumo do ramo EDITAR:
+- Patch `colGastosLocal` pelo `CodGasto`
+- Status `Pendente` · limpa Motivo/AprovadoPor/DataAprovacao
+- Online + ID>0 → Patch `Gastos` (foto só se trocou)
+- Offline → `PendenteEnvio = true`
+- Volta lista + Notify
+
+---
+
+## 5) OnVisible — flush de edição offline (ID > 0)
+
+No `ForAll(colGastosPend …)` do OnVisible, o Patch deve:
+
+- se `p.ID > 0` → `Patch(Gastos; LookUp(Gastos; ID = p.ID); payload)`
+- senão → `Patch(Gastos; Defaults(Gastos); payload)`
+
+Depois do `ClearCollect` do SharePoint, recolocas os que ainda estão `PendenteEnvio = true` (`colGastosAindaPend` + `RemoveIf` por CodGasto + `Collect`).
+
+Bloco completo: YAML `Tela_Rendicao` → `OnVisible`.
+
+---
+
+## Teste rápido
+1. Chip Reprovados → só reprovados na lista.
+2. Abrir Pendente → Editar + Excluir visíveis → Reenviar → volta Pendente.
+3. Abrir Reprovado → Editar → muda valor → Reenviar → Status Pendente · motivo limpo.
+4. Abrir Aprovado → só Voltar (sem Editar/Excluir).
+5. Sem rede: editar → “fila local”; com rede ao reabrir a tela → sobe.

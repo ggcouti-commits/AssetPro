@@ -1,0 +1,12 @@
+---
+description: Abrir navegador sempre no Edge do usuário, nunca no navegador embutido do Claude
+alwaysApply: true
+---
+
+# Navegador: sempre no Edge
+
+Decisão 10.12.2026 (Fenômeno).
+
+- Studio, Power Automate, SharePoint e qualquer site: abrir **sempre no Edge** do Fenômeno, pela extensão Claude (ferramentas `claude-in-chrome`).
+- **Não** usar o navegador embutido do Claude (`Claude_Browser`).
+- Se a extensão do Edge não estiver conectada, avisar e pedir para conectar; não trocar de navegador por conta própria.

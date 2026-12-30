@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desktop — Rendição · seleção estilo Alocações (sem checkbox)</title>
+<style>
+  :root{
+    --navy:#123B6E; --navyTop:#153965;
+    --page:#EBEAEA; --border:#C2C1C1;
+    --title:#1B3E6F; --label:#706F6E; --text:#323130;
+    --primary:#348FFD; --primaryD30:#2464B1; --primaryL90:#EBF4FF;
+    --oktx:#2D752C;
+    --danger:#C23934;
+    --field:#F7FAFD;
+    --hi:#FFF7E0; --hibd:#E8A317;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#DDE3EA;color:var(--text);padding:24px 24px 48px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--primary);margin:28px 0 6px}
+  .kicker:first-child{margin-top:0}
+  h1{font-size:22px;font-weight:650;margin-bottom:6px;color:var(--title)}
+  .lead{font-size:13.5px;color:#3d444e;margin-bottom:14px;max-width:1180px;line-height:1.5}
+  .lead b{color:#1a1a1a}
+  .cap{font-size:10.5px;font-weight:700;letter-spacing:.4px;color:var(--primary);text-transform:uppercase;margin-bottom:8px}
+  .note{margin-top:12px;font-size:12.5px;color:#3d444e;max-width:1280px;line-height:1.45}
+
+  .app{width:1280px;height:780px;display:flex;border:1px solid #D0D5DD;border-radius:14px;overflow:hidden;background:var(--page);box-shadow:0 12px 40px rgba(16,24,40,.12);position:relative}
+  .sb{width:220px;flex:0 0 220px;background:var(--navyTop);color:#fff;padding:16px 12px}
+  .brand{font-size:15px;font-weight:700;padding:4px 10px 18px}
+  .ni{height:42px;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:600;color:#D7E4F5;margin-bottom:6px}
+  .ni.on{background:var(--primary);color:#fff}
+  .main{flex:1;display:flex;flex-direction:column;padding:14px 16px;gap:12px;min-width:0}
+  .top{height:54px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 1px 4px rgba(16,24,40,.06)}
+  .top h2{font-size:17px;font-weight:700;color:var(--title)}
+  .top .sub{font-size:11px;color:var(--label);font-weight:600;margin-top:1px}
+  .btn{height:34px;padding:0 14px;border-radius:8px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--navyTop);background:var(--navyTop);color:#fff}
+  .btn.ghost{background:#fff;color:var(--navyTop);border-color:#C5D4E6}
+  .btn.ok{background:#2D752C;border-color:#2D752C;color:#fff}
+  .btn.no{background:#fff;color:var(--danger);border-color:#E8A9A6}
+  .btn.plan{background:var(--primaryD30);border-color:var(--primaryD30)}
+  .btn.hi{box-shadow:0 0 0 3px rgba(232,163,23,.55)}
+  .btn.ico{width:34px;padding:0;justify-content:center}
+
+  .body{display:grid;grid-template-columns:260px 1fr;gap:12px;flex:1;min-height:0}
+  .panel{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(16,24,40,.06);overflow:hidden;display:flex;flex-direction:column}
+  .ph{padding:12px 14px;border-bottom:1px solid #EDF0F3}
+  .pt{font-size:12.5px;font-weight:700;color:var(--title)}
+  .ps{font-size:11px;color:var(--label);margin-top:2px}
+  .proj{margin:12px 12px 8px;height:40px;border:1px solid var(--border);border-radius:8px;background:var(--field);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px;font-weight:600;color:var(--title)}
+  .chev{width:7px;height:7px;border-right:2px solid #9AA3AE;border-bottom:2px solid #9AA3AE;transform:rotate(45deg);margin-top:-2px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 10px}
+  .kpi{background:#FBFCFD;border:1px solid #EDF0F3;border-radius:10px;padding:8px 10px}
+  .kpil{font-size:9.5px;font-weight:700;color:var(--label);text-transform:uppercase}
+  .kpiv{font-size:18px;font-weight:700;margin-top:2px}
+  .kpi.a .kpiv{color:var(--primaryD30)}
+  .kpi.g .kpiv{color:var(--oktx)}
+  .inv{padding:11px 12px;border-bottom:1px solid #F0F2F5;display:flex;justify-content:space-between;align-items:center}
+  .inv.sel{background:var(--primaryL90);box-shadow:inset 3px 0 0 var(--navyTop)}
+  .iname{font-size:13px;font-weight:700;color:var(--title)}
+  .imeta{font-size:11px;color:var(--label);margin-top:3px}
+  .chip{height:20px;padding:0 8px;border-radius:999px;font-size:10px;font-weight:700;display:inline-flex;align-items:center}
+  .c-run{background:var(--primaryL90);color:var(--primaryD30)}
+  .c-code{background:#EEF2F6;color:var(--navyTop);font-family:Consolas,monospace}
+  .c-sel{
+    height:26px;padding:0 10px;border-radius:8px;background:var(--primary);color:#fff;
+    font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px
+  }
+
+  .headinv{padding:14px 16px 12px;border-bottom:1px solid #EDF0F3}
+  .hn{font-size:15px;font-weight:700;color:var(--title)}
+  .hm{font-size:12px;color:var(--label);margin-top:3px}
+  .tools{padding:10px 14px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tl{font-size:10px;font-weight:700;letter-spacing:.4px;color:var(--label);text-transform:uppercase}
+  .tab{height:28px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--border);background:#fff;color:var(--label);display:inline-flex;align-items:center}
+  .tab.on{background:var(--navyTop);border-color:var(--navyTop);color:#fff}
+  .tab.tipo.on{background:#AED2FE;border-color:#71B1FE;color:#153965}
+  .spacer{flex:1}
+  .tipos{margin:0 12px 8px;padding:8px 10px;border-radius:12px;border:1px solid #E1E5EA;background:#FBFCFD;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* Igual Alocações */
+  .selbar{
+    margin:0 12px 10px;padding:8px;border-radius:12px;background:#F4F8FC;border:1px solid #D6E4F5;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap
+  }
+  .selbar.hi{box-shadow:0 0 0 3px rgba(232,163,23,.45);background:var(--hi);border-color:var(--hibd)}
+  .selcount{font-size:12px;font-weight:700;color:var(--title);margin-left:4px;margin-right:4px}
+  .selcount span{color:var(--primaryD30)}
+
+  .gal{padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px;overflow:auto;flex:1}
+  .row{
+    border:1px solid #C2C1C1;border-radius:10px;padding:11px 12px 11px 14px;background:#fff;
+    display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;
+    position:relative;cursor:default
+  }
+  /* Selecionado = padrão app: barra + borda primary + PrimaryL90 */
+  .row.on{
+    background:var(--primaryL90);
+    border-color:var(--primary);
+    box-shadow:inset 4px 0 0 var(--primary);
+  }
+  .thumb{width:72px;height:56px;border-radius:8px;background:linear-gradient(135deg,#D6E8FF,#F1F3F5);border:1px solid #E1E5EA;display:flex;align-items:center;justify-content:center;color:#6B7683;font-size:10px;font-weight:700;text-align:center}
+  .rdate{font-size:11px;color:var(--label);display:flex;align-items:center;gap:8px}
+  .rtipo{font-size:12px;font-weight:700;color:var(--title);margin-top:1px}
+  .rdesc{font-size:12px;color:var(--label);margin-top:2px}
+  .rvl{font-size:14px;font-weight:700;color:var(--title);text-align:right}
+  .rightcol{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .footbar{padding:10px 14px;border-top:1px solid #EDF0F3;font-size:12px;color:var(--label)}
+  .footbar b{font-size:14px;color:var(--title)}
+
+  .scrim{position:absolute;inset:0;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;z-index:8}
+  .pop{width:460px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(16,24,40,.28);overflow:hidden}
+  .poph{padding:18px 18px 10px}
+  .popt{font-size:17px;font-weight:700;color:var(--title)}
+  .popb{padding:0 18px 16px;font-size:13.5px;color:#3d444e;line-height:1.5}
+  .popb b{color:#1a1a1a}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--primaryL90);color:var(--primaryD30);display:inline-flex;align-items:center}
+  .motivo{margin-top:12px;border:1px solid #E1E5EA;border-radius:10px;background:var(--field);min-height:64px;padding:10px 12px;font-size:13px;color:#9AA3AE}
+  .popf{padding:14px 18px;border-top:1px solid #EDF0F3;display:flex;gap:10px;justify-content:flex-end}
+  .btn.cancel{background:#fff;color:var(--text);border-color:var(--border)}
+</style>
+</head>
+<body>
+  <div class="kicker">DESKTOP · RENDIÇÃO · PADRÃO ALOCAÇÕES</div>
+  <h1>Clicou no card = selecionou (sem checkbox)</h1>
+  <p class="lead">Igual <b>Tela_Alocações</b>: card selecionado ganha <b>barra esquerda</b> + <b>borda Primary</b> + fundo <b>PrimaryL90</b> + chip <b>Selecionado</b>. Toolbar: <b>Selecionar todas (N)</b> · <b>Limpar</b> · depois <b>Aprovar selecionados</b> / <b>Reprovar selecionados</b>.</p>
+  <div class="cap">1 · lista multi-seleção</div>
+
+  <div class="app" id="m1">
+    <aside class="sb">
+      <div class="brand">Infralytics</div>
+      <div class="ni">Home</div>
+      <div class="ni on">Rendição de gastos</div>
+      <div class="ni">Inventários</div>
+      <div class="ni">Usuários</div>
+    </aside>
+    <div class="main">
+      <div class="top">
+        <div><h2>Rendição de gastos</h2><div class="sub">Escritório aprova · Mobile lança</div></div>
+        <div class="btn ghost">Atualizar</div>
+      </div>
+      <div class="body">
+        <div class="panel">
+          <div class="ph"><div class="pt">Projeto</div><div class="ps">filtra inventariantes</div></div>
+          <div class="proj">Bahiagás · Nov 2026 <span class="chev"></span></div>
+          <div class="kpis">
+            <div class="kpi a"><div class="kpil">Pend.</div><div class="kpiv">6</div></div>
+            <div class="kpi g"><div class="kpil">Aprov.</div><div class="kpiv">4</div></div>
+            <div class="kpi"><div class="kpil">Reprov.</div><div class="kpiv">0</div></div>
+          </div>
+          <div class="inv sel">
+            <div><div class="iname">Gustavo Garcia</div><div class="imeta">Inventariante01 · 6 pendentes</div></div>
+            <div class="chip c-run">6 pend.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="headinv">
+            <div class="hn">Gustavo Garcia Coutinho</div>
+            <div class="hm">Inventariante01 · Projeto Bahiagás</div>
+          </div>
+          <div class="tools">
+            <span class="tl">Status</span>
+            <div class="tab on">Pendentes</div>
+            <div class="tab">Aprovados</div>
+            <div class="tab">Reprovados</div>
+            <div class="tab">Todos</div>
+            <div class="spacer"></div>
+            <div class="btn plan">⬇ Planilha</div>
+          </div>
+          <div class="tipos" style="border:1.5px dashed var(--hibd);background:var(--hi)">
+            <span class="tl">Tipo</span>
+            <div class="tab">Todos</div>
+            <div class="tab tipo on">Alimentação</div>
+            <div class="tab">Mobilidade</div>
+            <div class="tab">Hotelaria</div>
+            <div class="tab">Outros</div>
+          </div>
+
+          <div class="selbar">
+            <div class="btn ghost">☑ Selecionar todas (3)</div>
+            <div class="btn ghost ico">✕</div>
+            <div class="selcount"><span>2</span> selecionados</div>
+            <div class="spacer"></div>
+            <div class="btn ok hi">✓ Aprovar selecionados</div>
+            <div class="btn no hi">× Reprovar selecionados</div>
+          </div>
+
+          <div class="gal">
+            <div class="row on">
+              <div class="thumb">NF / foto</div>
+              <div>
+                <div class="rdate"><span class="chip c-code">AB-004</span> 27/11/2026</div>
+                <div class="rtipo">ALIMENTAÇÃO</div>
+                <div class="rdesc">Almoço — Aeroporto Guarulhos</div>
+              </div>
+              <div class="rightcol">
+                <div class="c-sel">✓ Selecionado</div>
+                <div class="rvl">R$ 88,50</div>
+              </div>
+            </div>
+            <div class="row on">
+              <div class="thumb">NF / foto</div>
+              <div>
+                <div class="rdate"><span class="chip c-code">AB-007</span> 26/11/2026</div>
+                <div class="rtipo">ALIMENTAÇÃO</div>
+                <div class="rdesc">Jantar — Hotel Plaza</div>
+              </div>
+              <div class="rightcol">
+                <div class="c-sel">✓ Selecionado</div>
+                <div class="rvl">R$ 64,00</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="thumb">NF / foto</div>
+              <div>
+                <div class="rdate"><span class="chip c-code">AB-009</span> 25/11/2026</div>
+                <div class="rtipo">ALIMENTAÇÃO</div>
+                <div class="rdesc">Café da manhã — conferir</div>
+              </div>
+              <div class="rightcol">
+                <div class="rvl">R$ 150,00</div>
+              </div>
+            </div>
+          </div>
+          <div class="footbar" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>Lista filtrada <b>3</b> · selecionados <b>2</b> · marcado <b>R$ 152,50</b></div>
+            <div style="font-size:12px;color:var(--label)">Saldo do inventariante (card acima): Depositado R$ 4.000 − Aprovados R$ 2.590 = <b style="color:#A15C00">A reaver R$ 1.410</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>Filtro tipo</b> (faixa amarela) volta explícito. No rodapé mostro as duas leituras pra você escolher: (A) só operação da lista/seleção · (B) também o saldo depósito−aprovados. Recomendação no chat.</p>
+
+  <div class="kicker">COMPARAÇÃO · O QUE VAI NO RODAPÉ</div>
+  <h1>Opção A vs opção B</h1>
+  <div class="cap">rodapé da lista de gastos</div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:8px">
+    <div style="width:520px;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(16,24,40,.08);overflow:hidden">
+      <div style="padding:10px 14px;background:#EBF4FF;font-size:12px;font-weight:700;color:var(--primaryD30)">A · Só operação (recomendado na lista)</div>
+      <div style="padding:14px;font-size:13px;color:#3d444e;line-height:1.45">
+        <div style="padding:10px 12px;border:1px solid #EDF0F3;border-radius:10px;background:#FBFCFD">
+          3 na lista · 2 selecionados · total marcado <b style="color:var(--title)">R$ 152,50</b>
+        </div>
+        <p style="margin-top:10px">Serve pra conferir o lote antes de Aprovar/Reprovar. O saldo (depósito − aprovados) continua no <b>card de saldo</b> que já existe (Depósitos / Fechar saldo).</p>
+      </div>
+    </div>
+    <div style="width:520px;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(16,24,40,.08);overflow:hidden">
+      <div style="padding:10px 14px;background:#FFF8EE;font-size:12px;font-weight:700;color:#A15C00">B · Mistura saldo no rodapé</div>
+      <div style="padding:14px;font-size:13px;color:#3d444e;line-height:1.45">
+        <div style="padding:10px 12px;border:1px solid #F0D2A8;border-radius:10px;background:#FFF8EE">
+          Selecionados R$ 152,50 · Saldo a reaver <b style="color:#A15C00">R$ 1.410</b>
+        </div>
+        <p style="margin-top:10px">André vê o bolso no mesmo olhar, mas o número do saldo <b>não muda</b> ao marcar card (só muda ao aprovar). Pode confundir com o total marcado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="kicker">CONFIRMAÇÃO · SÓ OS SELECIONADOS</div>
+  <h1>Aprovar ou reprovar o lote marcado</h1>
+  <div class="cap">2 · popups</div>
+  <div style="display:flex;gap:28px;flex-wrap:wrap">
+    <div class="app" style="width:620px;height:380px">
+      <div class="scrim" style="position:absolute">
+        <div class="pop">
+          <div class="poph"><div class="popt">Aprovar selecionados?</div></div>
+          <div class="popb">
+            Serão aprovados <b>2 gastos</b> que você selecionou.
+            <div class="tags">
+              <span class="tag">AB-004 · R$ 88,50</span>
+              <span class="tag">AB-007 · R$ 64,00</span>
+              <span class="tag">Total R$ 152,50</span>
+            </div>
+          </div>
+          <div class="popf">
+            <div class="btn cancel">Cancelar</div>
+            <div class="btn ok">Aprovar 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app" style="width:620px;height:380px">
+      <div class="scrim" style="position:absolute">
+        <div class="pop">
+          <div class="poph"><div class="popt">Reprovar selecionados?</div></div>
+          <div class="popb">
+            Serão reprovados <b>2 gastos</b> selecionados. Motivo único para o lote.
+            <div class="motivo">Descreva o motivo (obrigatório)</div>
+          </div>
+          <div class="popf">
+            <div class="btn cancel">Cancelar</div>
+            <div class="btn" style="background:#F1416C;border-color:#F1416C;color:#fff">Reprovar 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

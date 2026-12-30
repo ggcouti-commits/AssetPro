@@ -1,0 +1,568 @@
+- cGcDesmembrarOut:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(0, 0, 0, 0.6)
+      Height: =Parent.Height
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Visible: =varGcDesmOn && varGcDesmItemID = varColItem.ID
+      Width: =Parent.Width
+    Children:
+      - cGcDesmembrar:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Coalesce(Cor.NeutralL95, ColorValue("#F5F5F5"))
+            Height: =Parent.Height-50
+            PaddingBottom: =20
+            PaddingLeft: =20
+            PaddingRight: =20
+            PaddingTop: =20
+            RadiusBottomLeft: =15
+            RadiusBottomRight: =15
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Width: =800
+            X: =(Parent.Width - Self.Width)/2
+            Y: =(Parent.Height - Self.Height)/2
+          Children:
+            - cGcDesmPainel:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.BackgroundStandard
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =12
+                  PaddingBottom: =20
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  PaddingTop: =20
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                  Width: =Parent.Width
+                Children:
+                  - cGcDesmHd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.PrimaryD30
+                        FillPortions: =0
+                        Height: =72
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =20
+                        PaddingRight: =16
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Parent.Width
+                      Children:
+                        - cGcDesmHdTxt:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Cor.Transparent
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - lblGcDesmTitulo:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =Cor.TextInverted
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =Parent.Height/2+6
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =20
+                                    Text: ="Desmembrar"
+                                    VerticalAlign: =VerticalAlign.Bottom
+                                    Wrap: =false
+                              - lblGcDesmBase:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =Cor.PrimaryL60
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =13
+                                    Text: =Coalesce(varColItem.Quantidade, 0) & " " & Coalesce(varColItem.Unidade, "UN") & " na base"
+                                    Wrap: =false
+                        - btnGcDesmFechar:
+                            Control: Image@2.2.3
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =Cor.Transparent
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.Transparent
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =Cor.Transparent
+                              HoverFill: =Cor.Transparent
+                              Image: "=With({\n    IconSVG:\n    \"\n    <polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>\n    \"\n    ,\n    IconText:\"\",\n    IconColor: TCor.TextInverted,\n    TextColor:TCor.TextInverted,\n    TextSize:12,\n    TextCenter:true,\n    PaddingText:0,\n    PaddingIcon:18,\n    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable\n    TextLoading:\"Loading\",\n    FontFamily:\"Arial\" //Tahoma, Verdana, Impact..\n},\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n//Não altere baixo\n//Do not change below\nWith({\n    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),\n    TextX:\n        If(TextCenter,\n            \"transform='translate(\" &Round(Self.Height/2/2,0)+PaddingText & \", 0)' x='50%' text-anchor='middle'\"\n            ,\n            \"x='\"&Self.Height + PaddingText&\"'\"\n        ),\n    TerminoSVG:\"</g></svg>\"\n    },\n\n    With({\n        \n    SVG_Loading:$\"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>\",\n\n    InicioGrupoSvg:\n        $\"\n        <svg xmlns='http://www.w3.org/2000/svg' width='0'>\n        <g transform='translate(0,0)'>\n            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>\",\n        \n    SVG_Ionic: $\"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>\" & IconSVG\n    \n    }\n,\n\n\n\"data:image/svg+xml;utf8, \" &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),\"#000\",IconColor) & TerminoSVG)\n)\n)\n)\n\n/*\n\"\n>\nEste ícone foi desenvolvido por Daniel Petrin (Mundo Power)\n\nwww.mundopower.com.br\n\n> Em relação ao licenciamento dos ícones:\n\nThe MIT License (MIT)\n\nCopyright (c) 2015-present Ionic (http://ionic.io/)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the 'Software'), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\n\"\n*/"
+                              OnSelect: =Set(varGcDesmOn, false)
+                              PressedBorderColor: =Cor.Transparent
+                              PressedFill: =Cor.Transparent
+                              RadiusBottomLeft: =4
+                              RadiusBottomRight: =4
+                              RadiusTopLeft: =4
+                              RadiusTopRight: =4
+                              TabIndex: =0
+                              Width: =40
+                  - cGcDesmItem:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =Cor.Border
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =Coalesce(Cor.BackgroundStandard, ColorValue("#FFFFFF"))
+                        FillPortions: =0
+                        Height: =100
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =14
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =14
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Min(720, Parent.Width - 48)
+                      Children:
+                        - lblGcDesmItemRot:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =Cor.NeutralL30
+                              FontWeight: =FontWeight.Bold
+                              Height: =18
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="ITEM"
+                              Wrap: =false
+                        - lblGcDesmItemDesc:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =Cor.PrimaryD30
+                              FontWeight: =FontWeight.Bold
+                              Height: =40
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: |-
+                                =Coalesce(Text(varColItem.CodAsset), "")
+                                & " · " & Coalesce(varColItem.DescricaoBem, varColItem.DescricaoTUC, "")
+                                & If(IsBlank(Trim(Coalesce(varColItem.DescricaoComplementar, ""))), "", " · " & varColItem.DescricaoComplementar)
+                  - cGcDesmPorCard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =Cor.Border
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.BackgroundStandard
+                        FillPortions: =0
+                        Height: =88
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =14
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =14
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Min(720, Parent.Width - 48)
+                      Children:
+                        - cGcDesmPorTxt:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Cor.Transparent
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - lblGcDesmPorRot:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =Cor.NeutralL30
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =20
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="UNIDADES POR REGISTRO"
+                                    Wrap: =false
+                              - lblGcDesmGera:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =Cor.PrimaryD60
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =13
+                                    Text: |-
+                                      =If(
+                                          CountRows(colGcDesmPartes) > 1,
+                                          "Isso gera " & CountRows(colGcDesmPartes) & " registros",
+                                          "Informe de quanto em quanto"
+                                      )
+                                    Wrap: =false
+                        - inpGcDesmPor:
+                            Control: ModernTextInput@1.1.3
+                            Properties:
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =Cor.Border
+                              BorderThickness: =1
+                              Default: =If(IsBlank(varGcDesmPor), "", Text(varGcDesmPor))
+                              Height: =44
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnChange: |-
+                                =Set(varGcDesmPor, Value(Self.Text));
+                                If(
+                                    varGcDesmPor > 0 && varGcDesmPor < Coalesce(varColItem.Quantidade, 0),
+                                    ClearCollect(
+                                        colGcDesmPartes,
+                                        ForAll(
+                                            Sequence(
+                                                If(
+                                                    Mod(Coalesce(varColItem.Quantidade, 0), varGcDesmPor) = 0,
+                                                    Coalesce(varColItem.Quantidade, 0) / varGcDesmPor,
+                                                    RoundDown(Coalesce(varColItem.Quantidade, 0) / varGcDesmPor, 0) + 1
+                                                )
+                                            ),
+                                            {
+                                                N: Value,
+                                                Qtd: If(
+                                                    Value * varGcDesmPor <= Coalesce(varColItem.Quantidade, 0),
+                                                    varGcDesmPor,
+                                                    Coalesce(varColItem.Quantidade, 0) - ((Value - 1) * varGcDesmPor)
+                                                )
+                                            }
+                                        )
+                                    ),
+                                    Clear(colGcDesmPartes)
+                                )
+                              Placeholder: ="ex. 3"
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =96
+                  - galGcDesmPartes:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Properties:
+                        BorderColor: =Cor.Border
+                        Height: =Min(220, 16 + CountRows(colGcDesmPartes) * 52)
+                        Items: =colGcDesmPartes
+                        TemplatePadding: =4
+                        TemplateSize: =48
+                        Visible: =CountRows(colGcDesmPartes) > 0
+                        Width: =Min(720, Parent.Width - 48)
+                      Children:
+                        - cGcDesmParteRow:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Cor.BackgroundStandard
+                              Height: =Parent.TemplateHeight
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =Parent.TemplateWidth
+                            Children:
+                              - lblGcDesmN:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =Cor.NeutralL30
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =36
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =ThisItem.N
+                                    Width: =32
+                                    Wrap: =false
+                              - inpGcDesmQtdParte:
+                                  Control: Classic/TextInput@2.3.2
+                                  Properties:
+                                    Align: =Align.Center
+                                    BorderColor: =Cor.Border
+                                    Color: =Cor.PrimaryD30
+                                    Default: =Text(ThisItem.Qtd)
+                                    Font: =Font.'Open Sans'
+                                    FontWeight: =FontWeight.Bold
+                                    Format: =TextFormat.Number
+                                    Height: =36
+                                    OnChange: |-
+                                      =UpdateIf(
+                                          colGcDesmPartes,
+                                          N = ThisItem.N,
+                                          {Qtd: Value(Self.Text)}
+                                      )
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                    Width: =80
+                              - lblGcDesmUnParte:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =Cor.NeutralL30
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =36
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =13
+                                    Text: =Coalesce(varColItem.Unidade, "UN")
+                                    Wrap: =false
+                  - cGcDesmSoma:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: |-
+                          =If(
+                              CountRows(colGcDesmPartes) > 0 && Sum(colGcDesmPartes, Qtd) = Coalesce(varColItem.Quantidade, 0),
+                              ColorFade(Cor.Success, 0.8),
+                              ColorFade(Cor.Delete, 0.8)
+                          )
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Visible: =CountRows(colGcDesmPartes) > 0
+                        Width: =Min(720, Parent.Width - 48)
+                      Children:
+                        - lblGcDesmSoma:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: |-
+                                =If(
+                                    Sum(colGcDesmPartes, Qtd) = Coalesce(varColItem.Quantidade, 0),
+                                    ColorFade(Cor.Success, -0.3),
+                                    ColorFade(Cor.Delete, -0.3)
+                                )
+                              FontWeight: =FontWeight.Bold
+                              Height: =28
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Text: ="Soma  " & Sum(colGcDesmPartes, Qtd) & " de " & Coalesce(varColItem.Quantidade, 0) & " " & Coalesce(varColItem.Unidade, "UN")
+                              Wrap: =false
+                  - btnGcCriarDesm:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =Cor.PrimaryD60
+                        Color: =Cor.TextInverted
+                        DisplayMode: |-
+                          =If(
+                              CountRows(colGcDesmPartes) >= 2
+                              && Sum(colGcDesmPartes, Qtd) = Coalesce(varColItem.Quantidade, 0)
+                              && gblSEselecionada.Status <> "Finalizada",
+                              DisplayMode.Edit,
+                              DisplayMode.Disabled
+                          )
+                        Fill: =Cor.PrimaryD30
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =48
+                        OnSelect: |-
+                          =With(
+                              {
+                                  codRef: Text(varColItem.CodAsset),
+                                  idPai: varColItem.ID,
+                                  item: varColItem
+                              },
+                              // refazer: apaga as partes que ja existiam deste item (por ID, sem filtrar a lista grande)
+                              ForAll(
+                                  Filter(colColItens, StartsWith(Coalesce(Text(CodAsset), ""), codRef & "-P")) As velha,
+                                  Remove(Inventario, LookUp(Inventario, ID = velha.ID))
+                              );
+                              RemoveIf(colColItens, StartsWith(Coalesce(Text(CodAsset), ""), codRef & "-P"));
+                              Set(
+                                  varColGravado,
+                                  Patch(
+                                      Inventario,
+                                      LookUp(Inventario, ID = idPai),
+                                      {
+                                          Quantidade: LookUp(colGcDesmPartes, N = 1).Qtd,
+                                          QtdeContado: 0,
+                                          Tag: "",
+                                          Fabricante: "",
+                                          Modelo: "",
+                                          NumSerie: "",
+                                          Ano: Blank(),
+                                          Observacoes: "",
+                                          Origem: "DESMEMBRADO",
+                                          Status: Blank(),
+                                          Sobra: Blank(),
+                                          ValidadoPor: ""
+                                      }
+                                  )
+                              );
+                              If(
+                                  !IsEmpty(Errors(Inventario)) || IsBlank(varColGravado.ID),
+                                  Notify(
+                                      "Não foi possível desmembrar: " & Coalesce(First(Errors(Inventario)).Message, "erro desconhecido"),
+                                      NotificationType.Error
+                                  ),
+                                  Patch(colColItens, LookUp(colColItens, ID = idPai), varColGravado);
+                                  ForAll(
+                                      Filter(colGcDesmPartes, N > 1) As parte,
+                                      Collect(
+                                          colColItens,
+                                          Patch(
+                                              Inventario,
+                                              Defaults(Inventario),
+                                              {
+                                                  CodInventario: gblInventarioSelecionado.CodInventario,
+                                                  CodSE: gblSEselecionada.CodSE,
+                                                  NomeSE: gblSEselecionada.NomeSE,
+                                                  CodAsset: codRef & "-P" & Text(parte.N),
+                                                  IdItem: Coalesce(item.IdItem, 0) + parte.N / 1000,
+                                                  Imobilizado: Coalesce(item.Imobilizado, ""),
+                                                  Projeto: Coalesce(item.Projeto, ""),
+                                                  TI: Coalesce(item.TI, gblSEselecionada.TI, 0),
+                                                  LocalInstalacao: Coalesce(item.LocalInstalacao, gblSEselecionada.LocalInstalacao, 0),
+                                                  ArranjoFisico: Coalesce(item.ArranjoFisico, gblSEselecionada.ArranjoFisico, 0),
+                                                  CodTUC: Coalesce(item.CodTUC, 0),
+                                                  DescricaoTUC: Coalesce(item.DescricaoTUC, ""),
+                                                  DescricaoBem: Coalesce(item.DescricaoBem, ""),
+                                                  DescricaoComplementar: Coalesce(item.DescricaoComplementar, ""),
+                                                  Diametro: Coalesce(item.Diametro, ""),
+                                                  ClassePressao: Coalesce(item.ClassePressao, ""),
+                                                  IdUC: Coalesce(item.IdUC, ""),
+                                                  Unidade: Coalesce(item.Unidade, "UN"),
+                                                  Elegivel: Coalesce(item.Elegivel, ""),
+                                                  Reserva: Coalesce(item.Reserva, ""),
+                                                  Quantidade: parte.Qtd,
+                                                  QtdeContado: 0,
+                                                  Tag: "",
+                                                  Fabricante: "",
+                                                  Modelo: "",
+                                                  NumSerie: "",
+                                                  Ano: Blank(),
+                                                  Observacoes: "",
+                                                  Status: Blank(),
+                                                  Sobra: Blank(),
+                                                  ValidadoPor: "",
+                                                  Origem: "DESMEMBRADO"
+                                              }
+                                          )
+                                      )
+                                  );
+                                  If(
+                                      IsEmpty(Errors(Inventario)),
+                                      Set(varColRecibo, codRef & " → desmembrado em " & CountRows(colGcDesmPartes) & " · " & Text(Now(), "hh:mm")),
+                                      Notify(
+                                          "Parte das peças não foi gravada: " & Coalesce(First(Errors(Inventario)).Message, "erro desconhecido"),
+                                          NotificationType.Error
+                                      )
+                                  );
+                                  Set(varColItem, LookUp(colColItens, ID = idPai));
+                                  Set(varColModo, "ITEM");
+                                  Set(varColAba, "FALTA");
+                                  Set(varGcDesmOn, false);
+                                  Clear(colGcDesmPartes);
+                                  Set(varGcDesmPor, Blank());
+                                  Navigate(Tela_InventarioColeta, ScreenTransition.None)
+                              )
+                          )
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Size: =16
+                        Text: ="Criar registros"
+                        Width: =Min(720, Parent.Width - 48)

@@ -1,0 +1,368 @@
+- cColConfirmaExcluirSobra:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(0, 0, 0, 0.6)
+      Height: =Parent.Height
+      Visible: =!IsBlank(varColSobraExcluir)
+      Width: =Parent.Width
+    Children:
+      - cColSobraExcluirCard:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Bold
+            Fill: =Cor.BackgroundStandard
+            Height: =320
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            PaddingBottom: =20
+            PaddingLeft: =20
+            PaddingRight: =20
+            PaddingTop: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Width: =Min(480, Parent.Width - 80)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - cColSobraExcluirTopo:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.BackgroundStandard
+                  FillPortions: =0
+                  Height: =60
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Width: =Parent.Width-Self.X*2
+                Children:
+                  - lblColSobraExcluirTitulo:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Excluir esta sobra física?"
+                  - btnColSobraExcluirFechar:
+                      Control: Image@2.2.3
+                      Properties:
+                        BorderColor: =Cor.Transparent
+                        DisabledBorderColor: =Cor.Disabled
+                        DisabledFill: =Cor.Disabled
+                        Fill: =Cor.BackgroundStandard
+                        FocusedBorderThickness: =1
+                        Height: =Parent.Height
+                        HoverBorderColor: =Self.BorderColor
+                        HoverFill: =Self.Fill
+                        Image: |-
+                          =With({
+                              IconSVG:
+                              "<polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>"
+                              ,
+                              IconText:"Cancelar",
+                              IconColor: TCor.TextStandard,
+                              TextColor:TCor.Primary,
+                              TextSize:14,
+                              TextCenter:true,
+                              PaddingText:0,
+                              PaddingIcon:18,
+                              varLoading:false,
+                              TextLoading:"Loading",
+                              FontFamily:"Arial"
+                          },
+
+                          //Não altere baixo
+                          //Do not change below
+                          With({
+                              PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                              TextX:
+                                  If(TextCenter,
+                                      "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                      ,
+                                      "x='"&Self.Height + PaddingText&"'"
+                                  ),
+                              TerminoSVG:"</g></svg>"
+                              },
+
+                              With({
+
+                              SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                              InicioGrupoSvg:
+                                  $"<svg xmlns='http://www.w3.org/2000/svg' width='0'><g transform='translate(0,0)'><text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                              SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                              }
+                          ,
+
+                          "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                          )
+                          )
+                          )
+
+                          /*
+                          Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                          Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                          */
+                        OnSelect: =Set(varColSobraExcluir, Blank())
+                        PressedBorderColor: =Self.BorderColor
+                        PressedFill: =Self.Fill
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        TabIndex: =0
+                        Width: =Self.Height
+                        DisplayMode: =If(varColSobraApagando, DisplayMode.Disabled, DisplayMode.Edit)
+                        AccessibleLabel: ="Fechar"
+            - cColSobraExcluirBody:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.BackgroundStandard
+                  Height: =Parent.Height-Self.Y*2
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Width: =Parent.Width-Self.X*2
+                Children:
+                  - lblColSobraExcluirDesc:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Semibold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =15
+                        Size: =18
+                        Text: =varColSobraExcluir.CodAsset & " — " & Coalesce(varColSobraExcluir.DescricaoBem, varColSobraExcluir.DescricaoTUC, "")
+            - cColSobraExcluirAcoes:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.BackgroundStandard
+                  FillPortions: =0
+                  Height: =60
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =20
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Width: =Parent.Width-Self.X*2
+                Children:
+                  - btnColSobraExcluirCancel:
+                      Control: Image@2.2.3
+                      Properties:
+                        BorderColor: =ColorFade(Cor.Primary,0.15)
+                        DisabledBorderColor: =Cor.Disabled
+                        DisabledFill: =Cor.Disabled
+                        Fill: =Cor.Cancel
+                        FocusedBorderThickness: =0
+                        Height: =60
+                        HoverBorderColor: =ColorFade(Cor.Primary,0.15)
+                        Image: |-
+                          =With({
+                              IconSVG:
+                              "<polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>"
+                              ,
+                              IconText:"Cancelar",
+                              IconColor: TCor.TextInverted,
+                              TextColor:TCor.TextInverted,
+                              TextSize:22,
+                              TextCenter:true,
+                              PaddingText:0,
+                              PaddingIcon:18,
+                              varLoading:false,
+                              TextLoading:"Loading",
+                              FontFamily:"Arial"
+                          },
+
+                          //Não altere baixo
+                          //Do not change below
+                          With({
+                              PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                              TextX:
+                                  If(TextCenter,
+                                      "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                      ,
+                                      "x='"&Self.Height + PaddingText&"'"
+                                  ),
+                              TerminoSVG:"</g></svg>"
+                              },
+
+                              With({
+
+                              SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                              InicioGrupoSvg:
+                                  $"<svg xmlns='http://www.w3.org/2000/svg' width='0'><g transform='translate(0,0)'><text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                              SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                              }
+                          ,
+
+                          "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                          )
+                          )
+                          )
+
+                          /*
+                          Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                          Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                          */
+                        OnSelect: =Set(varColSobraExcluir, Blank())
+                        PaddingBottom: =10
+                        PaddingTop: =10
+                        PressedBorderColor: =ColorFade(Cor.Primary,0.35)
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        TabIndex: =0
+                        Width: =(Parent.Width/2)-10
+                        DisplayMode: =If(varColSobraApagando, DisplayMode.Disabled, DisplayMode.Edit)
+                        AccessibleLabel: ="Cancelar"
+                  - btnColSobraExcluirOk:
+                      Control: Image@2.2.3
+                      Properties:
+                        BorderColor: =ColorFade(Cor.Delete,0.15)
+                        DisabledBorderColor: =Cor.Disabled
+                        DisabledFill: =Cor.Disabled
+                        Fill: =Cor.Delete
+                        FocusedBorderThickness: =0
+                        Height: =60
+                        HoverBorderColor: =ColorFade(Cor.Delete,0.15)
+                        Image: |-
+                          =With({
+                              IconSVG:
+                              "<path d='M296,64H216a7.91,7.91,0,0,0-8,8V96h96V72A7.91,7.91,0,0,0,296,64Z' style='fill:none'/><path d='M432,96H336V72a40,40,0,0,0-40-40H216a40,40,0,0,0-40,40V96H80a16,16,0,0,0,0,32H97L116,432.92c1.42,26.85,22,47.08,48,47.08H348c26.13,0,46.3-19.78,48-47L415,128h17a16,16,0,0,0,0-32ZM192.57,416H192a16,16,0,0,1-16-15.43l-8-224a16,16,0,1,1,32-1.14l8,224A16,16,0,0,1,192.57,416ZM272,400a16,16,0,0,1-32,0V176a16,16,0,0,1,32,0ZM304,96H208V72a7.91,7.91,0,0,1,8-8h80a7.91,7.91,0,0,1,8,8Zm32,304.57A16,16,0,0,1,320,416h-.58A16,16,0,0,1,304,399.43l8-224a16,16,0,1,1,32,1.14Z'/></svg>"
+                              ,
+                              IconText:"Excluir",
+                              IconColor: TCor.TextInverted,
+                              TextColor:TCor.TextInverted,
+                              TextSize:22,
+                              TextCenter:true,
+                              PaddingText:0,
+                              PaddingIcon:18,
+                              varLoading:false,
+                              TextLoading:"Loading",
+                              FontFamily:"Arial"
+                          },
+
+                          //Não altere baixo
+                          //Do not change below
+                          With({
+                              PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                              TextX:
+                                  If(TextCenter,
+                                      "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                      ,
+                                      "x='"&Self.Height + PaddingText&"'"
+                                  ),
+                              TerminoSVG:"</g></svg>"
+                              },
+
+                              With({
+
+                              SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                              InicioGrupoSvg:
+                                  $"<svg xmlns='http://www.w3.org/2000/svg' width='0'><g transform='translate(0,0)'><text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                              SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                              }
+                          ,
+
+                          "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                          )
+                          )
+                          )
+
+                          /*
+                          Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                          Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                          */
+                        OnSelect: |-
+                          =Set(varColSobraApagando, true);
+                          Set(varColSobraErro, "");
+                          // Só apaga se o registro ainda existir e for mesmo sobra física
+                          With(
+                              {reg: LookUp(Inventario, ID = varColSobraExcluir.ID)},
+                              If(
+                                  !IsBlank(reg.ID) && (Coalesce(reg.Sobra, "") = "SOBRA_FISICA" || StartsWith(Coalesce(Text(reg.CodAsset), ""), "SOBRA-")),
+                                  Remove(Inventario, reg)
+                              )
+                          );
+                          // Confere se saiu mesmo do SharePoint
+                          If(
+                              !IsEmpty(Errors(Inventario)) || !IsBlank(LookUp(Inventario, ID = varColSobraExcluir.ID).ID),
+                              Set(varColSobraErro, Coalesce(First(Errors(Inventario)).Message, "o registro continua no SharePoint."))
+                          );
+                          If(
+                              IsBlank(varColSobraErro),
+                              // Fotos da sobra: só se nenhum outro item da SE usar o mesmo código
+                              If(
+                                  !IsBlank(varColSobraExcluir.CodAsset)
+                                  && IsBlank(
+                                      LookUp(
+                                          Inventario,
+                                          CodInventario = varColSobraExcluir.CodInventario && CodSE = varColSobraExcluir.CodSE && CodAsset = varColSobraExcluir.CodAsset
+                                      ).ID
+                                  ),
+                                  ClearCollect(
+                                      colColSobraFotos,
+                                      Filter(
+                                          Fotos,
+                                          CodInventario = varColSobraExcluir.CodInventario && CodSE = varColSobraExcluir.CodSE && CodAsset = varColSobraExcluir.CodAsset
+                                      )
+                                  );
+                                  ForAll(colColSobraFotos As f, Remove(Fotos, LookUp(Fotos, ID = f.ID)));
+                                  If(
+                                      !IsEmpty(Errors(Fotos)),
+                                      Set(varColSobraErro, "a sobra foi excluída mas alguma foto não: " & First(Errors(Fotos)).Message)
+                                  );
+                                  RemoveIf(
+                                      colColFotos,
+                                      CodAsset = varColSobraExcluir.CodAsset
+                                  )
+                              );
+                              RemoveIf(colColItens, ID = varColSobraExcluir.ID);
+                              RemoveIf(colInventarioBase, ID = varColSobraExcluir.ID);
+                              If(varColItem.ID = varColSobraExcluir.ID, Set(varColItem, Blank()));
+                              Set(varColSobraExcluir, Blank());
+                              If(
+                                  IsBlank(varColSobraErro),
+                                  Notify("Sobra excluída.", NotificationType.Success),
+                                  Notify("Atenção: " & varColSobraErro, NotificationType.Warning)
+                              ),
+                              Notify("Não foi possível excluir a sobra: " & varColSobraErro, NotificationType.Error)
+                          );
+                          Set(varColSobraApagando, false)
+                        PaddingBottom: =10
+                        PaddingTop: =10
+                        PressedBorderColor: =ColorFade(Cor.Delete,0.35)
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        TabIndex: =0
+                        Width: =(Parent.Width/2)-10
+                        AccessibleLabel: ="Excluir"
+                        DisplayMode: =If(varColSobraApagando, DisplayMode.Disabled, DisplayMode.Edit)

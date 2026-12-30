@@ -1,0 +1,73 @@
+# Mobile — Detalhe do gasto + Excluir
+# Locale Studio: se colar no fx do Studio BR, troque , por ; e ; finais de linha por ;;
+
+## Comportamento
+- Clique no card da galeria → modo DETALHE (varRendModo = "DETALHE")
+- Mostra foto, data, tipo, valor, NF, obs, status, motivo reprova
+- Voltar → LISTA
+- Editar + Excluir → só se Status ≠ Aprovado (ver `Tela_Rendicao-mobile-filtro-editar.txt`)
+- Excluir → 1º toque pede confirmação; 2º remove de Gastos (se online + ID>0) e de colGastosLocal
+
+## 1) Tela_Rendicao → OnVisible
+No início, depois de Set(varRendFiltro…), incluir:
+  Set(varRendDetConfirmExcluir, false);
+
+## 2) galRendGastos → OnSelect
+  Set(varRendDet, ThisItem);
+  Set(varRendDetConfirmExcluir, false);
+  Set(varRendModo, "DETALHE")
+
+## 3) cRendCard → OnSelect (mesmo bloco do passo 2)
+
+## 4) Novo container cRendDetalhe (irmão de cRendLista / cRendNovo)
+Visible: varRendModo = "DETALHE"
+
+Controles principais:
+- lblDetTitulo: "Detalhe do gasto"
+- chipDetStatusMob: Coalesce(varRendDet.Status, "Pendente") + cores Success/Delete/Neutral
+- imgDetFotoMob: Image = varRendDet.FotoGasto; Visible = !IsBlank(…)
+- lblDetSemFotoMob: "Sem comprovante"; Visible = IsBlank(varRendDet.FotoGasto)
+- lblDetDataMob / lblDetTipoMob / lblDetValorMob / lblDetNFMob / lblDetDescMob
+- lblDetMotivoMob: Visible = !IsBlank(varRendDet.MotivoReprova)
+- lblDetConfirmExcMob: "Toque de novo em Excluir para confirmar."; Visible = varRendDetConfirmExcluir
+- btnDetVoltarMob → Set(varRendDetConfirmExcluir, false); Set(varRendModo, "LISTA")
+- btnDetExcluirMob → ver OnSelect abaixo
+
+## 5) btnDetExcluirMob → OnSelect (en-US YAML)
+If(
+    !varRendDetConfirmExcluir,
+    Set(varRendDetConfirmExcluir, true),
+    IfError(
+        If(
+            Connection.Connected && !IsBlank(varRendDet.ID) && varRendDet.ID > 0,
+            Remove(Gastos, LookUp(Gastos, ID = varRendDet.ID))
+        );
+        RemoveIf(colGastosLocal, CodGasto = varRendDet.CodGasto);
+        IfError(SaveData(colGastosLocal, "cache_Gastos"), Blank());
+        Set(varRendDetConfirmExcluir, false);
+        Set(varRendModo, "LISTA");
+        Notify("Gasto excluído.", NotificationType.Success),
+        Notify("Não foi possível excluir o gasto.", NotificationType.Error)
+    )
+)
+
+## PT-BR (Studio BR)
+If(
+    !varRendDetConfirmExcluir;
+    Set(varRendDetConfirmExcluir; true);
+    IfError(
+        If(
+            Connection.Connected && !IsBlank(varRendDet.ID) && varRendDet.ID > 0;
+            Remove(Gastos; LookUp(Gastos; ID = varRendDet.ID))
+        );;
+        RemoveIf(colGastosLocal; CodGasto = varRendDet.CodGasto);;
+        IfError(SaveData(colGastosLocal; "cache_Gastos"); Blank());;
+        Set(varRendDetConfirmExcluir; false);;
+        Set(varRendModo; "LISTA");;
+        Notify("Gasto excluído."; NotificationType.Success);
+        Notify("Não foi possível excluir o gasto."; NotificationType.Error)
+    )
+)
+
+YAML completo já está em .tmp-canvas-mobile/Tela_Rendicao.pa.yaml (bloco cRendDetalhe).
+Aplicar no Studio: abrir Mobile → connect MCP → sync_canvas → compile_canvas com o YAML.

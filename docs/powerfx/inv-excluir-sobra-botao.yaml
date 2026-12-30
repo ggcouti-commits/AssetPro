@@ -1,0 +1,82 @@
+- btnColExcluirSobra:
+    Control: Image@2.2.3
+    Properties:
+      BorderColor: =Cor.Border
+      BorderThickness: =1
+      DisabledBorderColor: =Cor.Disabled
+      DisabledFill: =Cor.Disabled
+      DisplayMode: =If(gblSEselecionada.Status = "Finalizada", DisplayMode.Disabled, DisplayMode.Edit)
+      Fill: =Cor.Transparent
+      FocusedBorderThickness: =1
+      Height: =40
+      HoverBorderColor: =ColorFade(Cor.Delete,0.15)
+      HoverFill: =If(varDark, Cor.BackgroundInputHover, ColorFade(Cor.Delete, 0.95))
+      Image: |-
+        =With({
+            IconSVG:
+            "<g fill='none' stroke='#000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'><path d='M96 152h320'/><path d='M200 152v-32q0-32 32-32h48q32 0 32 32v32'/><path d='M144 152l17 268q3 48 52 48h86q49 0 52-48l17-268'/><path d='M216 240v144'/><path d='M296 240v144'/></g></svg>"
+            ,
+            IconText:"",
+            IconColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.Delete),
+            TextColor:TCor.Delete,
+            TextSize:12,
+            TextCenter:true,
+            PaddingText:0,
+            PaddingIcon:18,
+            varLoading:false,
+            TextLoading:"Loading",
+            FontFamily:"Arial"
+        },
+
+        //Não altere baixo
+        //Do not change below
+        With({
+            PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+            TextX:
+                If(TextCenter,
+                    "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                    ,
+                    "x='"&Self.Height + PaddingText&"'"
+                ),
+            TerminoSVG:"</g></svg>"
+            },
+
+            With({
+
+            SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+            InicioGrupoSvg:
+                $"<svg xmlns='http://www.w3.org/2000/svg' width='0'><g transform='translate(0,0)'><text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+            SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+            }
+        ,
+
+        "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+        )
+        )
+        )
+
+        /*
+        Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+        Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+        */
+      OnSelect: |-
+        =Set(varColSobraApagando, false);
+        Set(varColSobraExcluir, ThisItem)
+      PaddingBottom: =6
+      PaddingTop: =6
+      PressedBorderColor: =ColorFade(Cor.Delete, 0.35)
+      PressedFill: =If(varDark, Cor.BackgroundInputHover, ColorFade(Cor.Delete, 0.9))
+      RadiusBottomLeft: =10
+      RadiusBottomRight: =10
+      RadiusTopLeft: =10
+      RadiusTopRight: =10
+      TabIndex: =0
+      Width: =40
+      X: =Parent.Width - Self.Width - 20
+      Y: =(Parent.Height - Self.Height) / 2
+      AccessibleLabel: ="Excluir sobra"
+      Tooltip: ="Excluir sobra"
+      Visible: =Coalesce(ThisItem.Sobra, "") = "SOBRA_FISICA" || StartsWith(Coalesce(Text(ThisItem.CodAsset), ""), "SOBRA-")

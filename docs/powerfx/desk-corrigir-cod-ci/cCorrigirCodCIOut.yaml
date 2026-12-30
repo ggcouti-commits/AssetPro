@@ -1,0 +1,1461 @@
+- cCorrigirCodCIOut:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(0, 0, 0, 0.6)
+      Height: =Parent.Height
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Visible: =Coalesce(varCciOn, false)
+      Width: =Parent.Width
+    Children:
+      - cCorrigirCodCI:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Cor.BackgroundStandard
+            Height: =Switch(varCciEtapa, "ANDAMENTO", 286, "FALHA", 392, "OK", 230, 520)
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            RadiusBottomLeft: =15
+            RadiusBottomRight: =15
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Width: =Min(640, Parent.Width - 40)
+            X: =(Parent.Width - Self.Width)/2
+            Y: =(Parent.Height - Self.Height)/2
+          Children:
+            - cCciForm:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =4
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Visible: =varCciEtapa = "FORM"
+                Children:
+                  - lblCciTitForm:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.PrimaryD30
+                        Height: =40
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =20
+                        Text: ="Corrigir Cód C.I."
+                        FontWeight: =FontWeight.Bold
+                  - lblCciNome:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.NeutralL30
+                        Height: =30
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: =varCciLocal.NomeSE
+                  - cCciCodigos:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =10
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =106
+                      Children:
+                        - cCciColAtual:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              DropShadow: =DropShadow.None
+                              Fill: =Cor.Transparent
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              PaddingBottom: =1
+                              PaddingLeft: =1
+                              PaddingRight: =1
+                              PaddingTop: =1
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lblCciAtual:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =Cor.NeutralL30
+                                    Height: =30
+                                    Wrap: =false
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =12
+                                    Text: ="Código atual"
+                              - inpCciAtual:
+                                  Control: ModernTextInput@1.1.3
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Width: =Parent.Width-Self.X*2
+                                    Appearance: =Appearance.FilledLighter
+                                    BorderColor: =Cor.Border
+                                    BorderThickness: =1
+                                    Default: =varCciLocal.CodSE
+                                    Height: =36
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    DisplayMode: =DisplayMode.View
+                        - cCciColNovo:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              DropShadow: =DropShadow.None
+                              Fill: =Cor.Transparent
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              PaddingBottom: =1
+                              PaddingLeft: =1
+                              PaddingRight: =1
+                              PaddingTop: =1
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lblCciNovo:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =Cor.NeutralL30
+                                    Height: =30
+                                    Wrap: =false
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =12
+                                    Text: ="Código correto"
+                              - inpCciCod:
+                                  Control: ModernTextInput@1.1.3
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Width: =Parent.Width-Self.X*2
+                                    Appearance: =Appearance.FilledLighter
+                                    BorderColor: =Cor.Border
+                                    BorderThickness: =1
+                                    Default: =""
+                                    Height: =36
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    AccessibleLabel: ="Código correto"
+                              - lblCciErro:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =Cor.DeleteD30
+                                    Height: =30
+                                    Wrap: =false
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =12
+                                    Text: |-
+                                      =With(
+                                          {cod: Upper(Trim(Coalesce(inpCciCod.Text, "")))},
+                                          If(
+                                              IsBlank(cod),
+                                              "",
+                                              cod = Upper(Trim(varCciLocal.CodSE)),
+                                              "Digite um código diferente do atual.",
+                                              StartsWith(cod, "REDE"),
+                                              "O código não pode começar com REDE.",
+                                              !IsMatch(cod, "[A-Z0-9][A-Z0-9._\-]*") || Len(cod) > 20,
+                                              "Use até 20 letras, números, ponto, hífen ou sublinhado.",
+                                              With(
+                                                  {norm: If(IsMatch(cod, "\d+"), Text(Value(cod)), Upper(cod))},
+                                                  CountRows(
+                                                      Filter(
+                                                          colSubestacoes,
+                                                          CodInventario = varCciLocal.CodInventario && ID <> varCciLocal.ID
+                                                          && (
+                                                              Upper(Trim(CodSE)) = cod
+                                                              || (IsMatch(cod, "\d+") && IsMatch(Trim(CodSE), "\d+") && Text(Value(Trim(CodSE))) = norm)
+                                                          )
+                                                      )
+                                                  ) > 0
+                                              ),
+                                              "Já existe um local com este código neste projeto.",
+                                              ""
+                                          )
+                                      )
+                  - lblCciLista:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =If(IsBlank(varCciMsg), Cor.NeutralL30, Cor.DeleteD30)
+                        Height: =30
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =12
+                        Text: =If(IsBlank(varCciMsg), "O que será atualizado", varCciMsg)
+                  - cCciLinItens:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =30
+                      Children:
+                        - lblCciRotItens:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Itens do inventário"
+                              FillPortions: =2
+                        - lblCciValItens:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: |-
+                                =With({n: CountRows(colCciItens)}, Text(n) & If(n > 0 && Mod(n, 500) = 0, "+", ""))
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Right
+                              FillPortions: =1
+                  - cCciLinSobras:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =30
+                      Children:
+                        - lblCciRotSobras:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Destes, sobras e TAGs com o código antigo"
+                              FillPortions: =2
+                        - lblCciValSobras:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: |-
+                                =With(
+                                    {cod: Trim(varCciLocal.CodSE)},
+                                    With(
+                                        {codTag: If(IsMatch(cod, "\d+"), Text(Value(cod), "00000"), Upper(cod))},
+                                        Text(
+                                            CountRows(
+                                                Filter(
+                                                    colCciItens,
+                                                    StartsWith(CodAsset, "SOBRA-" & cod & "-") || ("-" & codTag & "-") in (Trim(Tag) & "-") || ("-" & cod & "-") in (Trim(Tag) & "-")
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Right
+                              FillPortions: =1
+                  - cCciLinFotos:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =30
+                      Children:
+                        - lblCciRotFotos:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Fotos"
+                              FillPortions: =2
+                        - lblCciValFotos:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: |-
+                                =With({n: varCciQtdFotos}, Text(n) & If(n > 0 && Mod(n, 500) = 0, "+", ""))
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Right
+                              FillPortions: =1
+                  - cCciLinAloc:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =30
+                      Children:
+                        - lblCciRotAloc:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Alocações"
+                              FillPortions: =2
+                        - lblCciValAloc:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: |-
+                                =With({n: varCciQtdAloc}, Text(n) & If(n > 0 && Mod(n, 500) = 0, "+", ""))
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Right
+                              FillPortions: =1
+                  - cCciLinPastas:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =30
+                      Children:
+                        - lblCciRotPastas:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Pastas de fotos"
+                              FillPortions: =2
+                        - lblCciValPastas:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="do local e das sobras"
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Right
+                              FillPortions: =1
+                  - btnCciConfirma:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        Align: =Align.Left
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderThickness: =0
+                        Color: =Cor.WarningD60
+                        Fill: =ColorFade(Cor.Warning, 85%)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        HoverColor: =Cor.WarningD60
+                        HoverFill: =ColorFade(Cor.Warning, 75%)
+                        OnSelect: =Set(varCciConfirma, !varCciConfirma)
+                        PaddingLeft: =12
+                        PressedColor: =Cor.WarningD60
+                        PressedFill: =ColorFade(Cor.Warning, 65%)
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =11
+                        Text: =If(varCciConfirma, "☑", "☐") & "  Confirmo que todos os tablets já enviaram os dados deste local."
+                  - cCciAcoesForm:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =44
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                      Children:
+                        - btnCciCancelar:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Cor.PrimaryD30
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.BackgroundStandard
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =Cor.NeutralL95
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>"
+                                    ,
+                                    IconText:"Cancelar",
+                                    IconColor: TCor.PrimaryD30,
+                                    TextColor: TCor.PrimaryD30,
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =Set(varCciOn, false);
+                                Set(varNovoLocalGasAberta, true)
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =Cor.NeutralL70
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =140
+                              AccessibleLabel: ="Cancelar"
+                        - btnCciCorrigir:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Self.Fill
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.PrimaryD60
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =ColorFade(Self.Fill, -10%)
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<g fill='none' stroke='#000' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M416 128L192 384l-96-96'/></g></svg>"
+                                    ,
+                                    IconText:"Corrigir código",
+                                    IconColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:varCciEnviando, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =If(
+                                    !varCciEnviando,
+                                    Set(varCciEnviando, true);
+                                    Set(varCciMsg, "");
+                                    Set(varCciNovo, Upper(Trim(inpCciCod.Text)));
+                                    With(
+                                        {
+                                            saida: IfError(
+                                                flxCorrigirCodCI.Run(Text(varCciLocal.ID), varCciNovo),
+                                                {ok: "false", erro: "Não foi possível iniciar a correção. Confira a conexão e tente de novo."}
+                                            )
+                                        },
+                                        If(
+                                            saida.ok = "true",
+                                            Set(varCciErro, "");
+                                            Set(varCciEtapa, "ANDAMENTO"),
+                                            Set(varCciMsg, Coalesce(saida.erro, "Não foi possível iniciar a correção."))
+                                        )
+                                    );
+                                    Set(varCciEnviando, false)
+                                )
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =ColorFade(Self.Fill, -30%)
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =190
+                              AccessibleLabel: ="Corrigir código"
+                              DisplayMode: |-
+                                =If(
+                                    IsBlank(Trim(inpCciCod.Text)) || !IsBlank(lblCciErro.Text) || !varCciConfirma || varCciEnviando,
+                                    DisplayMode.Disabled,
+                                    DisplayMode.Edit
+                                )
+            - cCciAndamento:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =6
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Visible: =varCciEtapa = "ANDAMENTO"
+                Children:
+                  - lblCciTitAnd:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.PrimaryD30
+                        Height: =40
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =20
+                        Text: ="Correção em andamento"
+                        FontWeight: =FontWeight.Bold
+                  - lblCciTrocaAnd:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.NeutralL30
+                        Height: =30
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: |-
+                          =varCciLocal.NomeSE & ": de " & varCciLocal.CodSE & " para " & varCciNovo & "."
+                  - lblCciMsgAnd:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.NeutralL30
+                        Height: =54
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: ="Você pode fechar esta janela e continuar usando o app. O código do local só muda na lista quando a correção terminar."
+                        Wrap: =true
+                  - cCciAvisoAnd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorFade(Cor.Warning, 85%)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =54
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =5
+                        PaddingBottom: =5
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - lblCciAvisoAnd:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.WarningD60
+                              Height: =44
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: =If(IsBlank(varCciMsg), "Não lance itens nem fotos neste local até a correção terminar.", varCciMsg)
+                              Wrap: =true
+                  - cCciAcoesAnd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =44
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                      Children:
+                        - btnCciFecharAnd:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Cor.PrimaryD30
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.BackgroundStandard
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =Cor.NeutralL95
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>"
+                                    ,
+                                    IconText:"Fechar",
+                                    IconColor: TCor.PrimaryD30,
+                                    TextColor: TCor.PrimaryD30,
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =Set(varCciOn, false);
+                                Set(varSEEditando, Blank())
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =Cor.NeutralL70
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =140
+                              AccessibleLabel: ="Fechar"
+                        - btnCciAtualizar:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Self.Fill
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.PrimaryD60
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =ColorFade(Self.Fill, -10%)
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<g fill='none' stroke='#000' stroke-width='40' stroke-linecap='round' stroke-linejoin='round'><path d='M400 256a144 144 0 1 1-42-102'/><path d='M400 96v80h-80'/></g></svg>"
+                                    ,
+                                    IconText:"Atualizar",
+                                    IconColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =Set(varCciEnviando, true);
+                                Set(varCciMsg, "");
+                                Refresh(Subestacoes);
+                                With(
+                                    {loc: LookUp(Subestacoes, ID = varCciLocal.ID)},
+                                    If(
+                                        IsBlank(loc.ID),
+                                        Set(varCciMsg, "Não foi possível consultar o local. Tente de novo."),
+                                        loc.CodSE = varCciNovo && IsBlank(loc.CorrecaoCI),
+                                        With(
+                                            {antigo: varCciLocal.CodSE, inv: varCciLocal.CodInventario},
+                                            UpdateIf(colSubestacoes, ID = loc.ID, {CodSE: varCciNovo});
+                                            UpdateIf(colSEsCampanha, ID = loc.ID, {CodSE: varCciNovo});
+                                            UpdateIf(
+                                                colInventarioBase,
+                                                CodInventario = inv && CodSE = antigo,
+                                                {
+                                                    CodSE: varCciNovo,
+                                                    CodAsset: Substitute(CodAsset, "SOBRA-" & antigo & "-", "SOBRA-" & varCciNovo & "-")
+                                                }
+                                            );
+                                            UpdateIf(
+                                                colItensCampanha,
+                                                CodInventario = inv && CodSE = antigo,
+                                                {
+                                                    CodSE: varCciNovo,
+                                                    CodAsset: Substitute(CodAsset, "SOBRA-" & antigo & "-", "SOBRA-" & varCciNovo & "-")
+                                                }
+                                            )
+                                        );
+                                        Set(varCciEtapa, "OK"),
+                                        !IsBlank(loc.CorrecaoErro),
+                                        Set(varCciErro, loc.CorrecaoErro);
+                                        Set(varCciEtapa, "FALHA"),
+                                        DateDiff(loc.Modificado, Now(), TimeUnit.Hours) >= 2,
+                                        Set(varCciErro, "Sem resposta|O fluxo não respondeu em 2 horas.");
+                                        Set(varCciEtapa, "FALHA"),
+                                        Set(varCciMsg, "Conferido às " & Text(Now(), "hh:mm:ss") & ": ainda em andamento. Não lance nada neste local.")
+                                    )
+                                );
+                                Set(varCciEnviando, false)
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =ColorFade(Self.Fill, -30%)
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =150
+                              AccessibleLabel: ="Atualizar"
+                              DisplayMode: =If(varCciEnviando, DisplayMode.Disabled, DisplayMode.Edit)
+            - cCciFalha:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =6
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Visible: =varCciEtapa = "FALHA"
+                Children:
+                  - lblCciTitFal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.DeleteD30
+                        Height: =40
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =20
+                        Text: ="A correção não terminou"
+                        FontWeight: =FontWeight.Bold
+                  - lblCciTrocaFal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.NeutralL30
+                        Height: =30
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: |-
+                          =varCciLocal.NomeSE & ": de " & varCciLocal.CodSE & " para " & varCciNovo & "."
+                  - cCciLinParou:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =30
+                      Children:
+                        - lblCciRotParou:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Parou em"
+                              FillPortions: =2
+                        - lblCciValParou:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.Neutral
+                              Height: =30
+                              Wrap: =false
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: =First(Split(varCciErro, "|")).Value
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Right
+                              FillPortions: =1
+                  - lblCciMotivo:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.Neutral
+                        Height: =54
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: |-
+                          ="Motivo: " & Last(Split(varCciErro, "|")).Value
+                        Wrap: =true
+                  - lblCciMsgFal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.NeutralL30
+                        Height: =54
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: |-
+                          ="O local continua com o código antigo. Resolva o motivo acima e tente de novo: só o que faltou será corrigido."
+                        Wrap: =true
+                  - cCciAvisoFal:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorFade(Cor.Warning, 85%)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =54
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =5
+                        PaddingBottom: =5
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - lblCciAvisoFal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.WarningD60
+                              Height: =44
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: =If(IsBlank(varCciMsg), "Não lance itens nem fotos neste local até a correção terminar.", varCciMsg)
+                              Wrap: =true
+                  - cCciAcoesFal:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =44
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                      Children:
+                        - btnCciFecharFal:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Cor.PrimaryD30
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.BackgroundStandard
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =Cor.NeutralL95
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<polygon points='400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49'/></svg>"
+                                    ,
+                                    IconText:"Fechar",
+                                    IconColor: TCor.PrimaryD30,
+                                    TextColor: TCor.PrimaryD30,
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =Set(varCciOn, false);
+                                Set(varSEEditando, Blank())
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =Cor.NeutralL70
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =140
+                              AccessibleLabel: ="Fechar"
+                        - btnCciTentar:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Self.Fill
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.PrimaryD60
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =ColorFade(Self.Fill, -10%)
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<g fill='none' stroke='#000' stroke-width='40' stroke-linecap='round' stroke-linejoin='round'><path d='M400 256a144 144 0 1 1-42-102'/><path d='M400 96v80h-80'/></g></svg>"
+                                    ,
+                                    IconText:"Tentar de novo",
+                                    IconColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:varCciEnviando, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =If(
+                                    !varCciEnviando,
+                                    Set(varCciEnviando, true);
+                                    Set(varCciMsg, "");
+                                    With(
+                                        {
+                                            saida: IfError(
+                                                flxCorrigirCodCI.Run(Text(varCciLocal.ID), varCciNovo),
+                                                {ok: "false", erro: "Não foi possível iniciar a correção. Confira a conexão e tente de novo."}
+                                            )
+                                        },
+                                        If(
+                                            saida.ok = "true",
+                                            Set(varCciErro, "");
+                                            Set(varCciEtapa, "ANDAMENTO"),
+                                            Set(varCciMsg, Coalesce(saida.erro, "Não foi possível iniciar a correção."))
+                                        )
+                                    );
+                                    Set(varCciEnviando, false)
+                                )
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =ColorFade(Self.Fill, -30%)
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =190
+                              AccessibleLabel: ="Tentar de novo"
+                              DisplayMode: =If(varCciEnviando, DisplayMode.Disabled, DisplayMode.Edit)
+            - cCciOk:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  DropShadow: =DropShadow.None
+                  Fill: =Cor.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =6
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Visible: =varCciEtapa = "OK"
+                Children:
+                  - lblCciTitOk:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.PrimaryD30
+                        Height: =40
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =20
+                        Text: ="Código corrigido"
+                        FontWeight: =FontWeight.Bold
+                  - lblCciTrocaOk:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =Cor.NeutralL30
+                        Height: =30
+                        Wrap: =false
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =13
+                        Text: |-
+                          =varCciLocal.NomeSE & ": de " & varCciLocal.CodSE & " para " & varCciNovo & "."
+                  - cCciAvisoOk:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorFade(Cor.Warning, 85%)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =54
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =5
+                        PaddingBottom: =5
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - lblCciAvisoOk:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =Cor.WarningD60
+                              Height: =44
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: ="Baixe os dados de novo nos tablets antes de voltar a este local."
+                              Wrap: =true
+                  - cCciAcoesOk:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        DropShadow: =DropShadow.None
+                        Fill: =Cor.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        FillPortions: =0
+                        Height: =44
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                      Children:
+                        - btnCciFecharOk:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =Self.Fill
+                              BorderThickness: =1
+                              DisabledBorderColor: =Cor.Disabled
+                              DisabledFill: =Cor.Disabled
+                              Fill: =Cor.PrimaryD60
+                              FocusedBorderThickness: =0
+                              Height: =40
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 0.15)
+                              HoverFill: =ColorFade(Self.Fill, -10%)
+                              Image: |-
+                                =With({
+                                    IconSVG:
+                                    "<g fill='none' stroke='#000' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M416 128L192 384l-96-96'/></g></svg>"
+                                    ,
+                                    IconText:"Fechar",
+                                    IconColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextColor: If(Self.DisplayMode = DisplayMode.Disabled, TCor.DisabledText, TCor.TextInverted),
+                                    TextSize:16,
+                                    TextCenter:true,
+                                    PaddingText:0,
+                                    PaddingIcon:18,
+                                    varLoading:false, //If you want that the icon stay loading in some situation, just put a boolean variable
+                                    TextLoading:"Enviando",
+                                    FontFamily:"Arial" //Tahoma, Verdana, Impact..
+                                },
+
+                                //Não altere baixo
+                                //Do not change below
+                                With({
+                                    PosicaoIcone:If(IsBlank(IconText),0,Round(Self.Width/2*-1 + Self.Height/2, 0)),
+                                    TextX:
+                                        If(TextCenter,
+                                            "transform='translate(" &Round(Self.Height/2/2,0)+PaddingText & ", 0)' x='50%' text-anchor='middle'"
+                                            ,
+                                            "x='"&Self.Height + PaddingText&"'"
+                                        ),
+                                    TerminoSVG:"</g></svg>"
+                                    },
+
+                                    With({
+
+                                    SVG_Loading:$"<svg xmlns='http://www.w3.org/2000/svg'  viewBox='0 0 200 200' style='fill:{IconColor}' x='{PosicaoIcone}'><radialGradient id='a11' cx='.66' fx='.66' cy='.3125' fy='.3125' gradientTransform='scale(1.5)'><stop offset='0' stop-color='{IconColor}'></stop><stop offset='.3' stop-color='{IconColor}' stop-opacity='.9'></stop><stop offset='.6' stop-color='{IconColor}' stop-opacity='.6'></stop><stop offset='.8' stop-color='{IconColor}' stop-opacity='.3'></stop><stop offset='1' stop-color='{IconColor}' stop-opacity='0'></stop></radialGradient><circle transform-origin='center' fill='none' stroke='url(#a11)' stroke-width='15' stroke-linecap='round' stroke-dasharray='200 1000' stroke-dashoffset='0' cx='100' cy='100' r='70'><animateTransform type='rotate' attributeName='transform' calcMode='spline' dur='2' values='360;0' keyTimes='0;1' keySplines='0 0 1 1' repeatCount='indefinite'></animateTransform></circle><circle transform-origin='center' fill='none' opacity='.2' stroke='{IconColor}' stroke-width='15' stroke-linecap='round' cx='100' cy='100' r='70'></circle></svg>",
+
+                                    InicioGrupoSvg:
+                                        $"
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='0'>
+                                        <g transform='translate(0,0)'>
+                                            <text {TextX} y='50%' font-family='{FontFamily}' font-size='{TextSize}' fill='{TextColor}' alignment-baseline='middle' dy='0.10em'>{If(Self.Width>Self.Height,If(varLoading,TextLoading,IconText))}</text>",
+
+                                    SVG_Ionic: $"<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 512 512' style='fill:{IconColor}' x='{PosicaoIcone}'>" & IconSVG
+
+                                    }
+                                ,
+
+                                "data:image/svg+xml;utf8, " &  EncodeUrl(InicioGrupoSvg & Substitute(If(varLoading || IsBlank(IconSVG),SVG_Loading, SVG_Ionic),"#000",IconColor) & TerminoSVG)
+                                )
+                                )
+                                )
+
+                                /*
+                                Este ícone foi desenvolvido por Daniel Petrin (Mundo Power) - www.mundopower.com.br
+                                Ícones: The MIT License (MIT) - Copyright (c) 2015-present Ionic (http://ionic.io/)
+                                */
+                              OnSelect: |-
+                                =Set(varCciOn, false);
+                                Set(varSEEditando, Blank())
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedFill: =ColorFade(Self.Fill, -30%)
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              TabIndex: =0
+                              Width: =140
+                              AccessibleLabel: ="Fechar"

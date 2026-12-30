@@ -7,6 +7,7 @@
 # Aqui: valida slot, carrega Alocacoes, recorta se inventariante, abre galeria.
 
 Set(varLoginErro; Blank());;
+Refresh(Inventariantes);;
 With(
     {
         u: LookUp(
@@ -17,6 +18,9 @@ With(
     If(
         IsBlank(u) || u.Senha <> inpSenha.Text;
         Set(varLoginErro; "Login ou senha inválidos.");
+        u.Perfil <> "ESCRITORIO" && (u.AppInventariante in ["Nao"; "Não"]);
+        Set(varSemAcesso; true);;
+        Reset(inpSenha);
         With(
             {
                 sessao:
@@ -110,6 +114,7 @@ With(
             Set(gblSEselecionada; Blank());;
             Set(varInvPasso; 1);;
             Set(varInvFiltroSE; "Todas");;
+            Set(gblFiltroGrupo; "Subestacoes");;
             Reset(inpSenha);;
             Navigate(Tela_Inventarios; ScreenTransition.None)
         )

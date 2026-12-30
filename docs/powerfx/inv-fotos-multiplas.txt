@@ -1,0 +1,82 @@
+// Inventariantes: enviar várias fotos de uma vez (aprovado 10.12.2026)
+// Telas e anexos: Tela_InventarioColeta (attColFoto) · Tela_EditarItemColeta (attColFotoEdi) · Tela_EditarItemGasColeta (attColFotoEdiGc)
+// Trocar <ATT> pelo nome do anexo da tela.
+
+// <ATT>.MaxAttachments
+10
+
+// <ATT>.OnAddFile  (a extensão é conferida arquivo a arquivo no Enviar)
+true
+
+// btnColFotoEnviar / btnColFotoEnviar_1 / btnColFotoEnviar_1Gc . DisplayMode
+If(varColFotoEnviando || CountRows(<ATT>.Attachments) = 0 || gblSEselecionada.Status = "Finalizada"; DisplayMode.Disabled; DisplayMode.Edit)
+
+// mesmo botão . Image: trocar só a linha IconText
+IconText: If(varColFotoEnviando; "Enviando…"; CountRows(<ATT>.Attachments) > 1; "Enviar " & CountRows(<ATT>.Attachments) & " fotos"; "Enviar foto");
+
+// mesmo botão . OnSelect
+Set(varColFotoEnviando; true);;
+Set(varColFotoRecibo; "");;
+Clear(colColFotoErros);;
+// tipo/destino ficam fixos: trocar de item durante o envio não muda o dono da foto
+With(
+    {
+        tipo: varColFotoModo;
+        inv: gblInventarioSelecionado.CodInventario;
+        se: gblSEselecionada.CodSE;
+        asset: If(varColFotoModo = "AMBIENTE"; ""; Coalesce(varColItem.CodAsset; varColNovoCod; ""));
+        total: CountRows(<ATT>.Attachments)
+    };
+    ForAll(
+        <ATT>.Attachments As arq;
+        If(
+            EndsWith(Lower(arq.Name); ".jpg") || EndsWith(Lower(arq.Name); ".jpeg") || EndsWith(Lower(arq.Name); ".png") || EndsWith(Lower(arq.Name); ".heic") || EndsWith(Lower(arq.Name); ".heif");
+            With(
+                {json: JSON(arq.Value; JSONFormat.IncludeBinaryData)};
+                With(
+                    {
+                        gravada: IfError(
+                            Patch(
+                                Fotos;
+                                Defaults(Fotos);
+                                {
+                                    Título: tipo & " | " & Text(GUID());
+                                    TipoFoto: tipo;
+                                    CodInventario: inv;
+                                    CodSE: se;
+                                    CodAsset: asset;
+                                    DataCaptura: Now();
+                                    TiradaPor: gblUsuario.Nome;
+                                    FotoCampo: {FileName: arq.Name; Value: arq.Value; Full: json; Large: json; Medium: json; Small: json}
+                                }
+                            );
+                            Blank()
+                        )
+                    };
+                    If(
+                        IsBlank(gravada.ID);
+                        Collect(colColFotoErros; {Nome: arq.Name; Motivo: "não enviou"});
+                        Collect(colColFotos; gravada)
+                    )
+                )
+            );
+            Collect(colColFotoErros; {Nome: arq.Name; Motivo: "não é foto"})
+        )
+    );;
+    // só limpa se ao menos uma subiu; senão dá para tentar de novo
+    If(CountRows(colColFotoErros) < total; Reset(<ATT>));;
+    Set(
+        varColFotoRecibo;
+        If(
+            CountRows(colColFotoErros) = 0;
+            total & If(total = 1; " foto enviada · "; " fotos enviadas · ") & Text(Now(); "hh:mm");
+            (total - CountRows(colColFotoErros)) & " de " & total & " enviadas. Faltou: " & Concat(colColFotoErros; Nome & " (" & Motivo & ")"; ", ")
+        )
+    )
+);;
+// as fichas não têm rótulo de recibo: falha precisa aparecer
+If(CountRows(colColFotoErros) > 0; Notify(varColFotoRecibo; NotificationType.Warning; 10000));;
+Set(varColFotoEnviando; false)
+
+// imgColFotoThumb* . Image (zoom continua em Full)
+ThisItem.FotoCampo.Medium

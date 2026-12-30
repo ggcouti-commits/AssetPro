@@ -1,0 +1,196 @@
+Set(varCarregando; true);;
+
+Set(
+    varSETravada;
+    Coalesce(
+        LookUp(
+            colSubestacoes;
+            CodSE = gblSEselecionada.CodSE
+            && CodInventario = gblInventarioSelecionado.CodInventario
+        ).Status;
+        "Pendente"
+    ) = "Finalizada"
+);;
+
+Set(varConfirmaReabrirSE; false);;
+Set(varConfirmaFinalizarSE; false);;
+Set(varSobraExcluir; Blank());;
+Set(varAbaItens; Coalesce(varAbaItens; "BASE"));;
+Set(varMostraCaptura; false);;
+
+ClearCollect(
+    colFotosChave;
+    AddColumns(
+        ShowColumns(
+            Filter(
+                colFotosCampo;
+                CodInventario = gblInventarioSelecionado.CodInventario
+                && CodSE = gblSEselecionada.CodSE
+                && Coalesce(TipoFoto; "") <> "AMBIENTE"
+            );
+            CodAsset;
+            CodTemp
+        );
+        Chave;
+        If(
+            Len(Trim(Coalesce(Text(CodTemp); ""))) > 0;
+            "T:" & Trim(Text(CodTemp));
+            "A:" & Trim(Coalesce(Text(CodAsset); ""))
+        )
+    )
+);;
+ClearCollect(
+    colQtdFotosItem;
+    AddColumns(
+        GroupBy(colFotosChave; Chave; grp);
+        Qtd;
+        CountRows(grp)
+    )
+);;
+
+ForAll(
+    Filter(
+        colInventarioBase;
+        CodSE = gblSEselecionada.CodSE
+        && (
+            Coalesce(Sobra; "") = "SOBRA_FISICA"
+            || StartsWith(Coalesce(Text(CodAsset); ""); "SOBRA-")
+        )
+    ) As itemBase;
+    If(
+        CountRows(
+            Filter(
+                colCampoOffline;
+                CodInventario = gblInventarioSelecionado.CodInventario
+                && CodSE = itemBase.CodSE
+                && (
+                    (Coalesce(itemBase.CodAsset; "") <> "" && CodAsset = itemBase.CodAsset)
+                    || (Coalesce(itemBase.ID; 0) > 0 && IdInventario = itemBase.ID)
+                )
+            )
+        ) = 0;
+        Collect(
+            colCampoOffline;
+            {
+                IdRegistro: GUID();
+                TipoRegistro: "SOBRA_FISICA";
+                CodInventario: gblInventarioSelecionado.CodInventario;
+                CodSE: itemBase.CodSE;
+                NomeSE: itemBase.NomeSE;
+                CodAsset: Coalesce(itemBase.CodAsset; "");
+                CodTemp: "";
+                CodTUC: itemBase.CodTUC;
+                DescricaoTUC: Coalesce(itemBase.DescricaoTUC; "");
+                IdUC: Coalesce(itemBase.IdUC; "");
+                AtributoA1: Coalesce(itemBase.AtributoA1; 0);
+                AtributoA2: Coalesce(itemBase.AtributoA2; 0);
+                AtributoA3: Coalesce(itemBase.AtributoA3; 0);
+                AtributoA4: Coalesce(itemBase.AtributoA4; 0);
+                AtributoA5: Coalesce(itemBase.AtributoA5; 0);
+                AtributoA6: Coalesce(itemBase.AtributoA6; 0);
+                ValorA2: "";
+                ValorA3: "";
+                ValorA4: "";
+                ValorA5: "";
+                ValorA6: "";
+                DescricaoBem: itemBase.DescricaoBem;
+                Quantidade: Coalesce(itemBase.QtdeContado; itemBase.Quantidade; 0);
+                Fabricante: Coalesce(itemBase.Fabricante; "");
+                Modelo: Coalesce(itemBase.Modelo; "");
+                NumSerie: Coalesce(itemBase.NumSerie; "");
+                CodOperacao: Coalesce(itemBase.CodOperacao; "");
+                CM: itemBase.CM;
+                Ano: itemBase.Ano;
+                Unidade: Coalesce(itemBase.Unidade; "");
+                Observacoes: Coalesce(itemBase.Observacoes; "");
+                SobraTipo: "SOBRA_FISICA";
+                CoordX: Coalesce(itemBase.CoordX; "");
+                CoordY: Coalesce(itemBase.CoordY; "");
+                DescricaoComplementar: Coalesce(itemBase.DescricaoComplementar; "");
+                Diametro: Coalesce(itemBase.Diametro; "");
+                ClassePressao: Coalesce(itemBase.ClassePressao; "");
+                Tag: Coalesce(itemBase.Tag; "");
+                Sincronizada: true;
+                IdInventario: Coalesce(itemBase.ID; 0)
+            }
+        )
+    )
+);;
+// Backfill: sobras já sincronizadas no cache com a complementar vazia
+ForAll(
+    Filter(
+        colInventarioBase;
+        CodSE = gblSEselecionada.CodSE
+        && (
+            Coalesce(Sobra; "") = "SOBRA_FISICA"
+            || StartsWith(Coalesce(Text(CodAsset); ""); "SOBRA-")
+        )
+        && Len(Trim(Coalesce(DescricaoComplementar; ""))) > 0
+    ) As itemBase;
+    UpdateIf(
+        colCampoOffline;
+        Sincronizada
+        && CodInventario = gblInventarioSelecionado.CodInventario
+        && CodSE = itemBase.CodSE
+        && (
+            (Coalesce(itemBase.CodAsset; "") <> "" && CodAsset = itemBase.CodAsset)
+            || (Coalesce(itemBase.ID; 0) > 0 && IdInventario = itemBase.ID)
+        )
+        && Len(Trim(Coalesce(DescricaoComplementar; ""))) = 0;
+        {
+            DescricaoComplementar: itemBase.DescricaoComplementar;
+            Diametro: Coalesce(Diametro; itemBase.Diametro; "");
+            ClassePressao: Coalesce(ClassePressao; itemBase.ClassePressao; "");
+            Tag: Coalesce(Tag; itemBase.Tag; "")
+        }
+    )
+);;
+IfError(SaveData(colCampoOffline; "cache_CampoOffline"); Blank());;
+
+With(
+    {
+        seCoord: LookUp(
+            colSubestacoes;
+            CodSE = gblSEselecionada.CodSE
+            && CodInventario = gblInventarioSelecionado.CodInventario
+        )
+    };
+    If(!IsBlank(seCoord); Set(gblSEselecionada; seCoord));;
+    Set(varCoordX; Trim(Coalesce(seCoord.CoordX; "")));;
+    Set(varCoordY; Trim(Coalesce(seCoord.CoordY; "")));;
+    Set(varTIBase; seCoord.TI);;
+    Set(varLIBase; seCoord.LocalInstalacao);;
+    Set(varArrBase; seCoord.ArranjoFisico)
+);;
+Set(varTemCoord; !IsBlank(varCoordX) && !IsBlank(varCoordY));;
+Set(varPopGasNomeSE; Coalesce(gblSEselecionada.NomeSE; ""));;
+Set(
+    varPopLocal;
+    varVeioDaEscolhaSE = true
+    && !StartsWith(Coalesce(gblSEselecionada.CodSE; ""); "REDE-")
+    && If(
+        gblInventarioSelecionado.Setor = "Gás";
+        IsBlank(Trim(Coalesce(gblSEselecionada.Municipio; "")))
+        || IsBlank(Trim(Coalesce(gblSEselecionada.Segmento; "")))
+        || IsBlank(Trim(Coalesce(gblSEselecionada.Tramo; "")))
+        || IsBlank(Trim(Coalesce(gblSEselecionada.NomeSE; "")))
+        || !varTemCoord;
+        IsBlank(varTIBase) || Value(Text(varTIBase)) = 0
+        || IsBlank(varLIBase)
+        || IsBlank(varArrBase) || Value(Text(varArrBase)) = 0
+        || !varTemCoord
+    )
+);;
+If(
+    varPopLocal && gblInventarioSelecionado.Setor = "Gás";
+    Reset(inpPopGasCodSE);;
+    Reset(inpPopGasNomeSE);;
+    Reset(cmbPopGasMunicipio);;
+    Reset(cmbPopGasSegmento);;
+    Reset(cmbPopGasTramo);;
+    Reset(inpPopGasCoordX);;
+    Reset(inpPopGasCoordY)
+);;
+Set(varVeioDaEscolhaSE; false);;
+
+Set(varCarregando; false)

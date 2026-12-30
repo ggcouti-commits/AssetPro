@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile — Rendição de gastos (lista + novo)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;
+    background:#E8ECF0;padding:28px;color:#1a1a1a;
+  }
+  .kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#348FFD;margin:28px 0 6px}
+  .kicker:first-child{margin-top:0}
+  h1{font-size:22px;font-weight:650;margin-bottom:6px}
+  .lead{font-size:13.5px;color:#3d444e;line-height:1.55;max-width:760px;margin-bottom:16px}
+  .lead b{color:#1a1a1a}
+  .cap{font-size:10.5px;font-weight:700;letter-spacing:.4px;color:#348FFD;text-transform:uppercase;margin-bottom:8px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+
+  .phone{
+    width:390px;height:844px;background:#F4F6F8;border-radius:28px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(18,59,110,.16);display:flex;flex-direction:column;position:relative;
+  }
+  .hd{background:#1B4C86;color:#fff;padding:18px 16px 16px}
+  .back{font-size:22px;line-height:1;margin-bottom:8px;opacity:.95}
+  .hdt{font-size:22px;font-weight:700;letter-spacing:-.2px}
+  .hds{font-size:13px;margin-top:4px;opacity:.92}
+  .body{padding:14px 14px 90px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto}
+
+  .sum{
+    background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+    box-shadow:0 1px 2px rgba(16,24,40,.06);
+  }
+  .sk{font-size:10px;font-weight:700;color:#6B7683;text-transform:uppercase;letter-spacing:.3px}
+  .sv{font-size:18px;font-weight:700;color:#1B3E6F;margin-top:2px}
+  .sv.a{color:#2464B1}
+  .sv.g{color:#2D752C}
+  .sv.r{color:#C23934}
+
+  .chips{display:flex;gap:8px}
+  .chip{
+    border:1px solid #E1E5EA;background:#fff;color:#3d444e;
+    border-radius:20px;padding:7px 12px;font-size:13px;font-weight:600;
+  }
+  .chip.on{background:#5B9DEF;color:#fff;border-color:#5B9DEF}
+
+  .card{
+    background:#fff;border-radius:12px;padding:14px;
+    box-shadow:0 1px 2px rgba(16,24,40,.06);
+  }
+  .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .ctype{font-size:15px;font-weight:700;color:#1B3E6F}
+  .cdate{font-size:12px;color:#6B7683;margin-top:2px}
+  .pill{border-radius:16px;font-size:11px;font-weight:700;padding:5px 10px;white-space:nowrap}
+  .p-pend{background:#EBEAEA;color:#706F6E}
+  .p-ok{background:#C6E5C5;color:#2D752C}
+  .p-no{background:#FDEBEA;color:#C23934}
+  .cdesc{font-size:13px;color:#6B7683;margin-top:10px}
+  .crow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #EDF0F3}
+  .cval{font-size:16px;font-weight:700;color:#1B3E6F}
+  .thumb{width:48px;height:36px;border-radius:6px;background:linear-gradient(135deg,#D6E8FF,#F1F3F5);border:1px solid #E1E5EA;font-size:9px;font-weight:700;color:#6B7683;display:flex;align-items:center;justify-content:center}
+
+  .fab{
+    position:absolute;right:18px;bottom:22px;height:52px;padding:0 18px 0 14px;
+    border-radius:26px;background:#2464B1;color:#fff;font-size:15px;font-weight:700;
+    display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(36,100,177,.35);
+  }
+  .fab i{width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+
+  .lab{font-size:11px;font-weight:700;letter-spacing:.4px;color:#706F6E;margin-bottom:6px}
+  .field{
+    height:46px;border:1px solid #E1E5EA;border-radius:10px;background:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;color:#2A3138;margin-bottom:12px;
+  }
+  .field.ph{color:#9AA3AE}
+  .area{
+    min-height:88px;border:1px solid #E1E5EA;border-radius:10px;background:#fff;
+    padding:12px 14px;font-size:15px;color:#2A3138;margin-bottom:12px;line-height:1.4;
+  }
+  .photo{
+    height:140px;border:1.5px dashed #AEB6C0;border-radius:12px;background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    color:#6B7683;font-size:13px;font-weight:600;margin-bottom:14px;
+  }
+  .photo svg{opacity:.7}
+  .save{
+    height:50px;border-radius:12px;background:#2464B1;color:#fff;
+    font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .hint{font-size:12px;color:#6B7683;margin-top:10px;text-align:center;line-height:1.4}
+
+  .home-cash{
+    margin-top:6px;height:88px;border:1px solid #C2C1C1;border-radius:15px;background:#fff;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    box-shadow:0 1px 2px rgba(16,24,40,.05);
+  }
+  .home-cash svg{flex:0 0 36px}
+  .home-cash span{font-size:20px;font-weight:700;color:#2A3138}
+  .home-mini{
+    background:#fff;border:1px solid #E1E5EA;border-radius:16px;padding:12px 14px 10px;margin-bottom:8px;
+  }
+  .home-mini .lab{font-size:11px;font-weight:700;color:#6B7683;letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase}
+  .home-mini .line{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#1B4C86;margin-bottom:4px}
+  .home-mini .bar{height:8px;background:#E6EAEE;border-radius:999px;overflow:hidden;margin-bottom:10px}
+  .home-mini .bar i{display:block;height:100%;background:#40A73F;border-radius:999px}
+</style>
+</head>
+<body>
+  <div class="kicker">MOBILE · ENTRADA NA HOME (IGUAL AO STUDIO)</div>
+  <h1>Botão cash já está na Tela_Home</h1>
+  <p class="lead">Tu já deixou o <b>Image6_cash_sharp</b> embaixo do card “NESTE INVENTÁRIO”. Falta só o <b>OnSelect → Navigate(Tela_Rendição)</b> e montar a tela (hoje no sync do Mobile a <b>Tela_Rendição</b> ainda não veio no YAML — salva/publica se ela existir só no Studio).</p>
+  <div class="cap">0 · trecho da home (como no print)</div>
+  <div class="phone" style="height:340px" id="mob-home">
+    <div class="hd" style="padding-bottom:12px">
+      <div class="hdt" style="font-size:20px">Bahiagas Nov 2026</div>
+      <div class="hds">Novembro 2026 - Em andamento</div>
+    </div>
+    <div class="body" style="padding-top:10px">
+      <div class="home-mini">
+        <div class="lab">Neste inventário</div>
+        <div class="line"><span>Subestações</span><span style="color:#2A3138;font-weight:600">3 de 3 finalizadas</span></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <div class="line"><span>Redes</span><span style="color:#2A3138;font-weight:600">0 de 0 finalizadas</span></div>
+        <div class="bar"><i style="width:0"></i></div>
+      </div>
+      <div class="home-cash">
+        <svg width="36" height="36" viewBox="0 0 512 512" fill="#40A73F"><rect x="48" y="368" width="416" height="32"/><rect x="80" y="416" width="352" height="32"/><path d="M480,176a96.11,96.11,0,0,1-96-96V64H128V80a96.11,96.11,0,0,1-96,96H16v64H32a96.11,96.11,0,0,1,96,96v16H384V336a96.11,96.11,0,0,1,96-96h16V176ZM256,304a96,96,0,1,1,96-96A96.11,96.11,0,0,1,256,304Z"/><circle cx="256" cy="208" r="64"/></svg>
+        <span>Rendição de gastos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kicker">MOBILE · LISTA + NOVO GASTO</div>
+  <h1>Inventariante lança; escritório aprova depois</h1>
+  <p class="lead">Campos: <b>data + tipo + valor + obs + foto</b>. Status local: Pendente (enviado) / Aprovado / Reprovado. Offline: grava na coleção e sobe no próximo envio com rede.</p>
+
+  <div class="row">
+    <div>
+      <div class="cap">1 · lista dos meus gastos</div>
+      <div class="phone" id="mob-lista">
+        <div class="hd">
+          <div class="back">←</div>
+          <div class="hdt">Meus gastos</div>
+          <div class="hds">SULGIPE · Nov 2026</div>
+        </div>
+        <div class="body">
+          <div class="sum">
+            <div><div class="sk">Pend.</div><div class="sv a">3</div></div>
+            <div><div class="sk">Aprov.</div><div class="sv g">11</div></div>
+            <div><div class="sk">Reprov.</div><div class="sv r">1</div></div>
+          </div>
+          <div class="chips">
+            <div class="chip on">Todos</div>
+            <div class="chip">Pendentes</div>
+            <div class="chip">Aprovados</div>
+          </div>
+          <div class="card">
+            <div class="ctop">
+              <div>
+                <div class="ctype">MOBILIDADE</div>
+                <div class="cdate">07/06/2026</div>
+              </div>
+              <div class="pill p-pend">Pendente</div>
+            </div>
+            <div class="cdesc">Translado — Residência / Rodoviária</div>
+            <div class="crow">
+              <div class="cval">R$ 24,40</div>
+              <div class="thumb">foto</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ctop">
+              <div>
+                <div class="ctype">ALIMENTAÇÃO</div>
+                <div class="cdate">07/06/2026</div>
+              </div>
+              <div class="pill p-ok">Aprovado</div>
+            </div>
+            <div class="cdesc">Almoço — Aeroporto Guarulhos</div>
+            <div class="crow">
+              <div class="cval">R$ 88,50</div>
+              <div class="thumb">foto</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ctop">
+              <div>
+                <div class="ctype">OUTROS GASTOS</div>
+                <div class="cdate">11/06/2026</div>
+              </div>
+              <div class="pill p-no">Reprovado</div>
+            </div>
+            <div class="cdesc">Lavanderia</div>
+            <div class="crow">
+              <div class="cval">R$ 100,00</div>
+              <div class="thumb">foto</div>
+            </div>
+          </div>
+        </div>
+        <div class="fab"><i>+</i> Novo gasto</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cap">2 · formulário novo gasto</div>
+      <div class="phone" id="mob-novo">
+        <div class="hd">
+          <div class="back">←</div>
+          <div class="hdt">Novo gasto</div>
+          <div class="hds">SULGIPE · Nov 2026</div>
+        </div>
+        <div class="body" style="padding-bottom:18px">
+          <div class="lab">DATA</div>
+          <div class="field">07/06/2026</div>
+          <div class="lab">TIPO DE GASTO</div>
+          <div class="field">ALIMENTAÇÃO <span style="color:#9AA3AE">▾</span></div>
+          <div class="lab">VALOR (R$)</div>
+          <div class="field">88,50</div>
+          <div class="lab">DESCRIÇÃO / OBS</div>
+          <div class="area">Almoço — Aeroporto Guarulhos</div>
+          <div class="lab">FOTO DO COMPROVANTE</div>
+          <div class="photo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B7683" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            Anexar ou tirar foto
+          </div>
+          <div class="save">Salvar gasto</div>
+          <div class="hint">Sem rede: fica na fila offline e sobe no próximo envio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
