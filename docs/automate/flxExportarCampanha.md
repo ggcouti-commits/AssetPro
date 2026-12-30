@@ -58,7 +58,7 @@ Confere **Exportacoes**: se só existe `modelo-exportacao.xlsx`, sobe de novo `d
 Sobe `docs/bases/modelo-exportacao.xlsx` na biblioteca **Exportacoes** (mesmo site).  
 Aba **Itens**, tabela **`tblItens`**. Colunas (nesta ordem):
 
-`CodAsset`, `Imobilizado`, `IdUC`, `CodSE`, `NomeSE`, `TI`, `LocalInstalacao`, `CM`, `ArranjoFisico`, `CodTUC`, `DescricaoTUC`, `A1`…`A6`, `DescricaoBem`, `Quantidade`, `QuantidadeCampo`, `Unidade`, `Elegivel`, `Reserva`, `Fabricante`, `Modelo`, `NumSerie`, `Ano`, `Bay`, `CodOperacao`, `Projeto`, `Observacoes`, `Status`, `ValidadoPor`, `Origem`, `Sobra`, `CoordX`, `CoordY`
+`CodAsset`, `Imobilizado`, `IdUC`, `CodSE`, `NomeSE`, `TI`, `LocalInstalacao`, `CM`, `ArranjoFisico`, `CodTUC`, `DescricaoTUC`, `A1`…`A6`, `DescricaoBem`, `DescricaoComplementar`, `Diametro`, `ClassePressao`, `Tag`, `Quantidade`, `QuantidadeCampo`, `Unidade`, `Elegivel`, `Reserva`, `Fabricante`, `Modelo`, `NumSerie`, `Ano`, `Bay`, `CodOperacao`, `Projeto`, `Observacoes`, `Status`, `ValidadoPor`, `Origem`, `Sobra`, `CoordX`, `CoordY`
 
 Estilo **TableStyleLight1** (não Medium2 — aquele pinta o corpo de azul). `DescricaoBem` alinhada à esquerda.
 
@@ -153,6 +153,8 @@ item()?['CodSE']
 | NomeSE | `item()?['NomeSE']` |
 | CoordX | `coalesce(item()?['CoordX'], '')` |
 | CoordY | `coalesce(item()?['CoordY'], '')` |
+| Segmento | `item()?['Segmento']` |
+| Tramo | `item()?['Tramo']` |
 
 ### 7. Operação de dados — Filtrar matriz — `ItensFinalizados`
 
@@ -189,6 +191,10 @@ Mapa (chave = cabeçalho da `tblItens`):
 | A5 | `coalesce(string(item()?['AtributoA5']), string(item()?['A5']), '')` |
 | A6 | `coalesce(string(item()?['AtributoA6']), string(item()?['A6']), '')` |
 | DescricaoBem | `item()?['DescricaoBem']` |
+| DescricaoComplementar | `item()?['DescricaoComplementar']` |
+| Diametro | `item()?['Diametro']` |
+| ClassePressao | `item()?['ClassePressao']` |
+| Tag | `item()?['Tag']` |
 | Quantidade | `item()?['Quantidade']` |
 | QuantidadeCampo | `item()?['QuantidadeCampo']` |
 | Unidade | `item()?['Unidade']` |
@@ -304,6 +310,8 @@ Abre make.powerautomate.com → `flxExportarCampanha` → **Execuções de 28 di
 | Falhou em `Obter_Modelo` | `modelo-exportacao.xlsx` não está em **Exportacoes** | Sobe `docs/bases/modelo-exportacao.xlsx` |
 | Falhou em `CriarArquivo` | Permissão / biblioteca errada | Biblioteca **Exportacoes**, mesmo site |
 | Falhou em `Executar_script` (`ItemNotFound`) | Graph ainda não indexou o xlsx | `Atraso_Graph` **10 s** (ou 15) **antes** do script |
+| Falhou em `Executar_script` (`BadGateway` 502) | Campanha grande gravada num envio só (Excel aceita 5 MB por envio). INV-009, 7.516 itens, 29.12 | Script grava em blocos de 250 linhas (`PreencherExportacao.ts`). Conferido: 7.516 linhas em 36 s. O limite do Automate é 120 s; se passar disso, dividir em lotes no fluxo |
+| Script abre com `Cannot edit in read-only editor` | Aberto pelo card de Recentes ou da pasta de trabalho | Automatizar → Exibir mais scripts → Scripts do Office → `PreencherExportacao.osts` → Editar |
 | Chegou em `Responder_OK` e `link` vazio / `{Link}` | Create file **não tem** `{Link}` | Passos 11 + 14 (`LinkDownload`) |
 | `Responder_OK` com URL `download.aspx` e **Exportacoes** tem o xlsx | App ainda faz `Launch(saida.link)` sem aba nova, ou `link` antigo no Studio | Cola o OnSelect + **Atualizar** o fluxo no Studio |
 | Fluxo **sucesso** e pasta só tem o modelo | Clique no App nem chegou no fluxo | DisplayMode do botão / `varLockCod` |

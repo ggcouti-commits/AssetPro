@@ -35,6 +35,10 @@ function main(
 
     garantirColuna(tabela, "CoordX");
     garantirColuna(tabela, "CoordY");
+    garantirColuna(tabela, "DescricaoComplementar");
+    garantirColuna(tabela, "Diametro");
+    garantirColuna(tabela, "ClassePressao");
+    garantirColuna(tabela, "Tag");
     forcarTexto(tabela, "CoordX");
     forcarTexto(tabela, "CoordY");
 
@@ -78,7 +82,14 @@ function main(
     });
 
     if (linhas.length > 0) {
-        tabela.addRows(-1, linhas);
+        // O Excel aceita no maximo 5 MB por envio: grava em blocos.
+        const LINHAS_POR_BLOCO = 250;
+        for (let i = 0; i < linhas.length; i += LINHAS_POR_BLOCO) {
+            tabela.addRows(-1, linhas.slice(i, i + LINHAS_POR_BLOCO));
+            // Ler a contagem obriga o Excel a gravar o bloco agora,
+            // em vez de juntar todos num envio so.
+            tabela.getRowCount();
+        }
         const corpo = tabela.getRangeBetweenHeaderAndTotal();
         const fmt = corpo.getFormat();
         fmt.getFill().clear();
